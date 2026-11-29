@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { firstSentence, introOf, linkedNoteIds } from '../../src/lib/projects.mjs';
-import { buildProjectPrompt, groupProjects, hashProject, parseProjectFile, projectSlug, renderProjectFile, validateResult } from './generate.mjs';
+import { buildProjectPrompt, groupProjects, hashProject, parseProjectFile, projectSlug, renderProjectFile, unsupportedWords, validateResult } from './generate.mjs';
 
 const note = (id, date, extra = {}) => ({ id, title: `제목 ${id}`, date: new Date(date), tags: [], skills: [], links: {}, body: `본문 ${id}`, project: '퐁퐁샷', ...extra });
 const a = note('2026-11-24-pongpong-shot', '2026-11-24', { summary: '벽돌깨기', highlight: '퍽 22개 분리' });
@@ -63,4 +63,11 @@ test('renderProjectFile → parseProjectFile · linkedNoteIds · introOf 왕복'
   assert.deepEqual(linkedNoteIds(body), [b.id, a.id]);
   assert.equal(introOf(body), '퍽을 파일로 나눴다. 두 번째 문장.');
   assert.equal(firstSentence(introOf(body)), '퍽을 파일로 나눴다.');
+});
+
+test('unsupportedWords: 결과에 있고 노트에 없는 과장 후보만', () => {
+  const notes = [{ ...a, body: 'DI 라이브러리를 찾아 도입했다. 프레임 드랍을 해결했다.' }];
+  const result = { summary: '슈팅', intro: 'DI 누락 문제를 해결했다. 로딩을 크게 개선했다.', points: [{ text: '대폭 줄였다' }], extras: [] };
+  assert.deepEqual(unsupportedWords(result, notes), ['개선', '크게', '대폭']);
+  assert.deepEqual(unsupportedWords({ ...result, intro: '도입했다.', points: [] }, notes), []);
 });
