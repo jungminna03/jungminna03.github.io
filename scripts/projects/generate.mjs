@@ -4,7 +4,7 @@ import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
 
 /** 규칙(프롬프트)을 바꾸면 올린다 → 모든 프로젝트의 해시가 바뀌어 다시 만들어진다 */
-export const PROMPT_VERSION = 1;
+export const PROMPT_VERSION = 2;
 export const MAX_POINTS = 5;
 export const MAX_NOTES_PER_LINE = 3;
 
@@ -63,7 +63,10 @@ const SYSTEM = `너는 게임 클라이언트 프로그래머 지망생의 포�
 - 노트끼리 어긋나면 더 최신 상태를 따른다. 날짜가 같으면 노트 안에서 이름·구조를 바꿨다고 밝힌 쪽을 따른다.
 
 ## 사실
-- 노트에 적힌 것만 쓴다. 수치·기술·기간·역할을 더하지 않고, 따로 적힌 두 사실을 "A 때문에 B" 로 이어 붙이지 않는다. 과장하지 않는다.
+- 노트에 적힌 것만 쓴다. 수치·기술·기간·역할을 더하지 않고, 따로 적힌 두 사실을 "A 때문에 B" 로 이어 붙이지 않는다.
+- "→" 뒤에는 노트에 적힌 결과·이유만 쓴다. 노트에 결과가 없으면 "→" 없이 한 일만 쓴다. 노트에 없는 효과·대상(예: "팀이 함께 쓰는 기반", "유지보수가 쉬워졌다")을 붙이지 않는다.
+- 노트보다 강한 말로 바꾸지 않는다 ("도입했다" 를 "해결했다" 로, "줄였다" 를 "크게 줄였다" 로 쓰지 않는다).
+- 누가 정했고 누가 구현했는지(나 / 팀원 / Claude Code)는 노트 표현을 그대로 지킨다.
 - 팀 프로젝트면 노트에 적힌 대로 내가 맡은 부분만 쓴다. AI 와 일을 나눈 노트는 그 표현을 지킨다 (예: "구조는 내가 정했고 구현은 Claude Code").
 
 ## 말투
@@ -108,7 +111,7 @@ export function validateResult(result, entries) {
   const clean = (lines, max = Infinity) =>
     lines
       .map((line) => ({
-        text: line.text.trim().replace(/\s+/g, ' '),
+        text: line.text.trim().replace(/\s+/g, ' ').replace(/[.。]$/, ''),
         notes: [...new Set(line.notes.map((id) => id.trim()))].filter((id) => ids.has(id)).slice(0, MAX_NOTES_PER_LINE),
       }))
       .filter((line) => line.text && line.notes.length)

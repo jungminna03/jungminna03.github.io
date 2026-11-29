@@ -36,7 +36,7 @@ test('validateResult: 남의 id 는 빼고, 근거 없는 줄은 버리고, 신�
     {
       summary: ' 벽돌깨기\n로그라이트 ',
       intro: '퍽을 나눴다.',
-      points: [{ text: '없는 노트', notes: ['nope'] }, { text: ' 합친 줄 ', notes: [a.id, 'nope', b.id, a.id] }, ...points],
+      points: [{ text: '없는 노트', notes: ['nope'] }, { text: ' 합친 줄. ', notes: [a.id, 'nope', b.id, a.id] }, ...points],
       extras: [{ text: '', notes: [a.id] }],
     },
     [a, b],
