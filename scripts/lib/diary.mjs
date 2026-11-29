@@ -2,6 +2,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
+import { introOf, linkedNoteIds } from '../../src/lib/projects.mjs';
 
 const DIARY_DIR = 'src/content/diary';
 
@@ -62,4 +63,24 @@ export async function loadDiary({ includeDrafts = false, dir = DIARY_DIR } = {})
   return entries
     .filter((entry) => includeDrafts || !entry.draft)
     .sort((a, b) => b.date.valueOf() - a.date.valueOf());
+}
+
+/** 프로젝트 포폴(src/content/projects/*.md) → buildPortfolio() 의 docs. 본문(body)도 함께 */
+export async function loadProjectDocs(dir = 'src/content/projects') {
+  let files;
+  try {
+    files = (await readdir(dir)).filter((file) => file.endsWith('.md'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return {};
+    throw err;
+  }
+  const docs = {};
+  for (const file of files) {
+    const raw = await readFile(join(dir, file), 'utf8');
+    const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+    const data = (match && parseYaml(match[1])) || {};
+    const body = (match ? match[2] : raw).trim();
+    if (data.project) docs[data.project] = { summary: data.summary, intro: introOf(body), linked: linkedNoteIds(body), body };
+  }
+  return docs;
 }

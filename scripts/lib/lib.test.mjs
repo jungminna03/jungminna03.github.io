@@ -142,7 +142,7 @@ test('buildPortfolio: 링크를 안 적은 프로젝트의 links 는 빈 객체'
   assert.equal(project.summary, undefined);
 });
 
-test('groupSkills: 분야 순서대로, 분야에 없는 일기 기술은 기타로', async () => {
+test('groupSkills: 나온 기술만 분야 순서대로, 분야에 없는 기술은 기타로', async () => {
   const { groupSkills } = await import('../../src/lib/portfolio.mjs');
   const out = groupSkills(
     [
@@ -154,7 +154,7 @@ test('groupSkills: 분야 순서대로, 분야에 없는 일기 기술은 기타
   );
   assert.deepEqual(out, [
     { name: '언어', skills: ['C#'] },
-    { name: '툴', skills: ['Git'] },
     { name: '기타', skills: ['Phaser'] },
   ]);
 });
+

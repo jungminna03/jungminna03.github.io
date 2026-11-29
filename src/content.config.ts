@@ -26,4 +26,15 @@ const diary = defineCollection({
     }),
 });
 
-export const collections = { diary };
+/** 프로젝트 포폴 — src/content/projects/*.md. 기술 노트로 AI 가 만든다 (npm run projects). 손으로 쓰지 않는다 */
+const projects = defineCollection({
+  loader: glob({ base: './src/content/projects', pattern: '*.md' }),
+  schema: z.object({
+    project: z.string(), // 노트의 project 와 같은 이름
+    summary: z.string(), // 한 줄 정의
+    sourceHash: z.string(), // 만들 때 쓴 노트들의 해시
+    generatedAt: z.coerce.date(),
+  }),
+});
+
+export const collections = { diary, projects };

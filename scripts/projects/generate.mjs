@@ -1,0 +1,148 @@
+// 기술 노트 → 프로젝트 포폴 (순수 함수). 실행은 run.mjs
+import { createHash } from 'node:crypto';
+import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
+import { z } from 'zod';
+
+/** 규칙(프롬프트)을 바꾸면 올린다 → 모든 프로젝트의 해시가 바뀌어 다시 만들어진다 */
+export const PROMPT_VERSION = 1;
+export const MAX_POINTS = 5;
+export const MAX_NOTES_PER_LINE = 3;
+
+const ymd = (date) => date.toISOString().slice(0, 10);
+
+/**
+ * project 별로 묶는다 (오래된 노트 순). project 가 없는 노트는 뺀다
+ * @param {{ project?: string, date: Date }[]} entries
+ */
+export function groupProjects(entries) {
+  /** @type {Map<string, any[]>} */
+  const groups = new Map();
+  for (const entry of entries) {
+    if (entry.project) groups.set(entry.project, [...(groups.get(entry.project) ?? []), entry]);
+  }
+  for (const list of groups.values()) list.sort((a, b) => a.date - b.date || a.id.localeCompare(b.id));
+  return groups;
+}
+
+/** 가장 오래된 노트 id 에서 앞의 날짜를 뗀 것: 2026-11-24-pongpong-shot → pongpong-shot */
+export function projectSlug(entries) {
+  const first = [...entries].sort((a, b) => a.date - b.date || a.id.localeCompare(b.id))[0];
+  return first.id.split('/').pop().replace(/^\d{4}-\d{2}-\d{2}-/, '');
+}
+
+/** 이 프로젝트 노트들(frontmatter+본문)과 규칙 버전의 해시. 노트 순서와는 상관없다 */
+export function hashProject(entries) {
+  const sorted = [...entries].sort((a, b) => a.id.localeCompare(b.id));
+  const payload = JSON.stringify({ v: PROMPT_VERSION, notes: sorted.map((e) => ({ ...e, date: ymd(e.date) })) });
+  return createHash('sha256').update(payload).digest('hex').slice(0, 16);
+}
+
+const Line = z.object({
+  text: z.string().describe('한 줄. 무엇을 → 왜 또는 결과. 링크·노트 이름은 쓰지 않는다'),
+  notes: z.array(z.string()).describe('근거가 된 노트 id 1~3개'),
+});
+
+export const ProjectSchema = z.object({
+  summary: z.string().describe('한 줄 정의: 이 프로젝트가 무엇이고 다른 것과 무엇이 다른지. 내가 한 일은 쓰지 않는다'),
+  intro: z.string().describe('2~3문장. 무엇을 했는지 → 왜 했는지·대표 성과'),
+  points: z.array(Line).describe(`신경 쓴 점. 중요한 순서로 최대 ${MAX_POINTS}줄`),
+  extras: z.array(Line).describe('추가 경험. 막혔던 점, 곁가지 작업(출시·저장·일정 등)'),
+});
+
+const SYSTEM = `너는 게임 클라이언트 프로그래머 지망생의 포트폴리오 편집자다. 한 프로젝트의 기술 노트를 모두 읽고, 채용 담당자가 30초 안에 읽을 프로젝트 칸을 만든다.
+
+## 형식
+- summary: 한 줄 정의. 이 프로젝트가 무엇이고 다른 것과 무엇이 다른지 (장르·플랫폼·핵심 규칙). 내가 한 일은 쓰지 않는다. 노트의 summary 가 있으면 참고하되, 노트 전체에 비해 낡았으면 새로 쓴다.
+- intro: 두괄식 2~3문장. 첫 문장은 무엇을 했는지, 그다음은 왜 했는지와 대표 성과. 노트의 highlight 를 대표 성과의 1순위 근거로 본다.
+- points (신경 쓴 점): 노트의 '신경 쓴 점'과 작업 노트에서 한 일 중 보여 줄 만한 것. 한 줄은 "무엇을 → 왜 또는 결과". 중요한 순서로 최대 ${MAX_POINTS}줄.
+- extras (추가 경험): 노트의 '추가 경험', 막혔던 점, 곁가지 작업(출시·저장·일정 관리 등). 한 줄씩. 없으면 빈 배열.
+- 줄마다 근거가 된 노트 id 를 1~${MAX_NOTES_PER_LINE}개 단다. 여러 노트가 같은 주제면 한 줄로 합치고 근거 노트를 모두 단다.
+
+## 고르기
+- 모든 노트를 담지 않는다. 설계 판단, 측정한 결과, 출시·운영 경험처럼 포트폴리오로 보여 줄 만한 것만 고르고, 사소한 작업과 중복은 뺀다.
+- 노트끼리 어긋나면 더 최신 상태를 따른다. 날짜가 같으면 노트 안에서 이름·구조를 바꿨다고 밝힌 쪽을 따른다.
+
+## 사실
+- 노트에 적힌 것만 쓴다. 수치·기술·기간·역할을 더하지 않고, 따로 적힌 두 사실을 "A 때문에 B" 로 이어 붙이지 않는다. 과장하지 않는다.
+- 팀 프로젝트면 노트에 적힌 대로 내가 맡은 부분만 쓴다. AI 와 일을 나눈 노트는 그 표현을 지킨다 (예: "구조는 내가 정했고 구현은 Claude Code").
+
+## 말투
+- 기존 노트와 같은 '~했다' 평서문, 짧은 문장. 감상·다짐·홍보 문구는 쓰지 않는다.
+- 줄 안에 링크, 노트 제목, 마크다운 강조를 넣지 않는다.`;
+
+/** 프롬프트에 넣을 노트 (이미지는 뺀다) */
+function noteForPrompt(entry) {
+  const facts = [
+    ['id', entry.id],
+    ['날짜', ymd(entry.date)],
+    ['제목', entry.title],
+    ['개요(summary)', entry.summary],
+    ['기간', entry.period],
+    ['팀', entry.team],
+    ['역할', entry.role],
+    ['기술', entry.skills?.length ? entry.skills.join(', ') : undefined],
+    ['성과(highlight)', entry.highlight],
+  ]
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}: ${value}`)
+    .join('\n');
+  const body = entry.body.replace(/!\[[^\]]*]\([^)]*\)\n?/g, '').trim();
+  return `<note>\n${facts}\n\n${body}\n</note>`;
+}
+
+/** @param {string} name @param {any[]} entries 오래된 순 */
+export function buildProjectPrompt(name, entries) {
+  return {
+    system: SYSTEM,
+    prompt: `프로젝트: ${name}\n노트 ${entries.length}개 (오래된 순)\n\n${entries.map(noteForPrompt).join('\n\n')}`,
+  };
+}
+
+/**
+ * AI 결과 검증: 그 프로젝트 노트가 아닌 id 는 빼고, 근거가 없는 줄은 버린다
+ * @param {z.infer<typeof ProjectSchema>} result
+ * @param {{ id: string }[]} entries
+ */
+export function validateResult(result, entries) {
+  const ids = new Set(entries.map((e) => e.id));
+  const clean = (lines, max = Infinity) =>
+    lines
+      .map((line) => ({
+        text: line.text.trim().replace(/\s+/g, ' '),
+        notes: [...new Set(line.notes.map((id) => id.trim()))].filter((id) => ids.has(id)).slice(0, MAX_NOTES_PER_LINE),
+      }))
+      .filter((line) => line.text && line.notes.length)
+      .slice(0, max);
+  const summary = result.summary.trim().replace(/\s+/g, ' ');
+  const intro = result.intro.trim();
+  if (!summary || !intro) throw new Error('summary 나 intro 가 비었습니다');
+  return { summary, intro, points: clean(result.points, MAX_POINTS), extras: clean(result.extras) };
+}
+
+/**
+ * 프로젝트 포폴 마크다운
+ * @param {{ name: string, hash: string, date: string, result: ReturnType<typeof validateResult>, entries: { id: string, title: string }[] }} input
+ */
+export function renderProjectFile({ name, hash, date, result, entries }) {
+  const titles = new Map(entries.map((e) => [e.id, e.title]));
+  const line = ({ text, notes }) => `- ${text} — ${notes.map((id) => `[${titles.get(id)}](/diary/${id}/)`).join(' · ')}`;
+  const front = stringifyYaml({ project: name, summary: result.summary, sourceHash: hash, generatedAt: date }, { lineWidth: 0 });
+  const out = [
+    '---',
+    '# 기술 노트(src/content/diary)로 AI 가 만든 파일. 그 프로젝트 노트가 바뀌면 npm run projects 가 덮어쓴다.',
+    front.trim(),
+    '---',
+    '',
+    result.intro,
+    '',
+  ];
+  if (result.points.length) out.push('## 신경 쓴 점', '', ...result.points.map(line), '');
+  if (result.extras.length) out.push('## 추가 경험', '', ...result.extras.map(line), '');
+  return out.join('\n');
+}
+
+/** @param {string} raw @returns {{ project?: string, sourceHash?: string }} */
+export function parseProjectFile(raw) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  return (match && parseYaml(match[1])) || {};
+}

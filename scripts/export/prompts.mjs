@@ -174,11 +174,15 @@ export function renderBasePortfolio(profile, portfolio, date) {
         project.skills.length > 0 && `- 기술: ${project.skills.join(', ')}`,
         links && `- 링크: ${links}`,
       ].filter(Boolean),
-      ...project.entries.map((e) => `- ${ymd(e.date)} ${e.title}${e.highlight ? ` — ${e.highlight}` : ''}`),
-      '',
     );
+    if (project.doc?.body) {
+      // 프로젝트 포폴(AI 가 기술 노트로 만든 것): 소목은 한 단계 낮춘다
+      out.push('', project.doc.body.replace(/^## /gm, '#### '), '');
+    } else {
+      out.push(...project.entries.map((e) => `- ${ymd(e.date)} ${e.title}${e.highlight ? ` — ${e.highlight}` : ''}`), '');
+    }
   }
-  const groups = groupSkills(profile.skillGroups ?? [], portfolio.skills);
+  const groups = groupSkills(profile.skillGroups ?? [], portfolio.projectSkills ?? portfolio.skills);
   if (groups.length) {
     out.push('## 기술 스택', '', ...groups.map((g) => `- **${g.name}**: ${g.skills.join(', ')}`), '');
   }

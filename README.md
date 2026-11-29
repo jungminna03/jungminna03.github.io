@@ -5,7 +5,7 @@
 | 종이 | 하는 일 | 데이터 |
 | --- | --- | --- |
 | 기술 일기 (첫 화면) | 마크다운으로 쓰는 일기 | `src/content/diary/*.md` |
-| 포트폴리오 | 일기의 frontmatter(`project`·`summary`·`role`·`links`·`skills`·`highlight` 등)로 자동 구성, PDF 저장 | 빌드할 때마다 |
+| 포트폴리오 | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
 | 채용 추천 | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
 | 게임 트렌드 | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 "만들어 볼 게임" 제안 | `src/data/trends.json` (매일) |
 
@@ -53,10 +53,10 @@ highlight: 풀링 도입으로 GC Alloc 2.1KB → 0B, 프레임 드랍 해결   
 문제 → 시도 → 결과 순서로 쓰면 자소서로 잘 바뀐다.
 ```
 
-프로젝트의 첫 노트에는 프로젝트 소개도 함께 적는다. 포트폴리오의 프로젝트 카드에 그대로 나온다 (모두 선택).
+프로젝트의 첫 노트에는 프로젝트의 사실 값도 함께 적는다. 포트폴리오의 프로젝트 카드에 그대로 나온다 (모두 선택).
 
 ```yaml
-summary: 탄막을 스치면 점수가 오르는 2D 슈팅 게임   # 한 줄 정의
+summary: 탄막을 스치면 점수가 오르는 2D 슈팅 게임   # 한 줄 정의 (AI 가 포폴 정의를 쓸 때 참고)
 period: 2026.09 – 진행 중
 team: 1인 개발                                     # 팀 규모
 role: 프로그래밍 전반                               # 내가 맡은 일
@@ -65,6 +65,16 @@ links:                                             # 결과물 링크 (카드와
   Steam: https://store.steampowered.com/app/…
   영상: https://youtu.be/…
 ```
+
+### 프로젝트 포폴 (AI)
+
+노트가 바뀐 채로 `main` 에 push 하면 [`portfolio.yml`](.github/workflows/portfolio.yml) 이 `npm run projects` 로 **그 프로젝트의 포폴** `src/content/projects/<slug>.md` 를 다시 만들어 커밋하고 배포한다. 노트만 바뀐 push 는 `deploy.yml` 이 건너뛰고, 포폴을 만든 뒤 한 번 배포한다.
+
+- AI 는 그 프로젝트의 노트를 모두 읽고 **보여 줄 만한 것만 골라** 한 줄 정의, 두괄식 소개 2~3문장, `신경 쓴 점`(최대 5줄)·`추가 경험` 목록을 쓴다. 줄마다 근거 노트 1~3개로 링크한다. 뽑히지 않은 노트는 기술 일기에만 남는다.
+- 기간·팀·역할·링크·커버는 AI 를 거치지 않고 노트 frontmatter 값을 쓴다. 프로젝트 기술 태그는 포폴에 링크된 노트들의 `skills` 를 합친 것이고, 포트폴리오의 기술 스택은 그 태그를 `skillGroups` 분야별로 모은 것이다.
+- 노트(frontmatter+본문)의 해시가 바뀐 프로젝트만, 매번 처음부터 다시 만든다. 포폴 파일은 손으로 고쳐도 다음 생성 때 덮어쓴다.
+- 지금 전부 다시: Actions → Portfolio → Run workflow 에서 `force`. 로컬: `npm run projects -- --force` 또는 `--project <이름>` (`.env` 에 키 필요).
+- 비용: 프로젝트 하나에 한 번 호출. 실제 토큰은 Actions 로그의 `[AI] … 입력 / 출력 토큰` 줄.
 
 - 이미지는 `src/content/diary/images/<프로젝트>/` 에 넣고 `![설명](./images/<프로젝트>/파일.png)` 로 쓴다. 빌드할 때 WebP 로 줄어든다.
 - 포트폴리오 종이의 `PDF로 저장` 은 브라우저 인쇄를 쓴다 (보이는 종이만 인쇄됨).
@@ -151,6 +161,7 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 | `npm test` | 스크립트 테스트 |
 | `npm run jobs` | 공고 수집 + 적합도 + AI 추천 |
 | `npm run trends` | 스팀 트렌드 분석 |
+| `npm run projects` | 기술 노트 → 프로젝트 포폴 (AI) |
 | `npm run export` | 포트폴리오 · 자소서 |
 
 ## 구조
@@ -162,6 +173,7 @@ config/                  ← 직접 고치는 설정
   trends.mjs               트렌드 분석 기간 · 장르 · 계수
 src/
   content/diary/           기술 일기 (.md)
+  content/projects/        프로젝트 포폴 (AI 가 만듦, 손으로 쓰지 않음)
   data/jobs.json           공고 + 적합도 + 추천 (매일 생성)
   data/trends.json         트렌드 리포트 (매일 생성)
   components/PaperStack    종이 네 장 + 좌우 넘기기
@@ -170,9 +182,11 @@ src/
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천
   trends/                  스팀·SteamSpy·Apple·YouTube 수집 · 분석 · AI 인사이트
+  projects/                기술 노트 → 프로젝트 포폴 (AI)
   export/                  포트폴리오 · 자소서
   lib/                     Claude 호출, 일기 읽기, RSS, 유틸
 .github/workflows/
   deploy.yml               push 하면 배포
   daily.yml                매일 07:00 KST 자동화
+  portfolio.yml            노트가 바뀐 push → 프로젝트 포폴 생성 → 배포
 ```

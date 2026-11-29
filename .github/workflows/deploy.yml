@@ -3,7 +3,9 @@ name: Deploy
 on:
   push:
     branches: [main]
-  # 수동 실행 + daily.yml 이 데이터를 갱신한 뒤 호출
+    # 노트만 바뀐 push 는 portfolio.yml 이 포폴을 만든 뒤 배포를 부른다
+    paths-ignore: ['src/content/diary/**']
+  # 수동 실행 + daily.yml · portfolio.yml 이 데이터를 갱신한 뒤 호출
   workflow_dispatch:
 
 permissions:

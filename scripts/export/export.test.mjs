@@ -36,6 +36,15 @@ test('renderBasePortfolio: 프로젝트마다 한 줄 정의·팀·역할·링�
   );
 });
 
+test('renderBasePortfolio: 프로젝트 포폴이 있으면 노트 목록 대신 포폴 본문, 기술 스택은 포폴에 담긴 노트 것만', () => {
+  const extra = { ...projectNote, id: 'b', title: '곁가지', date: new Date('2026-11-25'), skills: ['Blender'], summary: undefined };
+  const body = '소개 문장.\n\n## 신경 쓴 점\n\n- 한 일 — [슈팅](/diary/a/)';
+  const docs = { 슈팅: { summary: 'AI 정의', intro: '소개 문장.', linked: ['a'], body } };
+  const md = renderBasePortfolio(profile, buildPortfolio([extra, projectNote], [], docs), '2026-11-24');
+  assert.match(md, /### 슈팅\n\nAI 정의\n\n- 기간: 2022\.07 – 2022\.08\n- 팀: 3인\n- 역할: 프로그래밍\n- 기술: Unity\n- 링크: .*\n\n소개 문장\.\n\n#### 신경 쓴 점\n\n- 한 일 — \[슈팅\]\(\/diary\/a\/\)\n/);
+  assert.doesNotMatch(md, /곁가지|Blender/);
+});
+
 test('diaryForPrompt: 프로젝트의 정의·기간·팀·역할·링크가 AI 에게 전달된다', () => {
   assert.equal(
     diaryForPrompt([projectNote]),

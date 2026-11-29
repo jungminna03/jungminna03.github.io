@@ -5,17 +5,20 @@ import { Image } from 'astro:assets';
 import LinkRow from '../LinkRow.astro';
 import Sprite from '../Sprite.astro';
 import profile from '../../../config/profile.mjs';
-import { getDiary, toPortfolioEntry } from '../../lib/content';
+import { getDiary, getProjectDocs, toPortfolioEntry } from '../../lib/content';
 import { buildPortfolio, groupSkills } from '../../lib/portfolio.mjs';
+import { firstSentence } from '../../lib/projects.mjs';
 import { formatDate, url } from '../../lib/site';
 
 const diary = await getDiary();
-const portfolio = buildPortfolio(diary.map(toPortfolioEntry), profile.skills);
-// 프로젝트 카드를 누르면 올라오는 종이에 넣을 본문 (프로젝트에 속한 일기만 렌더링)
+// 프로젝트 포폴은 기술 노트로 AI 가 만든 src/content/projects (npm run projects)
+const projectDocs = await getProjectDocs();
+const portfolio = buildPortfolio(diary.map(toPortfolioEntry), [], projectDocs.docs);
 const byId = new Map(diary.map((e) => [e.id, e]));
 const coverOf = (entries: { id: string }[]) => [...entries].reverse().map((e) => byId.get(e.id)?.data.cover).find(Boolean);
-const bodies = new Map(
-  await Promise.all(diary.filter((e) => e.data.project).map(async (e) => [e.id, (await render(e)).Content] as const)),
+// 프로젝트 카드를 누르면 올라오는 종이에 넣을 포폴 본문
+const docBodies = new Map(
+  await Promise.all([...projectDocs.entries].map(async ([name, e]) => [name, (await render(e)).Content] as const)),
 );
 const month = (date: Date) => formatDate(date).slice(0, 7);
 const period = (from: Date, to: Date) => (month(from) === month(to) ? month(from) : `${month(from)} – ${month(to)}`);
@@ -26,7 +29,7 @@ const links = Object.entries(profile.links).filter(([, href]) => href);
 
 // 기술 스택: 프로필의 분야별로, 주력 기술은 진하게
 const mainKeys = new Set(profile.skills.map((s) => s.toLowerCase()));
-const skillGroups = groupSkills(profile.skillGroups, portfolio.skills);
+const skillGroups = groupSkills(profile.skillGroups, portfolio.projectSkills);
 
 ---
 
@@ -157,7 +160,7 @@ const skillGroups = groupSkills(profile.skillGroups, portfolio.skills);
                 </h4>
                 <p class="meta">{metaOf(project)}</p>
                 {project.summary && <p class="project-summary">{project.summary}</p>}
-                {project.highlights[0] && <p class="project-highlight">{project.highlights[0].text}</p>}
+                {project.doc?.intro && <p class="project-highlight">{firstSentence(project.doc.intro)}</p>}
                 {project.skills.length > 0 && (
                   <ul class="chips">
                     {project.skills.map((skill) => (
@@ -191,24 +194,25 @@ const skillGroups = groupSkills(profile.skillGroups, portfolio.skills);
                 )}
                 <LinkRow links={project.links} />
               </header>
-              {project.highlights.map((h) => (
-                <aside class="highlight">
-                  <strong>핵심 성과</strong>
-                  <p>{h.text}</p>
-                </aside>
-              ))}
-              {[...project.entries].reverse().map((entry) => {
-                const Body = bodies.get(entry.id);
-                return (
-                  <section class="sheet-entry">
-                    {project.entries.length > 1 && <h2 class="sheet-entry-title">{entry.title}</h2>}
-                    <div class="prose">{Body && <Body />}</div>
-                    <p class="meta">
-                      <a href={url(`/diary/${entry.id}/`)}>노트 페이지로 열기 →</a>
-                    </p>
-                  </section>
+              {(() => {
+                const Doc = docBodies.get(project.name);
+                return Doc ? (
+                  <div class="prose project-doc">
+                    <Doc />
+                  </div>
+                ) : (
+                  <div class="prose">
+                    <h2>기술 노트</h2>
+                    <ul>
+                      {[...project.entries].reverse().map((entry) => (
+                        <li>
+                          <a href={url(`/diary/${entry.id}/`)}>{entry.title}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 );
-              })}
+              })()}
             </template>
           ))}
         </section>

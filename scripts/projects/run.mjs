@@ -1,0 +1,92 @@
+// 기술 노트 → 프로젝트 포폴 (src/content/projects/<slug>.md)
+//
+//   npm run projects                       노트가 바뀐 프로젝트만 다시 만든다 (해시 비교)
+//   npm run projects -- --force            전부 다시
+//   npm run projects -- --project 퐁퐁샷     하나만 (해시 무시)
+//
+// GitHub Actions(portfolio.yml)가 노트가 바뀐 push 마다 돌린다.
+import { readdir, readFile, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { aiEnabled, generateObject } from '../lib/ai.mjs';
+import { loadDiary } from '../lib/diary.mjs';
+import { kstDate, writeText } from '../lib/util.mjs';
+import { buildProjectPrompt, groupProjects, hashProject, parseProjectFile, ProjectSchema, projectSlug, renderProjectFile, validateResult } from './generate.mjs';
+
+const DIR = 'src/content/projects';
+
+const { values: args } = parseArgs({
+  options: { force: { type: 'boolean', default: false }, project: { type: 'string' } },
+});
+
+/** 지금 있는 포폴 파일: 프로젝트 이름 → { file, sourceHash } */
+async function existingFiles() {
+  /** @type {Map<string, { file: string, sourceHash?: string }>} */
+  const found = new Map();
+  let files = [];
+  try {
+    files = (await readdir(DIR)).filter((f) => f.endsWith('.md'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+  for (const file of files) {
+    const meta = parseProjectFile(await readFile(join(DIR, file), 'utf8'));
+    if (meta.project) found.set(String(meta.project), { file, sourceHash: meta.sourceHash });
+  }
+  return found;
+}
+
+const groups = groupProjects(await loadDiary());
+const existing = await existingFiles();
+const date = kstDate();
+
+if (args.project && !groups.has(args.project)) {
+  throw new Error(`'${args.project}' 프로젝트 노트가 없습니다. 있는 것: ${[...groups.keys()].join(', ')}`);
+}
+
+// 노트가 하나도 남지 않은 프로젝트(이름이 바뀐 경우 등)의 포폴은 지운다
+if (!args.project) {
+  for (const [name, { file }] of existing) {
+    if (!groups.has(name)) {
+      await rm(join(DIR, file));
+      console.log(`- ${file} 삭제 ('${name}' 노트 없음)`);
+    }
+  }
+}
+
+const todo = [...groups]
+  .filter(([name]) => !args.project || name === args.project)
+  .map(([name, entries]) => ({ name, entries, hash: hashProject(entries) }))
+  .filter(({ name, hash }) => args.force || args.project || existing.get(name)?.sourceHash !== hash);
+
+if (todo.length === 0) {
+  console.log('바뀐 프로젝트 없음');
+  process.exit(0);
+}
+console.log(`다시 만들 프로젝트 ${todo.length}개: ${todo.map((t) => t.name).join(', ')}`);
+
+if (!aiEnabled()) {
+  console.log('ANTHROPIC_API_KEY 없음 — 포폴을 만들지 않고 끝냅니다');
+  process.exit(0);
+}
+
+const failed = [];
+for (const { name, entries, hash } of todo) {
+  console.log(`\n● ${name} (노트 ${entries.length}개)`);
+  try {
+    const raw = await generateObject({ ...buildProjectPrompt(name, entries), schema: ProjectSchema, effort: 'high' });
+    const result = validateResult(raw, entries);
+    // 같은 프로젝트의 기존 파일 이름을 유지한다 (가장 오래된 노트가 바뀌어도 주소가 그대로)
+    const file = existing.get(name)?.file ?? `${projectSlug(entries)}.md`;
+    await writeText(join(DIR, file), renderProjectFile({ name, hash, date, result, entries }));
+    console.log(`  ✓ ${file} — 신경 쓴 점 ${result.points.length}줄 · 추가 경험 ${result.extras.length}줄`);
+  } catch (err) {
+    failed.push(name);
+    console.error(`  ✗ ${name}: ${err.message}`);
+  }
+}
+
+if (failed.length) {
+  console.error(`\n실패 ${failed.length}개 (기존 파일 유지): ${failed.join(', ')}`);
+  process.exit(1);
+}

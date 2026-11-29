@@ -13,7 +13,7 @@ import jobsConfig from '../../config/jobs.mjs';
 import profile from '../../config/profile.mjs';
 import { buildPortfolio } from '../../src/lib/portfolio.mjs';
 import { aiEnabled, generateObject, generateText, MODEL } from '../lib/ai.mjs';
-import { loadDiary } from '../lib/diary.mjs';
+import { loadDiary, loadProjectDocs } from '../lib/diary.mjs';
 import { kstDate, readJson, writeText } from '../lib/util.mjs';
 import { enrichDescriptions, fetchCompanyJobs, manualJobs } from '../jobs/sources.mjs';
 import {
@@ -35,7 +35,7 @@ const date = kstDate();
 const entries = await loadDiary();
 
 // 1) 기본 포트폴리오 — AI 없이 항상 만든다
-await writeText('exports/portfolio.md', renderBasePortfolio(profile, buildPortfolio(entries, profile.skills), date));
+await writeText('exports/portfolio.md', renderBasePortfolio(profile, buildPortfolio(entries, [], await loadProjectDocs()), date));
 console.log(`✓ exports/portfolio.md (기술 일기 ${entries.length}개)`);
 
 if (!aiEnabled()) {

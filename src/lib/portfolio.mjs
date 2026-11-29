@@ -5,7 +5,8 @@
  * @typedef {{ id: string, title: string, date: Date, tags: string[], project?: string, summary?: string, period?: string, team?: string, role?: string, links?: Record<string, string>, skills: string[], highlight?: string }} Entry
  * @typedef {{ name: string, count: number }} Tally
  * @typedef {{ text: string, entry: Entry }} Highlight
- * @typedef {{ name: string, entries: Entry[], from: Date, to: Date, summary?: string, period?: string, team?: string, role?: string, links: Record<string, string>, skills: string[], highlights: Highlight[] }} Project
+ * @typedef {{ summary?: string, intro?: string, linked: string[], body?: string }} ProjectDoc  프로젝트 포폴(src/content/projects)에서 읽은 것
+ * @typedef {{ name: string, entries: Entry[], from: Date, to: Date, summary?: string, period?: string, team?: string, role?: string, links: Record<string, string>, skills: string[], highlights: Highlight[], doc?: ProjectDoc }} Project
  */
 
 /**
@@ -46,9 +47,10 @@ const highlightOf = (entry) => (entry.highlight ? [{ text: entry.highlight, entr
 
 /**
  * @param {Entry[]} entries 최신순
- * @param {string[]} [extraSkills] 프로필에 직접 적은 기술
+ * @param {string[]} [extraSkills] 프로필에 직접 적은 기술 (skills 집계에만 더한다 — 공고 적합도용)
+ * @param {Record<string, ProjectDoc>} [docs] 프로젝트 이름 → 프로젝트 포폴
  */
-export function buildPortfolio(entries, extraSkills = []) {
+export function buildPortfolio(entries, extraSkills = [], docs = {}) {
   /** @type {Map<string, Entry[]>} */
   const groups = new Map();
   for (const entry of entries) {
@@ -58,20 +60,24 @@ export function buildPortfolio(entries, extraSkills = []) {
   /** @type {Project[]} */
   const projects = [...groups].map(([name, list]) => {
     const sorted = [...list].sort((a, b) => a.date.valueOf() - b.date.valueOf());
+    const doc = docs[name];
+    // 포폴이 있으면 기술 태그는 포폴에 담긴(링크된) 노트의 것만
+    const shown = doc ? sorted.filter((e) => doc.linked.includes(e.id)) : sorted;
     return {
       name,
       entries: sorted,
       from: sorted[0].date,
       to: sorted[sorted.length - 1].date,
       // 프로젝트 소개 항목은 그 값을 적은 가장 오래된 노트(프로젝트 노트)에서 가져온다
-      summary: sorted.find((e) => e.summary)?.summary,
+      summary: doc?.summary ?? sorted.find((e) => e.summary)?.summary,
       period: sorted.find((e) => e.period)?.period,
       team: sorted.find((e) => e.team)?.team,
       role: sorted.find((e) => e.role)?.role,
       // 링크는 모든 노트의 것을 합친다 (같은 이름이면 나중 노트가 덮어씀)
       links: Object.assign({}, ...sorted.map((e) => e.links)),
-      skills: tally(sorted.map((e) => e.skills)).map((t) => t.name),
+      skills: tally(shown.map((e) => e.skills)).map((t) => t.name),
       highlights: sorted.flatMap(highlightOf),
+      doc,
     };
   });
   // 최근에 한 프로젝트가 위로: 진행 중 → 끝난 시점 최신순 → 시작 시점 최신순.
@@ -83,6 +89,8 @@ export function buildPortfolio(entries, extraSkills = []) {
   return {
     count: entries.length,
     skills: tally([...entries.map((e) => e.skills), extraSkills]),
+    // 포트폴리오에 보이는 기술 스택: 프로젝트 기술 태그만 모은다
+    projectSkills: tally(projects.map((p) => p.skills)),
     topics: tally(entries.map((e) => e.tags)),
     projects,
     highlights: entries.flatMap(highlightOf),
@@ -90,14 +98,17 @@ export function buildPortfolio(entries, extraSkills = []) {
 }
 
 /**
- * 기술 스택을 분야별로 묶는다. 프로필에 적은 분야 순서·기술 순서를 따르고,
- * 일기에만 나오고 어느 분야에도 없는 기술은 '기타'로 (많이 쓴 순).
+ * 기술 스택을 분야별로 묶는다. 실제로 나온(tallied) 기술만 보여 주고, 프로필에 적은 분야 순서·기술 순서를 따른다.
+ * 어느 분야에도 없는 기술은 '기타'로 (많이 쓴 순).
  * @param {{ name: string, skills: string[] }[]} groups
- * @param {Tally[]} tallied buildPortfolio().skills
+ * @param {Tally[]} tallied buildPortfolio().projectSkills
  * @returns {{ name: string, skills: string[] }[]}
  */
 export function groupSkills(groups, tallied) {
+  const used = new Set(tallied.map((t) => t.name.toLowerCase()));
   const grouped = new Set(groups.flatMap((g) => g.skills.map((s) => s.toLowerCase())));
   const rest = tallied.map((t) => t.name).filter((name) => !grouped.has(name.toLowerCase()));
-  return [...groups, { name: '기타', skills: rest }].filter((g) => g.skills.length > 0);
+  return [...groups.map((g) => ({ ...g, skills: g.skills.filter((s) => used.has(s.toLowerCase())) })), { name: '기타', skills: rest }].filter(
+    (g) => g.skills.length > 0,
+  );
 }
