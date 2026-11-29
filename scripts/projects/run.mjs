@@ -92,18 +92,29 @@ if (!aiEnabled()) {
   process.exit(0);
 }
 
+/** 스트림이 끊기는 등 일시적인 오류는 한 번 더 시도한다 (거절·잘림은 다시 해도 같으니 그대로 실패) */
+async function generate(options) {
+  try {
+    return await generateObject(options);
+  } catch (err) {
+    if (/거절|max_tokens/.test(err.message)) throw err;
+    console.log(`  ↻ ${err.message} — 한 번 더 시도합니다`);
+    return generateObject(options);
+  }
+}
+
 const failed = [];
 for (const { name, entries, hash } of todo) {
   console.log(`\n● ${name} (노트 ${entries.length}개)`);
   try {
     const prompt = buildProjectPrompt(name, entries);
-    let result = validateResult(await generateObject({ ...prompt, schema: ProjectSchema, effort: 'high' }), entries);
+    let result = validateResult(await generate({ ...prompt, schema: ProjectSchema, effort: 'high' }), entries);
     // 노트에 없는 과장 표현(해결·개선 …)이 나오면 짚어 주고 한 번 다시 만든다
     const flagged = unsupportedWords(result, entries);
     if (flagged.length) {
       console.log(`  ↻ 노트에 없는 표현: ${flagged.join(', ')} — 다시 만듭니다`);
       result = validateResult(
-        await generateObject({ ...prompt, prompt: prompt.prompt + retryNote(flagged), schema: ProjectSchema, effort: 'high' }),
+        await generate({ ...prompt, prompt: prompt.prompt + retryNote(flagged), schema: ProjectSchema, effort: 'high' }),
         entries,
       );
       const still = unsupportedWords(result, entries);
