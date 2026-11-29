@@ -29,6 +29,8 @@ jobs:
       CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }} # 비워두면 claude-opus-5-5
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 같은 날 쓴 노트의 순서를 git 에 들어온 시각으로 가린다
       - uses: actions/setup-node@v7
         with:
           node-version: 24

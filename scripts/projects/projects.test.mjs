@@ -71,3 +71,11 @@ test('unsupportedWords: 결과에 있고 노트에 없는 과장 후보만', () 
   assert.deepEqual(unsupportedWords(result, notes), ['개선', '크게', '대폭']);
   assert.deepEqual(unsupportedWords({ ...result, intro: '도입했다.', points: [] }, notes), []);
 });
+
+test('groupProjects: 같은 날이면 git 에 먼저 들어온 노트가 앞, 해시는 addedAt 과 무관', () => {
+  const early = note('2026-11-29-z-scene', '2026-11-29', { addedAt: 100 });
+  const late = note('2026-11-29-a-coreloop', '2026-11-29', { addedAt: 200 });
+  assert.deepEqual(groupProjects([late, early]).get('퐁퐁샷').map((e) => e.id), [early.id, late.id]);
+  assert.equal(hashProject([early, late]), hashProject([{ ...early, addedAt: undefined }, { ...late, addedAt: 999 }]));
+  assert.match(buildProjectPrompt('퐁퐁샷', [early, late]).prompt, /순서: 1\nid: 2026-11-29-z-scene[\s\S]*순서: 2\nid: 2026-11-29-a-coreloop/);
+});

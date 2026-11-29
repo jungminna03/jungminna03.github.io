@@ -4,15 +4,18 @@ import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
 
 /** 규칙(프롬프트)을 바꾸면 올린다 → 모든 프로젝트의 해시가 바뀌어 다시 만들어진다 */
-export const PROMPT_VERSION = 3;
+export const PROMPT_VERSION = 4;
 export const MAX_POINTS = 5;
 export const MAX_NOTES_PER_LINE = 3;
 
 const ymd = (date) => date.toISOString().slice(0, 10);
 
+/** 오래된 순: 날짜 → 같은 날이면 git 에 처음 들어온 시각(addedAt, 초) → id */
+const byAge = (a, b) => a.date - b.date || (a.addedAt ?? 0) - (b.addedAt ?? 0) || a.id.localeCompare(b.id);
+
 /**
  * project 별로 묶는다 (오래된 노트 순). project 가 없는 노트는 뺀다
- * @param {{ project?: string, date: Date }[]} entries
+ * @param {{ id: string, project?: string, date: Date, addedAt?: number }[]} entries
  */
 export function groupProjects(entries) {
   /** @type {Map<string, any[]>} */
@@ -20,20 +23,20 @@ export function groupProjects(entries) {
   for (const entry of entries) {
     if (entry.project) groups.set(entry.project, [...(groups.get(entry.project) ?? []), entry]);
   }
-  for (const list of groups.values()) list.sort((a, b) => a.date - b.date || a.id.localeCompare(b.id));
+  for (const list of groups.values()) list.sort(byAge);
   return groups;
 }
 
 /** 가장 오래된 노트 id 에서 앞의 날짜를 뗀 것: 2026-11-24-pongpong-shot → pongpong-shot */
 export function projectSlug(entries) {
-  const first = [...entries].sort((a, b) => a.date - b.date || a.id.localeCompare(b.id))[0];
+  const first = [...entries].sort(byAge)[0];
   return first.id.split('/').pop().replace(/^\d{4}-\d{2}-\d{2}-/, '');
 }
 
-/** 이 프로젝트 노트들(frontmatter+본문)과 규칙 버전의 해시. 노트 순서와는 상관없다 */
+/** 이 프로젝트 노트들(frontmatter+본문)과 규칙 버전의 해시. 노트 순서·git 기록(addedAt)과는 상관없다 */
 export function hashProject(entries) {
   const sorted = [...entries].sort((a, b) => a.id.localeCompare(b.id));
-  const payload = JSON.stringify({ v: PROMPT_VERSION, notes: sorted.map((e) => ({ ...e, date: ymd(e.date) })) });
+  const payload = JSON.stringify({ v: PROMPT_VERSION, notes: sorted.map(({ addedAt, ...e }) => ({ ...e, date: ymd(e.date) })) });
   return createHash('sha256').update(payload).digest('hex').slice(0, 16);
 }
 
@@ -60,13 +63,14 @@ const SYSTEM = `너는 게임 클라이언트 프로그래머 지망생의 포�
 
 ## 고르기
 - 모든 노트를 담지 않는다. 설계 판단, 측정한 결과, 출시·운영 경험처럼 포트폴리오로 보여 줄 만한 것만 고르고, 사소한 작업과 중복은 뺀다.
-- 노트끼리 어긋나면 더 최신 상태를 따른다. 날짜가 같으면 노트 안에서 이름·구조를 바꿨다고 밝힌 쪽을 따른다.
+- 노트는 오래된 순서로 주어진다. **뒤에 나온 노트가 항상 이긴다.** 용어·이름·구조·수치가 어긋나면 뒤 노트를 따른다.
+- 이름이 바뀐 용어는 summary · intro · 모든 줄에서 최신 이름 하나로 통일한다. 앞 노트의 highlight 나 문장을 쓸 때도 사실(수치·결과)은 그대로 두고 용어만 최신 이름으로 바꾼다. 예: 앞 노트의 "씬" 이 뒤 노트에서 "코어 루프" 로 바뀌었으면 "씬이 2개에서 21개로" 는 "코어 루프가 2개에서 21개로" 로 쓴다.
 
 ## 사실
 - 노트에 적힌 것만 쓴다. 수치·기술·기간·역할을 더하지 않고, 따로 적힌 두 사실을 "A 때문에 B" 로 이어 붙이지 않는다.
 - "→" 뒤에는 노트에 적힌 결과·이유만 쓴다. 노트에 결과가 없으면 "→" 없이 한 일만 쓴다. 노트에 없는 효과·대상(예: "팀이 함께 쓰는 기반", "유지보수가 쉬워졌다")을 붙이지 않는다.
 - 노트보다 강한 말로 바꾸지 않는다 ("도입했다" 를 "해결했다" 로, "줄였다" 를 "크게 줄였다" 로 쓰지 않는다).
-- 누가 정했고 누가 구현했는지(나 / 팀원 / Claude Code)는 노트 표현을 그대로 지킨다.
+- 누가 정했고 누가 구현했는지(나 / 팀원 / Claude Code)는 노트 표현을 그대로 지킨다. 노트 표현을 지킬 때도 용어 이름은 최신 이름을 쓴다.
 - 결과 동사(해결했다·개선했다·향상했다·최적화했다·성공했다·효율화했다)와 정도 부사(크게·대폭·획기적으로)는 노트에 같은 말이나 같은 결과가 적혀 있을 때만 쓴다. 노트가 "도입했다" 에서 끝나면 포폴도 "도입했다" 에서 끝낸다.
 - 이 사실 규칙은 summary · intro · 모든 줄에 똑같이 적용된다. 내기 전에 문장마다 근거 노트의 어느 문장인지 짚어 보고, 짚을 수 없는 말은 노트 표현으로 바꾸거나 지운다.
 - 팀 프로젝트면 노트에 적힌 대로 내가 맡은 부분만 쓴다. AI 와 일을 나눈 노트는 그 표현을 지킨다 (예: "구조는 내가 정했고 구현은 Claude Code").
@@ -76,8 +80,9 @@ const SYSTEM = `너는 게임 클라이언트 프로그래머 지망생의 포�
 - 줄 안에 링크, 노트 제목, 마크다운 강조를 넣지 않는다.`;
 
 /** 프롬프트에 넣을 노트 (이미지는 뺀다) */
-function noteForPrompt(entry) {
+function noteForPrompt(entry, order) {
   const facts = [
+    ['순서', order],
     ['id', entry.id],
     ['날짜', ymd(entry.date)],
     ['제목', entry.title],
@@ -99,7 +104,7 @@ function noteForPrompt(entry) {
 export function buildProjectPrompt(name, entries) {
   return {
     system: SYSTEM,
-    prompt: `프로젝트: ${name}\n노트 ${entries.length}개 (오래된 순)\n\n${entries.map(noteForPrompt).join('\n\n')}`,
+    prompt: `프로젝트: ${name}\n노트 ${entries.length}개 (오래된 순 — 뒤에 나온 노트가 최신이고 항상 이긴다)\n\n${entries.map((e, i) => noteForPrompt(e, i + 1)).join('\n\n')}`,
   };
 }
 

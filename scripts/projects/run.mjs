@@ -5,8 +5,9 @@
 //   npm run projects -- --project 퐁퐁샷     하나만 (해시 무시)
 //
 // GitHub Actions(portfolio.yml)가 노트가 바뀐 push 마다 돌린다.
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, rm } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { aiEnabled, generateObject } from '../lib/ai.mjs';
 import { loadDiary } from '../lib/diary.mjs';
@@ -38,7 +39,26 @@ async function existingFiles() {
   return found;
 }
 
-const groups = groupProjects(await loadDiary());
+/** 노트 파일이 git 에 처음 들어온 시각 (초). 같은 날 쓴 노트의 순서를 가린다. git 기록이 없으면 빈 Map */
+function addedTimes() {
+  /** @type {Map<string, number>} */
+  const times = new Map();
+  try {
+    const log = execFileSync('git', ['log', '--diff-filter=A', '--format=@%ct', '--name-only', '--', 'src/content/diary'], { encoding: 'utf8' });
+    let time = 0;
+    // 최신 커밋부터 나오므로 덮어쓰면 가장 처음 들어온 시각이 남는다
+    for (const line of log.split('\n')) {
+      if (line.startsWith('@')) time = Number(line.slice(1));
+      else if (line.endsWith('.md')) times.set(basename(line, '.md'), time);
+    }
+  } catch {
+    console.log('git 기록 없음 — 같은 날 노트는 이름순');
+  }
+  return times;
+}
+
+const added = addedTimes();
+const groups = groupProjects((await loadDiary()).map((e) => ({ ...e, addedAt: added.get(e.id.split('/').pop()) })));
 const existing = await existingFiles();
 const date = kstDate();
 
