@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 384" width="600" height="384" role="img" aria-labelledby="title">
+  <title id="title">MetaGame 과 씬 구조: MetaGame 이 씬을 만들고 시작하고 멈춘다. 씬은 결과만 내보낸다. 씬 하나는 GameScene 을 상속한 클래스 하나다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#3b2418" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; fill: #3b2418; text-anchor: middle; }
+    .b { font-weight: 700; }
+    .sub { font-size: 14px; fill: #6b5246; }
+    .end { text-anchor: end; }
+    .start { text-anchor: start; }
+    .box { stroke: #3b2418; stroke-width: 3; }
+    .line { stroke: #3b2418; stroke-width: 3; fill: none; }
+  </style>
+
+  <!-- MetaGame -->
+  <rect class="box" x="151.5" y="21.5" width="297" height="70" fill="#f3d78a" />
+  <text class="b" x="300" y="51" font-size="17">MetaGame</text>
+  <text class="sub" x="300" y="75">씬의 수명과 순서</text>
+
+  <!-- MetaGame → 씬 -->
+  <line class="line" x1="250" y1="93" x2="250" y2="141" marker-end="url(#arrow)" />
+  <text class="sub end" x="238" y="128">만들기 · start() · stop()</text>
+
+  <!-- 씬 → MetaGame -->
+  <line class="line" x1="350" y1="153" x2="350" y2="105" marker-end="url(#arrow)" />
+  <text class="sub start" x="362" y="128">결과 (SceneResult)</text>
+
+  <!-- GameScene -->
+  <rect class="box" x="151.5" y="154.5" width="297" height="70" fill="#f2e5c4" />
+  <text class="b" x="300" y="184" font-size="17">GameScene</text>
+  <text class="sub" x="300" y="208">씬 하나 = 클래스 하나</text>
+
+  <!-- 상속 -->
+  <path class="line" d="M300 242 V268 M85 268 H514 M85 268 V302 M228 268 V302 M371 268 V302 M514 268 V302" />
+  <path d="M300 226 L290 243 H310 Z" fill="#fff" stroke="#3b2418" stroke-width="3" stroke-linejoin="miter" />
+  <text class="sub start" x="318" y="258">상속</text>
+
+  <rect class="box" x="21.5" y="303.5" width="127" height="58" fill="#f5dfc7" />
+  <text class="b" x="85" y="338" font-size="16">TitleScene</text>
+
+  <rect class="box" x="164.5" y="303.5" width="127" height="58" fill="#f5dfc7" />
+  <text class="b" x="228" y="338" font-size="16">LobbyScene</text>
+
+  <rect class="box" x="307.5" y="303.5" width="127" height="58" fill="#f5dfc7" />
+  <text class="b" x="371" y="338" font-size="16">IngameScene</text>
+
+  <rect class="box" x="450.5" y="303.5" width="127" height="58" fill="#f5dfc7" />
+  <text class="b" x="514" y="329" font-size="16">그 밖의 씬</text>
+  <text class="sub" x="514" y="350">18개</text>
+</svg>

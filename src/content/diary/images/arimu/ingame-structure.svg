@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 408" width="600" height="408" role="img" aria-labelledby="title">
+  <title id="title">인게임 구조: IngameScene 이 부품을 모두 들고 잇는다. 리듬 버튼 Model 의 판정을 받아 전장에 스킬을 지시하고, 아군이 죽으면 그 버튼을 끈다. 리듬 버튼은 Model, ViewModel, View 로 나뉜다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#3b2418" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; fill: #3b2418; text-anchor: middle; }
+    .b { font-weight: 700; }
+    .sub { font-size: 14px; fill: #6b5246; }
+    .end { text-anchor: end; }
+    .start { text-anchor: start; }
+    .box { stroke: #3b2418; stroke-width: 3; }
+    .line { stroke: #3b2418; stroke-width: 3; fill: none; }
+  </style>
+
+  <!-- IngameScene -->
+  <rect class="box" x="21.5" y="21.5" width="557" height="70" fill="#f3d78a" />
+  <text class="b" x="300" y="51" font-size="17">IngameScene</text>
+  <text class="sub" x="300" y="75">부품을 모두 들고 start() 에서 잇는다</text>
+
+  <!-- 리듬 버튼 Model ↔ IngameScene -->
+  <line class="line" x1="120" y1="169" x2="120" y2="105" marker-end="url(#arrow)" />
+  <text class="sub end" x="108" y="136">판정</text>
+  <line class="line" x1="180" y1="93" x2="180" y2="157" marker-end="url(#arrow)" />
+  <text class="sub start" x="192" y="136">버튼 끄기</text>
+
+  <!-- IngameScene ↔ 전장 Model -->
+  <line class="line" x1="420" y1="93" x2="420" y2="157" marker-end="url(#arrow)" />
+  <text class="sub end" x="408" y="136">스킬 지시</text>
+  <line class="line" x1="480" y1="169" x2="480" y2="105" marker-end="url(#arrow)" />
+  <text class="sub start" x="492" y="136">사망</text>
+
+  <!-- 리듬 버튼: Model · ViewModel · View -->
+  <rect class="box" x="41.5" y="170.5" width="217" height="62" fill="#f5dfc7" />
+  <text class="b" x="150" y="197" font-size="16">리듬 버튼 Model</text>
+  <text class="sub" x="150" y="219">RhythmButtonPanel</text>
+
+  <line class="line" x1="150" y1="261" x2="150" y2="246" marker-end="url(#arrow)" />
+  <text class="sub start" x="164" y="254">읽기</text>
+
+  <rect class="box" x="41.5" y="262.5" width="217" height="46" fill="#f2e5c4" />
+  <text class="b" x="150" y="291" font-size="16">리듬 버튼 ViewModel</text>
+
+  <line class="line" x1="150" y1="337" x2="150" y2="322" marker-end="url(#arrow)" />
+  <text class="sub start" x="164" y="330">읽기</text>
+
+  <rect class="box" x="41.5" y="338.5" width="217" height="46" fill="#f2e5c4" />
+  <text class="b" x="150" y="367" font-size="16">리듬 버튼 View</text>
+
+  <!-- 전장 Model -->
+  <rect class="box" x="341.5" y="170.5" width="217" height="62" fill="#f5dfc7" />
+  <text class="b" x="450" y="197" font-size="16">전장 Model</text>
+  <text class="sub" x="450" y="219">Battlefield · Unit</text>
+
+  <!-- ViewModel 은 유닛을 읽기만 한다 -->
+  <path class="line" d="M260 285.5 H450 V246" stroke-dasharray="7 5" marker-end="url(#arrow)" />
+  <text class="sub" x="352" y="275">체력 · 텐션 읽기</text>
+
+  <text class="sub" x="450" y="345">전장 · 콤보 · 얼티밋 게이지 ·</text>
+  <text class="sub" x="450" y="366">카운트다운도 같은 모양</text>
+</svg>
