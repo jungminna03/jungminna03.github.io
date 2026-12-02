@@ -1,6 +1,142 @@
 {
-  "updatedAt": "2026-12-01T10:35:56.554Z",
+  "updatedAt": "2026-12-02T17:21:25.735Z",
   "jobs": [
+    {
+      "id": "hrmos:colorfulpalette:BB-06-03a",
+      "title": "【新規開発】カットシーンデザイナー（3D）",
+      "location": "東京都目黒区青葉台3-6-28 住友不動産青葉台タワー",
+      "url": "https://hrmos.co/pages/colorfulpalette/jobs/BB-06-03a",
+      "department": "中途採用",
+      "source": "hrmos",
+      "company": "Colorful Palette",
+      "companyKey": "hrmos:colorfulpalette",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "low",
+        "score": -1,
+        "family": "art",
+        "reason": "직군이 달라요 (아트) · 기술 일치: Unity"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_01_01_01",
+      "title": "【社員】Unityエンジニア",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_01_01_01",
+      "department": "エンジニア",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "good",
+        "score": 8,
+        "family": "client",
+        "reason": "희망 직무 (클라이언트·게임플레이) · 기술 일치: C#, Unity, UniTask"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_01_01_02",
+      "title": "【社員】グラフィックスエンジニア",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_01_01_02",
+      "department": "エンジニア",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "good",
+        "score": 5,
+        "family": "tools",
+        "reason": "툴·엔진 · 기술 일치: C#, Unity, UniTask"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_01_01_04",
+      "title": "【社員】MLエンジニア",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_01_01_04",
+      "department": "エンジニア",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "maybe",
+        "score": 4,
+        "family": "programmer",
+        "reason": "프로그래머 · 기술 일치: C#, Unity"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_02_01_06",
+      "title": "【社員】＜第二新卒歓迎！＞2D・3Dクリエイターオープンポジション",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_02_01_06",
+      "department": "クリエイター",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "low",
+        "score": 0,
+        "family": "other",
+        "reason": "직군이 달라요 (비개발 직군) · 신입·인턴 대상 · 기술 일치: Unity"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_02_02_04",
+      "title": "【業務委託／派遣】UIデザイナー / 大ヒットIPから完全新規開発プロジェクトまで！ご経験を活かせるプロジェクトへアサインします！",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_02_02_04",
+      "department": "クリエイター",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "low",
+        "score": -1,
+        "family": "art",
+        "reason": "직군이 달라요 (아트) · 기술 일치: Unity"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_04_01_01",
+      "title": "【社員】QA",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_04_01_01",
+      "department": "その他",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "low",
+        "score": -3,
+        "family": "other",
+        "reason": "직군이 달라요 (비개발 직군)"
+      }
+    },
+    {
+      "id": "hrmos:sumzap:09_04_02_01",
+      "title": "【業務委託／派遣】QA",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/sumzap/jobs/09_04_02_01",
+      "department": "その他",
+      "source": "hrmos",
+      "company": "Sumzap",
+      "companyKey": "hrmos:sumzap",
+      "firstSeenAt": "2026-12-02T17:21:25.735Z",
+      "fit": {
+        "level": "low",
+        "score": -3,
+        "family": "other",
+        "reason": "직군이 달라요 (비개발 직군)"
+      }
+    },
     {
       "id": "greenhouse:sonyinteractiveentertainmentglobal:6262298004",
       "title": "PlayStation オンラインサービス ソーシャル機能サーバー開発ソフトウェアエンジニア",
@@ -561,40 +697,6 @@
         "score": -2,
         "family": "art",
         "reason": "직군이 달라요 (아트)"
-      }
-    },
-    {
-      "id": "hrmos:bandainamcostudios:050_0130_of010_0500_0010",
-      "title": "コーポレートITエンジニア",
-      "location": "東京都江東区永代2丁目37-25",
-      "url": "https://hrmos.co/pages/bandainamcostudios/jobs/050_0130_of010_0500_0010",
-      "department": "バックオフィス（IT/事務）職",
-      "source": "hrmos",
-      "company": "Bandai Namco Studios",
-      "companyKey": "hrmos:bandainamcostudios",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 2,
-        "family": "programmer",
-        "reason": "프로그래머"
-      }
-    },
-    {
-      "id": "hrmos:bandainamcostudios:050_0130_of010_0500_0020",
-      "title": "ITセキュリティエンジニア",
-      "location": "東京都江東区永代2丁目37-25",
-      "url": "https://hrmos.co/pages/bandainamcostudios/jobs/050_0130_of010_0500_0020",
-      "department": "バックオフィス（IT/事務）職",
-      "source": "hrmos",
-      "company": "Bandai Namco Studios",
-      "companyKey": "hrmos:bandainamcostudios",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "low",
-        "score": 1,
-        "family": "server",
-        "reason": "서버·인프라"
       }
     },
     {
@@ -3131,125 +3233,6 @@
       }
     },
     {
-      "id": "hrmos:sumzap:01_01_01",
-      "title": "【社員】Unityエンジニア",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/01_01_01",
-      "department": "エンジニア",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "good",
-        "score": 7,
-        "family": "client",
-        "reason": "희망 직무 (클라이언트·게임플레이) · 기술 일치: C#, Unity"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:01_01_02",
-      "title": "【社員】Unityエンジニア（新規IPプロジェクト/テックリード候補）",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/01_01_02",
-      "department": "エンジニア",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 2,
-        "family": "client",
-        "reason": "희망 직무 (클라이언트·게임플레이) · 시니어·리드 직급이라 경력이 필요해요 · 기술 일치: C#, Unity"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:01_01_03",
-      "title": "【社員】グラフィックスエンジニア（開発推進室）",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/01_01_03",
-      "department": "エンジニア",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 4,
-        "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C#, Unity"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:01_01_04",
-      "title": "【社員】テクニカルアーティスト（開発推進室）",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/01_01_04",
-      "department": "エンジニア",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 3,
-        "family": "techart",
-        "reason": "테크니컬 아티스트 · 기술 일치: C#, Unity"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:01_01_05",
-      "title": "【社員】MLエンジニア（開発推進室）",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/01_01_05",
-      "department": "エンジニア",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 4,
-        "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: C#, Unity"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:03_01_04",
-      "title": "【社員】＜第二新卒大歓迎！＞英語力を活かせる！カジュアルゲームの企画・マーケティング",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/03_01_04",
-      "department": "企画",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 3,
-        "family": "design",
-        "reason": "게임 기획 · 신입·인턴 대상"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:04_01_01",
-      "title": "【社員】QA（新規IPまたは運用IP/ご経験に応じて該当プロジェクトは相談させていただきます）",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/04_01_01",
-      "department": "その他",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "low",
-        "score": -3,
-        "family": "other",
-        "reason": "직군이 달라요 (비개발 직군)"
-      }
-    },
-    {
       "id": "greenhouse:scopely:5490347008",
       "title": "Senior Anticheat Engineer",
       "location": "JP - Tokyo, Japan",
@@ -3539,55 +3522,54 @@
     }
   ],
   "recommendations": {
-    "generatedAt": "2026-12-01T10:35:56.554Z",
+    "generatedAt": "2026-12-02T17:21:25.735Z",
     "model": "claude-opus-5-5",
-    "inputHash": "a9b1fa68957b8dfb365d19e255ef93b18d941da2",
+    "inputHash": "6de27e1646b06cd6cc71e00db8c6dc95ddcfdbaf",
     "picks": [
       {
         "type": "match",
         "jobId": "hrmos:colorfulpalette:AG-02-2026",
-        "reason": "신입 대상 인턴이라 경력 요건이 없고, 프로세카와 같은 리듬 게임 장르입니다. Project Arimu에서 리듬 판정 틀과 스토리·튜토리얼 연출을 직접 설계했고, Unity·C#으로 모바일 게임(Deadlands)을 출시해 3개월 운영한 기록도 있어 운영 타이틀 개발과 잘 맞습니다. 일본어는 N1이라 협업 언어 문제도 없습니다.",
+        "reason": "신입 대상 인턴이라 경력 요건 부담이 없습니다. 프로세카는 리듬&어드벤처 게임인데, Project Arimu에서 리듬 전투와 미니게임을 하나의 판정 틀로 묶고 스토리 연출 시스템을 설계한 경험과 직접 이어집니다. Unity·C# 기반 출시 경험(Deadlands, Google Play 운영 3개월)도 운영 타이틀 개발과 잘 맞습니다.",
         "gaps": [
-          "Arimu는 C++/Siv3D라서 최근 Unity 작업물을 보강하면 좋음",
-          "대규모 운영 타이틀 구조(에셋 관리·성능 최적화) 학습 근거가 없음",
-          "Claude Code 구현분과 본인 설계분을 명확히 구분해 설명할 준비"
+          "대규모 운영 타이틀 기준의 성능 최적화·프로파일링 경험 기록이 부족함",
+          "Unity 에디터 확장이나 툴 제작 사례를 하나 정리해 두면 좋음"
         ],
-        "tip": "리듬 액션 게임에서 미니게임까지 하나의 리듬 판정 틀로 통일한 설계 판단과, 플레이어 입장에서 고친 튜토리얼·입력 원칙을 강조하세요."
+        "tip": "Arimu의 리듬 판정 통합과 대본→연출 명령 변환 구조를 '운영 중에 콘텐츠를 계속 붙이기 쉬운 설계'로 묶어 설명하세요."
       },
       {
         "type": "reach",
-        "jobId": "hrmos:cygames:0000020",
-        "reason": "공고의 이벤트·컷신 연출, 플래그/시퀀스 기반 진행 제어는 Arimu의 StoryManager(스토리 77개 분리)와 조종권 스택 설계와 직접 겹칩니다. 다만 경력직 공고이고 콘솔·3D 경험이 없으며, C++ 구현의 상당 부분을 Claude Code가 맡아 상향 지원입니다.",
+        "jobId": "hrmos:colorfulpalette:BB-09-01a",
+        "reason": "경력 채용이라 게임 개발 실무 경험이 필수입니다. 다만 공고가 요구하는 코어 시스템·UI 시스템·리소스 관리 설계는 project.exe의 씬 FSM + VContainer 스코프 기반 자동 정리 구조와 Deadlands의 SO 확장 구조로 보여줄 수 있습니다. N1 요건도 충족해 도전해 볼 만합니다.",
         "gaps": [
-          "3D 캐릭터·카메라 제어 경험 부재",
-          "C++ 직접 구현 역량을 증명할 코드 샘플 필요",
-          "상용 엔진(UE/Unity) 기반 콘솔 개발 경험 없음"
+          "회사 소속 상용 개발 실무 경력이 없음 (학부 연구실 출시작만 있음)",
+          "3D 게임 개발 경험이 기록에 없음",
+          "CI/CD 경험 기록이 없음"
         ],
-        "tip": "대본을 연출 명령으로 자동 변환하는 파이프라인과, 유닛 중복 생성을 구조적으로 막은 스토리 시스템 설계를 시퀀스 제어 경험으로 연결하세요."
+        "tip": "후임이 인수인계 없이 업데이트 2건을 진행한 Deadlands 사례를 '실무 수준의 운영·확장성 설계' 근거로 앞에 내세우세요."
       },
       {
         "type": "interest",
         "jobId": "hrmos:colorfulpalette:AI-02-2026",
-        "reason": "신입 인턴이고 Unity 신규 타이틀의 기능 개발과 Editor 확장 툴 제작이 업무입니다. Deadlands에서 SO와 추상화로 후임이 코드를 몰라도 콘텐츠를 추가하게 만든 경험이 개발 효율화 툴 업무와 잘 맞습니다.",
+        "reason": "관심 기업 Colorful Palette의 신입 인턴으로, 신규 타이틀의 기능 개발과 에디터 확장 툴 제작을 맡습니다. 프레임워크 설계와 AI 이미지 생성 툴·Electron 위젯처럼 남이 쓰는 도구를 만든 경험이 툴 업무와 맞고, 캐릭터 중심 게임이라는 방향도 Arimu와 비슷합니다.",
         "gaps": [
-          "풀 3D 게임 개발 경험 없음",
-          "Unity Editor 확장 작업물이 기록에 없음"
+          "풀 3D 개발 경험이 없음",
+          "Unity 에디터 확장 실적을 따로 만들어 두면 좋음"
         ],
-        "tip": "후임이 인수인계 없이 업데이트 2건을 진행한 SO 기반 콘텐츠 추가 구조를 '개발 효율을 높인 설계' 사례로 내세우세요."
+        "tip": "'코드를 몰라도 콘텐츠를 추가할 수 있는 구조'를 반복해서 만들어 온 점을 툴·개발 효율 관점으로 강조하세요."
       }
     ],
     "ratings": {
-      "hrmos:sumzap:01_01_01": {
+      "hrmos:sumzap:09_01_01_01": {
         "level": "low",
-        "reason": "Unity/C# 실무 3년 이상 필수라 신입에겐 요건 미달"
+        "reason": "Unity 실무 3년 이상 필수인 테크리드 포지션이라 신입에겐 무리"
       },
       "smartrecruiters:KeywordsStudios:744000146667289": {
         "level": "low",
-        "reason": "UE 실무 수년과 콘솔 출시 경력 요구, UE 경험 없음"
+        "reason": "UE 실무 수년과 콘솔 출시 경험 필요, 기록 없음"
       },
       "smartrecruiters:KeywordsStudios:744000146664081": {
         "level": "low",
-        "reason": "UE 실무 수년·콘솔 출시 필요, 일본 거주 조건도 있음"
+        "reason": "UE 실무 수년과 콘솔 출시 경험 필요, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0060_ta020_0500_0020": {
         "level": "low",
@@ -3595,19 +3577,19 @@
       },
       "hrmos:cygames:0000021": {
         "level": "maybe",
-        "reason": "TS·Svelte·Tailwind 경험은 맞지만 게임 클라 희망과 다름"
+        "reason": "TS·Svelte·Tailwind 경험은 맞지만 희망 직무와 다르고 경력 채용"
       },
       "hrmos:cygames:1984149015409414197": {
         "level": "low",
-        "reason": "업무위탁(프리랜서) 계약이라 해외 신입에게 부적합"
+        "reason": "업무위탁(프리랜서) 계약이라 신입 졸업 예정자에게 부적합"
       },
       "hrmos:colorfulpalette:AG-02-2026": {
         "level": "good",
-        "reason": "신입 인턴, 리듬게임 개발·모바일 출시 경험과 직결"
+        "reason": "신입 인턴, 리듬게임 Arimu와 Unity 출시 경험이 직결"
       },
       "hrmos:colorfulpalette:AI-02-2026": {
         "level": "good",
-        "reason": "신입 인턴, Unity 기능 개발·툴 확장에 SO 설계 경험 부합"
+        "reason": "신입 인턴, 신규 개발·툴 제작에 프레임워크 설계 경험 부합"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0030": {
         "level": "low",
@@ -3615,167 +3597,167 @@
       },
       "hrmos:colorfulpalette:BB-09-01a": {
         "level": "maybe",
-        "reason": "Unity·N1 충족하나 경력직이라 상용 실무 경험 요건이 걸림"
+        "reason": "Unity·N1은 맞지만 상용 실무 경험 필수라 상향 지원"
       },
       "smartrecruiters:KeywordsStudios:744000158458299": {
         "level": "low",
-        "reason": "렌더링·셰이더 실무와 콘솔 출시 경력 필요"
+        "reason": "렌더링 파이프라인·셰이더 실무와 콘솔 출시 경력 필요"
       },
       "smartrecruiters:KeywordsStudios:744000146665815": {
         "level": "low",
-        "reason": "커스텀 엔진 실무 수년·콘솔 출시 경력 요구"
+        "reason": "커스텀 엔진 실무 수년·콘솔 출시 필요, 신입 수준 초과"
       },
       "smartrecruiters:KeywordsStudios:744000146666791": {
         "level": "low",
-        "reason": "커스텀 엔진 실무 수년·콘솔 출시 경력 요구"
+        "reason": "커스텀 엔진 실무 수년·콘솔 출시 필요, 신입 수준 초과"
       },
       "smartrecruiters:KeywordsStudios:744000138021279": {
         "level": "low",
-        "reason": "C++/C# 실무 수년 요구, 신입에겐 경력 요건 미달"
+        "reason": "C++/C#은 맞지만 소프트웨어 실무 수년 요구"
       },
       "smartrecruiters:KeywordsStudios:744000138021024": {
         "level": "low",
-        "reason": "실무 수년 요구, 일본 거주 조건까지 있음"
+        "reason": "C++/C#은 맞지만 실무 수년 요구, 일본 거주 조건"
+      },
+      "hrmos:sumzap:09_01_01_02": {
+        "level": "low",
+        "reason": "셰이더·URP·DCC 툴 경험이 기록에 없음"
       },
       "hrmos:colorfulpalette:BB-09-04a": {
         "level": "low",
-        "reason": "그래픽스·셰이더 경력직, 관련 기록 없음"
+        "reason": "그래픽스·셰이더 실무 요구, 해당 경험 기록 없음"
       },
       "smartrecruiters:KeywordsStudios:744000138021559": {
         "level": "low",
-        "reason": "실시간 네트워킹 수년·타이틀 출시 경력 필요"
+        "reason": "실시간 네트워킹 실무 수년 필요, 서버 경험 없음"
       },
       "smartrecruiters:KeywordsStudios:744000138021509": {
         "level": "low",
-        "reason": "게임 서버·저수준 네트워크 경력 요구"
+        "reason": "실시간 네트워킹 실무 수년 필요, 서버 경험 없음"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0100_0010": {
         "level": "low",
-        "reason": "C++ 게임 개발 3년 이상 필수, 신입 미달"
+        "reason": "C++ 게임 개발 3년 이상 필수, C++ 경력은 개인작뿐"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0020": {
         "level": "low",
-        "reason": "상용 3D 그래픽스·HLSL 실무 필요"
+        "reason": "상용 3D 그래픽스·HLSL 경험 필수, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0040": {
         "level": "low",
-        "reason": "C++ 가정용 게임 5년 이상 필수"
+        "reason": "C++ 콘솔·PC 개발 5년 이상 필수"
       },
       "hrmos:colorfulpalette:AJ-02-2026": {
         "level": "low",
-        "reason": "신입 인턴이지만 3D 그래픽스·셰이더 기록이 없음"
+        "reason": "신입 인턴이나 3D 그래픽스·셰이더 경험이 기록에 없음"
       },
       "hrmos:colorfulpalette:Z-12a": {
         "level": "low",
-        "reason": "UE 실무 경험 필수, UE 사용 기록 없음"
+        "reason": "Unreal Engine 실무 경험 필수, UE 경험 없음"
       },
       "hrmos:colorfulpalette:ZZ-02-01": {
         "level": "low",
-        "reason": "그래픽스 인턴, 렌더링·셰이더 경험 근거 없음"
+        "reason": "그래픽스 인턴, 렌더링·셰이더 경험이 기록에 없음"
+      },
+      "hrmos:sumzap:09_01_01_04": {
+        "level": "low",
+        "reason": "ML 전문지식·실무 필수, ComfyUI 운영만으로는 부족"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0010": {
         "level": "low",
-        "reason": "콘솔 개발 경험 필수, ECS 등 엔진 실무 없음"
+        "reason": "C++ 실무와 콘솔 개발 경험 필수, 신입에 무리"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0020": {
         "level": "low",
-        "reason": "WPF 앱·UE 확장 개발 실무 필수, 기록 없음"
+        "reason": "WPF 앱·엔진 확장 실무 필수, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0030": {
         "level": "low",
-        "reason": "DX12/Vulkan·PBR·콘솔 경험 필수"
+        "reason": "DX12/Vulkan·PBR·콘솔 경험 필수, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0050": {
-        "level": "maybe",
-        "reason": "C#/C++ 게임 개발은 있으나 에디터·현지화 경험 없음"
+        "level": "low",
+        "reason": "C# 에디터 개발·로컬라이즈 경험 필수, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0060": {
         "level": "low",
-        "reason": "사운드 개발 실무 필수, 관련 기록 없음"
+        "reason": "사운드 개발 업무 경험 필수, 해당 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0080": {
         "level": "low",
-        "reason": "테스트 자동화 3년 이상·CI/CD 실무 필요"
+        "reason": "테스트 설계 실무 3년 이상·CI/CD 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0081": {
         "level": "low",
-        "reason": "테스트 계획·설계 실무 경험 필요, 직무도 다름"
+        "reason": "테스트 계획·관리 실무 필요, 희망 직무와도 거리 멂"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0082": {
         "level": "low",
-        "reason": "대규모 CI/CD·클라우드 운영 경력 필요"
+        "reason": "대규모 CI/CD 구축·운영 실무 필수, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0083": {
         "level": "low",
-        "reason": "상류 설계 실무·Python 등 요건, 신입에 과함"
+        "reason": "요구정의 등 상류 설계 실무와 CS 전문성 요구"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0090": {
-        "level": "maybe",
-        "reason": "MVVM·툴 제작은 있으나 WPF·C# GUI 실무가 없음"
+        "level": "low",
+        "reason": "MVVM은 맞지만 WPF·C# GUI 실무 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_1000": {
         "level": "low",
-        "reason": "C++ 실무·콘솔 개발 경험 필수"
+        "reason": "C++ 실무와 콘솔 개발 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0080_qa010_0500_0010": {
         "level": "low",
-        "reason": "QA 자동화·CI 인프라 직무, 관련 경험 없음"
+        "reason": "자동 테스트·Jenkins 등 QA 인프라 경험 없음"
       },
       "hrmos:cygames:0000029": {
         "level": "low",
-        "reason": "Swift·iOS 경험 기록 없음"
+        "reason": "Swift·iOS 개발 경험이 기록에 없음"
       },
       "hrmos:cygames:0000030": {
         "level": "maybe",
-        "reason": "Kotlin·MVVM 앱 개발 경험 있으나 1순위 직무 아님"
+        "reason": "Kotlin MVVM 앱 경험은 있으나 희망 직무와 다르고 경력 채용"
       },
       "hrmos:cygames:1984149015409414200": {
         "level": "low",
-        "reason": "프리랜서 계약, Swift 경험 없음"
+        "reason": "업무위탁 계약이고 iOS 경험 없음"
       },
       "hrmos:cygames:1984149015409414201": {
         "level": "low",
-        "reason": "프리랜서 계약이라 해외 신입에게 부적합"
-      },
-      "hrmos:sumzap:01_01_03": {
-        "level": "low",
-        "reason": "URP·HLSL·DCC 툴 경험 근거 없음"
-      },
-      "hrmos:sumzap:01_01_05": {
-        "level": "low",
-        "reason": "ML 전문지식·실무 필수, 관련 기록 없음"
-      },
-      "hrmos:sumzap:01_01_02": {
-        "level": "low",
-        "reason": "Unity 3년 이상·테크리드 후보로 경력 요건 큼"
+        "reason": "업무위탁 계약이라 신입 졸업 예정자에게 부적합"
       },
       "hrmos:colorfulpalette:BB-13-06a": {
         "level": "low",
-        "reason": "TA·리거 실무 경험 필수, 해당 없음"
+        "reason": "TA·리거 실무 경험 필수, 기록 없음"
       },
       "hrmos:cygames:0000019": {
         "level": "maybe",
-        "reason": "모바일 Unity 출시 경험 부합, 다만 경력직 채용"
+        "reason": "Unity 모바일 출시·설계 경험 부합, 경력 채용이라 상향"
       },
       "hrmos:cygames:0000020": {
         "level": "maybe",
-        "reason": "컷신·시퀀스 제어 설계 경험 맞으나 경력·3D 부족"
+        "reason": "Arimu의 연출·시퀀스 제어 경험 부합, 3D·콘솔 경력은 부족"
       },
       "hrmos:cygames:0000082": {
         "level": "maybe",
-        "reason": "오사카 희망 충족, 연출·진행 설계 맞지만 경력직"
+        "reason": "오사카 근무, 게임 진행·연출 시스템 경험 부합, 경력 채용"
       },
       "hrmos:cygames:1984149015409414195": {
         "level": "low",
-        "reason": "프리랜서 계약, 신입이 받기 어려운 형태"
+        "reason": "업무위탁 계약이라 신입 졸업 예정자에게 부적합"
       },
       "hrmos:cygames:1984149015409414196": {
         "level": "low",
-        "reason": "프리랜서 계약, 콘솔 실무 경험도 없음"
+        "reason": "업무위탁 계약이라 신입 졸업 예정자에게 부적합"
       },
       "hrmos:cygames:1984149015409414233": {
         "level": "low",
-        "reason": "프리랜서 계약이라 해외 신입에게 부적합"
+        "reason": "업무위탁 계약이라 신입 졸업 예정자에게 부적합"
+      },
+      "hrmos:bandainamcostudios:050_0040_en020_0500_0020": {
+        "level": "low",
+        "reason": "C++ 3년 이상과 게임 AI 전문지식 필수"
       }
     }
   }

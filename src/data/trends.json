@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-01T10:37:05.851Z",
+  "generatedAt": "2026-12-02T17:22:28.414Z",
   "window": {
     "days": 30,
-    "from": "2026-11-01",
-    "to": "2026-12-01",
+    "from": "2026-11-03",
+    "to": "2026-12-03",
     "complete": true
   },
   "method": {
@@ -11,220 +11,220 @@
     "priceRealization": 0.7,
     "tractionReviews": 10
   },
-  "total": 5662,
+  "total": 5755,
   "indie": {
-    "releases": 1917,
-    "paid": 1761,
-    "free": 156,
+    "releases": 1966,
+    "paid": 1814,
+    "free": 152,
     "withTraction": 330,
     "genres": [
       {
         "id": 599,
         "name": "시뮬레이션",
         "en": "Simulation",
-        "releases": 538,
-        "traction": 125,
-        "revenue": 4464345,
-        "median": 105,
-        "perRelease": 8298,
-        "positive": 80,
+        "releases": 544,
+        "traction": 119,
+        "revenue": 4831885,
+        "median": 121,
+        "perRelease": 8882,
+        "positive": 81,
         "youtube": 0,
         "top": {
           "appid": 5266240,
           "name": "Potato Please",
           "url": "https://store.steampowered.com/app/5266240/",
-          "revenue": 992307
+          "revenue": 1000489
         }
       },
       {
         "id": 9,
         "name": "전략",
         "en": "Strategy",
-        "releases": 504,
+        "releases": 511,
         "traction": 70,
-        "revenue": 2188922,
+        "revenue": 2314897,
         "median": 0,
-        "perRelease": 4343,
-        "positive": 84,
+        "perRelease": 4530,
+        "positive": 85,
         "youtube": 0,
         "top": {
           "appid": 4459590,
           "name": "Slotbound",
           "url": "https://store.steampowered.com/app/4459590/",
-          "revenue": 667132
+          "revenue": 679929
         }
       },
       {
         "id": 1664,
         "name": "퍼즐",
         "en": "Puzzle",
-        "releases": 374,
-        "traction": 53,
-        "revenue": 1022547,
+        "releases": 395,
+        "traction": 56,
+        "revenue": 1106328,
         "median": 0,
-        "perRelease": 2734,
+        "perRelease": 2801,
         "positive": 88,
         "youtube": 0,
         "top": {
           "appid": 4088360,
           "name": "Funeral for the Sun",
           "url": "https://store.steampowered.com/app/4088360/",
-          "revenue": 360600
+          "revenue": 393763
         }
       },
       {
         "id": 1773,
         "name": "아케이드",
         "en": "Arcade",
-        "releases": 257,
+        "releases": 264,
         "traction": 26,
-        "revenue": 346333,
+        "revenue": 330246,
         "median": 0,
-        "perRelease": 1348,
+        "perRelease": 1251,
         "positive": 88,
         "youtube": 0,
         "top": {
           "appid": 3739580,
           "name": "KORRIDOR",
           "url": "https://store.steampowered.com/app/3739580/",
-          "revenue": 125339
-        }
-      },
-      {
-        "id": 97376,
-        "name": "아늑함",
-        "en": "Cozy",
-        "releases": 226,
-        "traction": 50,
-        "revenue": 1342241,
-        "median": 84,
-        "perRelease": 5939,
-        "positive": 89,
-        "youtube": 0,
-        "top": {
-          "appid": 4521650,
-          "name": "Farm & Feast",
-          "url": "https://store.steampowered.com/app/4521650/",
-          "revenue": 418212
+          "revenue": 134568
         }
       },
       {
         "id": 3959,
         "name": "로그라이트",
         "en": "Roguelite",
-        "releases": 218,
-        "traction": 34,
-        "revenue": 2128446,
-        "median": 21,
-        "perRelease": 9764,
+        "releases": 225,
+        "traction": 35,
+        "revenue": 2164582,
+        "median": 42,
+        "perRelease": 9620,
         "positive": 88,
         "youtube": 0,
         "top": {
           "appid": 3669620,
           "name": "Warhammer Survivors",
           "url": "https://store.steampowered.com/app/3669620/",
-          "revenue": 1153053
+          "revenue": 1161778
         }
       },
       {
-        "id": 615955,
-        "name": "아이들러",
-        "en": "Idler",
-        "releases": 202,
-        "traction": 48,
-        "revenue": 886824,
+        "id": 97376,
+        "name": "아늑함",
+        "en": "Cozy",
+        "releases": 224,
+        "traction": 47,
+        "revenue": 1510755,
         "median": 105,
-        "perRelease": 4390,
-        "positive": 81,
+        "perRelease": 6744,
+        "positive": 89,
         "youtube": 0,
         "top": {
-          "appid": 5472080,
-          "name": "SHRED A BILLION",
-          "url": "https://store.steampowered.com/app/5472080/",
-          "revenue": 527123
+          "appid": 4521650,
+          "name": "Farm & Feast",
+          "url": "https://store.steampowered.com/app/4521650/",
+          "revenue": 436886
         }
       },
       {
         "id": 122,
         "name": "RPG",
         "en": "RPG",
-        "releases": 197,
-        "traction": 45,
-        "revenue": 1830803,
+        "releases": 198,
+        "traction": 43,
+        "revenue": 2117978,
         "median": 63,
-        "perRelease": 9293,
-        "positive": 84,
+        "perRelease": 10697,
+        "positive": 85,
         "youtube": 0,
         "top": {
           "appid": 3669620,
           "name": "Warhammer Survivors",
           "url": "https://store.steampowered.com/app/3669620/",
-          "revenue": 1153053
+          "revenue": 1161778
+        }
+      },
+      {
+        "id": 615955,
+        "name": "아이들러",
+        "en": "Idler",
+        "releases": 196,
+        "traction": 45,
+        "revenue": 904127,
+        "median": 115,
+        "perRelease": 4613,
+        "positive": 82,
+        "youtube": 0,
+        "top": {
+          "appid": 5472080,
+          "name": "SHRED A BILLION",
+          "url": "https://store.steampowered.com/app/5472080/",
+          "revenue": 559270
         }
       },
       {
         "id": 1716,
         "name": "로그라이크",
         "en": "Roguelike",
-        "releases": 181,
-        "traction": 31,
-        "revenue": 2243615,
-        "median": 78,
-        "perRelease": 12396,
-        "positive": 89,
+        "releases": 182,
+        "traction": 30,
+        "revenue": 2316272,
+        "median": 84,
+        "perRelease": 12727,
+        "positive": 90,
         "youtube": 0,
         "top": {
           "appid": 3669620,
           "name": "Warhammer Survivors",
           "url": "https://store.steampowered.com/app/3669620/",
-          "revenue": 1153053
+          "revenue": 1161778
         }
       },
       {
         "id": 12472,
         "name": "경영",
         "en": "Management",
-        "releases": 150,
-        "traction": 35,
-        "revenue": 1562290,
-        "median": 105,
-        "perRelease": 10415,
-        "positive": 82,
+        "releases": 157,
+        "traction": 34,
+        "revenue": 1697019,
+        "median": 82,
+        "perRelease": 10809,
+        "positive": 81,
         "youtube": 0,
         "top": {
           "appid": 4521650,
           "name": "Farm & Feast",
           "url": "https://store.steampowered.com/app/4521650/",
-          "revenue": 418212
+          "revenue": 436886
         }
       },
       {
         "id": 3968,
         "name": "물리",
         "en": "Physics",
-        "releases": 140,
-        "traction": 36,
-        "revenue": 1637266,
-        "median": 47,
-        "perRelease": 11695,
-        "positive": 85,
+        "releases": 144,
+        "traction": 37,
+        "revenue": 1676371,
+        "median": 84,
+        "perRelease": 11641,
+        "positive": 86,
         "youtube": 0,
         "top": {
           "appid": 5266240,
           "name": "Potato Please",
           "url": "https://store.steampowered.com/app/5266240/",
-          "revenue": 992307
+          "revenue": 1000489
         }
       },
       {
         "id": 1667,
         "name": "공포",
         "en": "Horror",
-        "releases": 131,
-        "traction": 35,
-        "revenue": 168041,
-        "median": 147,
-        "perRelease": 1283,
+        "releases": 134,
+        "traction": 36,
+        "revenue": 178933,
+        "median": 229,
+        "perRelease": 1335,
         "positive": 84,
         "youtube": 0,
         "top": {
@@ -235,237 +235,255 @@
         }
       },
       {
-        "id": 1666,
-        "name": "카드 게임",
-        "en": "Card Game",
-        "releases": 122,
-        "traction": 14,
-        "revenue": 233698,
-        "median": 0,
-        "perRelease": 1916,
-        "positive": 94,
-        "youtube": 0,
-        "top": {
-          "appid": 2483700,
-          "name": "HARMA",
-          "url": "https://store.steampowered.com/app/2483700/",
-          "revenue": 76108
-        }
-      },
-      {
-        "id": 3810,
-        "name": "샌드박스",
-        "en": "Sandbox",
-        "releases": 112,
-        "traction": 31,
-        "revenue": 1462333,
-        "median": 179,
-        "perRelease": 13057,
-        "positive": 82,
-        "youtube": 0,
-        "top": {
-          "appid": 4707700,
-          "name": "Gold Mining Simulator - Definitive Edition",
-          "url": "https://store.steampowered.com/app/4707700/",
-          "revenue": 522349
-        }
-      },
-      {
         "id": 42804,
         "name": "액션 로그라이크",
         "en": "Action Roguelike",
-        "releases": 110,
-        "traction": 16,
-        "revenue": 1367441,
+        "releases": 120,
+        "traction": 17,
+        "revenue": 1418117,
         "median": 0,
-        "perRelease": 12431,
+        "perRelease": 11818,
         "positive": 85,
         "youtube": 0,
         "top": {
           "appid": 3669620,
           "name": "Warhammer Survivors",
           "url": "https://store.steampowered.com/app/3669620/",
-          "revenue": 1153053
+          "revenue": 1161778
+        }
+      },
+      {
+        "id": 1666,
+        "name": "카드 게임",
+        "en": "Card Game",
+        "releases": 120,
+        "traction": 13,
+        "revenue": 237454,
+        "median": 0,
+        "perRelease": 1979,
+        "positive": 93,
+        "youtube": 0,
+        "top": {
+          "appid": 2483700,
+          "name": "HARMA",
+          "url": "https://store.steampowered.com/app/2483700/",
+          "revenue": 78291
+        }
+      },
+      {
+        "id": 3810,
+        "name": "샌드박스",
+        "en": "Sandbox",
+        "releases": 113,
+        "traction": 31,
+        "revenue": 1598497,
+        "median": 210,
+        "perRelease": 14146,
+        "positive": 83,
+        "youtube": 0,
+        "top": {
+          "appid": 4707700,
+          "name": "Gold Mining Simulator - Definitive Edition",
+          "url": "https://store.steampowered.com/app/4707700/",
+          "revenue": 532427
         }
       },
       {
         "id": 1721,
         "name": "심리적 공포",
         "en": "Psychological Horror",
-        "releases": 97,
-        "traction": 31,
-        "revenue": 179913,
-        "median": 168,
-        "perRelease": 1855,
+        "releases": 102,
+        "traction": 32,
+        "revenue": 189274,
+        "median": 147,
+        "perRelease": 1856,
         "positive": 84,
         "youtube": 0,
         "top": {
           "appid": 5051090,
           "name": "The Cozy Funemployment",
           "url": "https://store.steampowered.com/app/5051090/",
-          "revenue": 31395
+          "revenue": 31709
         }
       },
       {
         "id": 1774,
         "name": "슈팅",
         "en": "Shooter",
-        "releases": 96,
-        "traction": 11,
-        "revenue": 267906,
+        "releases": 99,
+        "traction": 12,
+        "revenue": 284808,
         "median": 0,
-        "perRelease": 2791,
+        "perRelease": 2877,
         "positive": 91,
         "youtube": 0,
         "top": {
           "appid": 3739580,
           "name": "KORRIDOR",
           "url": "https://store.steampowered.com/app/3739580/",
-          "revenue": 125339
+          "revenue": 134568
         }
       },
       {
         "id": 1741,
         "name": "턴제 전략",
         "en": "Turn-Based Strategy",
-        "releases": 93,
+        "releases": 94,
         "traction": 9,
-        "revenue": 100771,
+        "revenue": 107383,
         "median": 0,
-        "perRelease": 1084,
-        "positive": 88,
+        "perRelease": 1142,
+        "positive": 89,
         "youtube": 0,
         "top": {
           "appid": 3991790,
           "name": "Attack of the Astrals",
           "url": "https://store.steampowered.com/app/3991790/",
-          "revenue": 21402
+          "revenue": 24424
         }
       },
       {
         "id": 3843,
         "name": "온라인 협동",
         "en": "Online Co-Op",
-        "releases": 82,
-        "traction": 19,
-        "revenue": 659351,
-        "median": 53,
-        "perRelease": 8041,
-        "positive": 79,
+        "releases": 83,
+        "traction": 20,
+        "revenue": 702284,
+        "median": 151,
+        "perRelease": 8461,
+        "positive": 80,
         "youtube": 0,
         "top": {
           "appid": 5472080,
           "name": "SHRED A BILLION",
           "url": "https://store.steampowered.com/app/5472080/",
-          "revenue": 527123
+          "revenue": 559270
         }
       },
       {
         "id": 1625,
         "name": "플랫폼",
         "en": "Platformer",
-        "releases": 78,
+        "releases": 80,
         "traction": 14,
-        "revenue": 157001,
+        "revenue": 162347,
         "median": 0,
-        "perRelease": 2013,
-        "positive": 91,
+        "perRelease": 2029,
+        "positive": 90,
         "youtube": 0,
         "top": {
           "appid": 2670430,
           "name": "Dashoot: ABYA's Adventure",
           "url": "https://store.steampowered.com/app/2670430/",
-          "revenue": 45639
-        }
-      },
-      {
-        "id": 32322,
-        "name": "덱빌딩",
-        "en": "Deckbuilding",
-        "releases": 75,
-        "traction": 13,
-        "revenue": 199965,
-        "median": 105,
-        "perRelease": 2666,
-        "positive": 94,
-        "youtube": 0,
-        "top": {
-          "appid": 2483700,
-          "name": "HARMA",
-          "url": "https://store.steampowered.com/app/2483700/",
-          "revenue": 76108
-        }
-      },
-      {
-        "id": 10235,
-        "name": "생활 시뮬레이션",
-        "en": "Life Sim",
-        "releases": 73,
-        "traction": 18,
-        "revenue": 144175,
-        "median": 84,
-        "perRelease": 1975,
-        "positive": 77,
-        "youtube": 0,
-        "top": {
-          "appid": 5051090,
-          "name": "The Cozy Funemployment",
-          "url": "https://store.steampowered.com/app/5051090/",
-          "revenue": 31395
-        }
-      },
-      {
-        "id": 255534,
-        "name": "자동화",
-        "en": "Automation",
-        "releases": 72,
-        "traction": 14,
-        "revenue": 1480332,
-        "median": 125,
-        "perRelease": 20560,
-        "positive": 89,
-        "youtube": 0,
-        "top": {
-          "appid": 5472080,
-          "name": "SHRED A BILLION",
-          "url": "https://store.steampowered.com/app/5472080/",
-          "revenue": 527123
-        }
-      },
-      {
-        "id": 1084988,
-        "name": "오토 배틀러",
-        "en": "Auto Battler",
-        "releases": 72,
-        "traction": 18,
-        "revenue": 791883,
-        "median": 189,
-        "perRelease": 10998,
-        "positive": 85,
-        "youtube": 0,
-        "top": {
-          "appid": 4459590,
-          "name": "Slotbound",
-          "url": "https://store.steampowered.com/app/4459590/",
-          "revenue": 667132
+          "revenue": 45807
         }
       },
       {
         "id": 5716,
         "name": "미스터리",
         "en": "Mystery",
-        "releases": 70,
+        "releases": 79,
         "traction": 14,
-        "revenue": 450877,
-        "median": 53,
-        "perRelease": 6441,
+        "revenue": 489428,
+        "median": 63,
+        "perRelease": 6195,
         "positive": 84,
         "youtube": 0,
         "top": {
           "appid": 4088360,
           "name": "Funeral for the Sun",
           "url": "https://store.steampowered.com/app/4088360/",
-          "revenue": 360600
+          "revenue": 393763
+        }
+      },
+      {
+        "id": 255534,
+        "name": "자동화",
+        "en": "Automation",
+        "releases": 75,
+        "traction": 14,
+        "revenue": 1536901,
+        "median": 125,
+        "perRelease": 20492,
+        "positive": 89,
+        "youtube": 0,
+        "top": {
+          "appid": 5472080,
+          "name": "SHRED A BILLION",
+          "url": "https://store.steampowered.com/app/5472080/",
+          "revenue": 559270
+        }
+      },
+      {
+        "id": 10235,
+        "name": "생활 시뮬레이션",
+        "en": "Life Sim",
+        "releases": 74,
+        "traction": 17,
+        "revenue": 152050,
+        "median": 105,
+        "perRelease": 2055,
+        "positive": 79,
+        "youtube": 0,
+        "top": {
+          "appid": 5051090,
+          "name": "The Cozy Funemployment",
+          "url": "https://store.steampowered.com/app/5051090/",
+          "revenue": 31709
+        }
+      },
+      {
+        "id": 32322,
+        "name": "덱빌딩",
+        "en": "Deckbuilding",
+        "releases": 73,
+        "traction": 12,
+        "revenue": 206623,
+        "median": 105,
+        "perRelease": 2830,
+        "positive": 96,
+        "youtube": 0,
+        "top": {
+          "appid": 2483700,
+          "name": "HARMA",
+          "url": "https://store.steampowered.com/app/2483700/",
+          "revenue": 78291
+        }
+      },
+      {
+        "id": 1084988,
+        "name": "오토 배틀러",
+        "en": "Auto Battler",
+        "releases": 70,
+        "traction": 16,
+        "revenue": 799017,
+        "median": 210,
+        "perRelease": 11415,
+        "positive": 84,
+        "youtube": 0,
+        "top": {
+          "appid": 4459590,
+          "name": "Slotbound",
+          "url": "https://store.steampowered.com/app/4459590/",
+          "revenue": 679929
+        }
+      },
+      {
+        "id": 1698,
+        "name": "포인트 앤드 클릭",
+        "en": "Point & Click",
+        "releases": 70,
+        "traction": 8,
+        "revenue": 75274,
+        "median": 0,
+        "perRelease": 1075,
+        "positive": 79,
+        "youtube": 0,
+        "top": {
+          "appid": 5035380,
+          "name": "BALL PICKER - Clean Up the Golf Yard",
+          "url": "https://store.steampowered.com/app/5035380/",
+          "revenue": 33712
         }
       },
       {
@@ -473,17 +491,17 @@
         "name": "파티 게임",
         "en": "Party Game",
         "releases": 70,
-        "traction": 9,
-        "revenue": 30020,
+        "traction": 8,
+        "revenue": 22474,
         "median": 0,
-        "perRelease": 429,
-        "positive": 92,
+        "perRelease": 321,
+        "positive": 93,
         "youtube": 0,
         "top": {
-          "appid": 5313470,
-          "name": "Figure Me Out",
-          "url": "https://store.steampowered.com/app/5313470/",
-          "revenue": 9812
+          "appid": 5178240,
+          "name": "Just Weeding",
+          "url": "https://store.steampowered.com/app/5178240/",
+          "revenue": 5659
         }
       },
       {
@@ -492,16 +510,16 @@
         "en": "Tower Defense",
         "releases": 68,
         "traction": 8,
-        "revenue": 729571,
+        "revenue": 755309,
         "median": 0,
-        "perRelease": 10729,
+        "perRelease": 11107,
         "positive": 82,
         "youtube": 0,
         "top": {
           "appid": 4459590,
           "name": "Slotbound",
           "url": "https://store.steampowered.com/app/4459590/",
-          "revenue": 667132
+          "revenue": 679929
         }
       },
       {
@@ -510,108 +528,72 @@
         "en": "Hidden Object",
         "releases": 66,
         "traction": 19,
-        "revenue": 428210,
-        "median": 115,
-        "perRelease": 6488,
-        "positive": 81,
+        "revenue": 447156,
+        "median": 189,
+        "perRelease": 6775,
+        "positive": 80,
         "youtube": 0,
         "top": {
           "appid": 3687090,
           "name": "Dice Hoarder",
           "url": "https://store.steampowered.com/app/3687090/",
-          "revenue": 321897
+          "revenue": 346551
         }
       },
       {
-        "id": 4885,
-        "name": "탄막 지옥",
-        "en": "Bullet Hell",
-        "releases": 63,
-        "traction": 7,
-        "revenue": 1214566,
-        "median": 0,
-        "perRelease": 19279,
-        "positive": 90,
+        "id": 3799,
+        "name": "비주얼 노벨",
+        "en": "Visual Novel",
+        "releases": 64,
+        "traction": 18,
+        "revenue": 117659,
+        "median": 63,
+        "perRelease": 1838,
+        "positive": 86,
         "youtube": 0,
         "top": {
-          "appid": 3669620,
-          "name": "Warhammer Survivors",
-          "url": "https://store.steampowered.com/app/3669620/",
-          "revenue": 1153053
-        }
-      },
-      {
-        "id": 1698,
-        "name": "포인트 앤드 클릭",
-        "en": "Point & Click",
-        "releases": 63,
-        "traction": 9,
-        "revenue": 83023,
-        "median": 0,
-        "perRelease": 1318,
-        "positive": 81,
-        "youtube": 0,
-        "top": {
-          "appid": 5035380,
-          "name": "BALL PICKER - Clean Up the Golf Yard",
-          "url": "https://store.steampowered.com/app/5035380/",
-          "revenue": 32705
+          "appid": 2669450,
+          "name": "My Child New Beginnings",
+          "url": "https://store.steampowered.com/app/2669450/",
+          "revenue": 24348
         }
       }
     ],
     "opportunities": [
       {
+        "id": 220585,
+        "name": "개척 시뮬레이션",
+        "en": "Colony Sim",
+        "releases": 16,
+        "traction": 5,
+        "revenue": 360817,
+        "median": 273,
+        "perRelease": 22551,
+        "positive": 80,
+        "youtube": 0,
+        "top": {
+          "appid": 2860490,
+          "name": "Warota: I Live Next to The Demon King's Castle LOL",
+          "url": "https://store.steampowered.com/app/2860490/",
+          "revenue": 235631
+        }
+      },
+      {
         "id": 255534,
         "name": "자동화",
         "en": "Automation",
-        "releases": 72,
+        "releases": 75,
         "traction": 14,
-        "revenue": 1480332,
+        "revenue": 1536901,
         "median": 125,
-        "perRelease": 20560,
+        "perRelease": 20492,
         "positive": 89,
         "youtube": 0,
         "top": {
           "appid": 5472080,
           "name": "SHRED A BILLION",
           "url": "https://store.steampowered.com/app/5472080/",
-          "revenue": 527123
-        }
-      },
-      {
-        "id": 9551,
-        "name": "연애 시뮬레이션",
-        "en": "Dating Sim",
-        "releases": 8,
-        "traction": 2,
-        "revenue": 164441,
-        "median": 53,
-        "perRelease": 20555,
-        "positive": 95,
-        "youtube": 0,
-        "top": {
-          "appid": 5052710,
-          "name": "lucky me",
-          "url": "https://store.steampowered.com/app/5052710/",
-          "revenue": 155218
-        }
-      },
-      {
-        "id": 220585,
-        "name": "개척 시뮬레이션",
-        "en": "Colony Sim",
-        "releases": 17,
-        "traction": 5,
-        "revenue": 346885,
-        "median": 74,
-        "perRelease": 20405,
-        "positive": 79,
-        "youtube": 0,
-        "top": {
-          "appid": 2860490,
-          "name": "Warota: I Live Next to The Demon King's Castle LOL",
-          "url": "https://store.steampowered.com/app/2860490/",
-          "revenue": 229858
+          "revenue": 559270
         }
       },
       {
@@ -619,35 +601,53 @@
         "name": "탄막 지옥",
         "en": "Bullet Hell",
         "releases": 63,
-        "traction": 7,
-        "revenue": 1214566,
-        "median": 0,
-        "perRelease": 19279,
-        "positive": 90,
+        "traction": 8,
+        "revenue": 1224547,
+        "median": 21,
+        "perRelease": 19437,
+        "positive": 92,
         "youtube": 0,
         "top": {
           "appid": 3669620,
           "name": "Warhammer Survivors",
           "url": "https://store.steampowered.com/app/3669620/",
-          "revenue": 1153053
+          "revenue": 1161778
+        }
+      },
+      {
+        "id": 9551,
+        "name": "연애 시뮬레이션",
+        "en": "Dating Sim",
+        "releases": 9,
+        "traction": 2,
+        "revenue": 171427,
+        "median": 42,
+        "perRelease": 19047,
+        "positive": 94,
+        "youtube": 0,
+        "top": {
+          "appid": 5052710,
+          "name": "lucky me",
+          "url": "https://store.steampowered.com/app/5052710/",
+          "revenue": 162037
         }
       },
       {
         "id": 87918,
         "name": "농장 시뮬레이션",
         "en": "Farming Sim",
-        "releases": 24,
-        "traction": 6,
-        "revenue": 435759,
+        "releases": 26,
+        "traction": 7,
+        "revenue": 457368,
         "median": 95,
-        "perRelease": 18157,
-        "positive": 87,
+        "perRelease": 17591,
+        "positive": 85,
         "youtube": 0,
         "top": {
           "appid": 4521650,
           "name": "Farm & Feast",
           "url": "https://store.steampowered.com/app/4521650/",
-          "revenue": 418212
+          "revenue": 436886
         }
       }
     ],
@@ -659,7 +659,7 @@
         "released": "2026-11-10",
         "free": false,
         "price": 7.99,
-        "reviews": 6872,
+        "reviews": 6924,
         "positive": 79,
         "developer": "Auroch Digital",
         "earlyAccess": false,
@@ -669,7 +669,7 @@
           "로그라이크",
           "액션 로그라이크"
         ],
-        "revenue": 1153053,
+        "revenue": 1161778,
         "owners": "200,000 ~ 500,000"
       },
       {
@@ -679,7 +679,7 @@
         "released": "2026-11-03",
         "free": false,
         "price": 9.99,
-        "reviews": 4730,
+        "reviews": 4769,
         "positive": 91,
         "developer": " Golden Horn Studios",
         "earlyAccess": false,
@@ -689,7 +689,7 @@
           "캐주얼",
           "1인칭"
         ],
-        "revenue": 992307,
+        "revenue": 1000489,
         "owners": "100,000 ~ 200,000"
       },
       {
@@ -699,7 +699,7 @@
         "released": "2026-11-13",
         "free": false,
         "price": 9.99,
-        "reviews": 3180,
+        "reviews": 3241,
         "positive": 82,
         "developer": "Optima Arch",
         "earlyAccess": false,
@@ -709,7 +709,7 @@
           "오토 배틀러",
           "로그라이크"
         ],
-        "revenue": 667132,
+        "revenue": 679929,
         "owners": "200,000 ~ 500,000"
       },
       {
@@ -719,7 +719,7 @@
         "released": "2026-11-24",
         "free": false,
         "price": 6.99,
-        "reviews": 3591,
+        "reviews": 3810,
         "positive": 97,
         "developer": "ImSoTiredStudio",
         "earlyAccess": false,
@@ -729,7 +729,7 @@
           "아이들러",
           "협동"
         ],
-        "revenue": 527123
+        "revenue": 559270
       },
       {
         "appid": 4707700,
@@ -738,7 +738,7 @@
         "released": "2026-11-17",
         "free": false,
         "price": 39.99,
-        "reviews": 622,
+        "reviews": 634,
         "positive": 77,
         "developer": "Code Horizon",
         "earlyAccess": false,
@@ -748,7 +748,7 @@
           "전략",
           "샌드박스"
         ],
-        "revenue": 522349
+        "revenue": 532427
       },
       {
         "appid": 4521650,
@@ -757,7 +757,7 @@
         "released": "2026-11-11",
         "free": false,
         "price": 20.68,
-        "reviews": 963,
+        "reviews": 1006,
         "positive": 93,
         "developer": "dummy dino",
         "earlyAccess": true,
@@ -767,7 +767,7 @@
           "시뮬레이션",
           "아늑함"
         ],
-        "revenue": 418212,
+        "revenue": 436886,
         "owners": "50,000 ~ 100,000"
       },
       {
@@ -777,8 +777,8 @@
         "released": "2026-11-06",
         "free": false,
         "price": 14.99,
-        "reviews": 1267,
-        "positive": 85,
+        "reviews": 1283,
+        "positive": 86,
         "developer": "Needless Games",
         "earlyAccess": true,
         "tags": [
@@ -787,7 +787,7 @@
           "자동화",
           "물리"
         ],
-        "revenue": 398839,
+        "revenue": 403876,
         "owners": "100,000 ~ 200,000"
       },
       {
@@ -797,7 +797,7 @@
         "released": "2026-11-09",
         "free": false,
         "price": 19.99,
-        "reviews": 859,
+        "reviews": 938,
         "positive": 99,
         "developer": "Nicolás G. Cid Delgado",
         "earlyAccess": false,
@@ -807,28 +807,8 @@
           "퍼즐",
           "손으로 그린"
         ],
-        "revenue": 360600,
+        "revenue": 393763,
         "owners": "20,000 ~ 50,000"
-      },
-      {
-        "appid": 3687090,
-        "name": "Dice Hoarder",
-        "url": "https://store.steampowered.com/app/3687090/",
-        "released": "2026-11-13",
-        "free": false,
-        "price": 5.99,
-        "reviews": 2559,
-        "positive": 97,
-        "developer": "DieCorp Games",
-        "earlyAccess": false,
-        "tags": [
-          "캐주얼",
-          "정리",
-          "릴랙싱",
-          "컬렉터톤"
-        ],
-        "revenue": 321897,
-        "owners": "100,000 ~ 200,000"
       },
       {
         "appid": 4493130,
@@ -837,7 +817,7 @@
         "released": "2026-11-12",
         "free": false,
         "price": 19.99,
-        "reviews": 717,
+        "reviews": 931,
         "positive": 97,
         "developer": "Falling Damage Games",
         "earlyAccess": true,
@@ -847,27 +827,28 @@
           "건설",
           "유머"
         ],
-        "revenue": 300989,
+        "revenue": 390824,
         "owners": "50,000 ~ 100,000"
       },
       {
-        "appid": 2860490,
-        "name": "Warota: I Live Next to The Demon King's Castle LOL",
-        "url": "https://store.steampowered.com/app/2860490/",
-        "released": "2026-11-12",
+        "appid": 3687090,
+        "name": "Dice Hoarder",
+        "url": "https://store.steampowered.com/app/3687090/",
+        "released": "2026-11-13",
         "free": false,
-        "price": 24.99,
-        "reviews": 438,
-        "positive": 94,
-        "developer": "One or Eight",
-        "earlyAccess": true,
+        "price": 5.99,
+        "reviews": 2755,
+        "positive": 97,
+        "developer": "DieCorp Games",
+        "earlyAccess": false,
         "tags": [
-          "액션 RPG",
-          "도시 건설",
-          "액션",
-          "개척 시뮬레이션"
+          "캐주얼",
+          "정리",
+          "릴랙싱",
+          "컬렉터톤"
         ],
-        "revenue": 229858
+        "revenue": 346551,
+        "owners": "100,000 ~ 200,000"
       },
       {
         "appid": 4253570,
@@ -876,7 +857,7 @@
         "released": "2026-11-26",
         "free": false,
         "price": 9.99,
-        "reviews": 819,
+        "reviews": 1547,
         "positive": 96,
         "developer": "Quite OK Games",
         "earlyAccess": false,
@@ -886,7 +867,45 @@
           "캐주얼",
           "분위기 있는"
         ],
-        "revenue": 171818
+        "revenue": 324545
+      },
+      {
+        "appid": 1647220,
+        "name": "Once,in Times of Chaos",
+        "url": "https://store.steampowered.com/app/1647220/",
+        "released": "2026-12-02",
+        "free": false,
+        "price": 13.99,
+        "reviews": 846,
+        "positive": 99,
+        "developer": "GREAT FISH INTERACTIVE",
+        "earlyAccess": false,
+        "tags": [
+          "RPG",
+          "어드벤처",
+          "FMV",
+          "풍부한 스토리"
+        ],
+        "revenue": 248546
+      },
+      {
+        "appid": 2860490,
+        "name": "Warota: I Live Next to The Demon King's Castle LOL",
+        "url": "https://store.steampowered.com/app/2860490/",
+        "released": "2026-11-12",
+        "free": false,
+        "price": 24.99,
+        "reviews": 449,
+        "positive": 94,
+        "developer": "One or Eight",
+        "earlyAccess": true,
+        "tags": [
+          "액션 RPG",
+          "도시 건설",
+          "액션",
+          "개척 시뮬레이션"
+        ],
+        "revenue": 235631
       },
       {
         "appid": 5185750,
@@ -895,7 +914,7 @@
         "released": "2026-11-16",
         "free": false,
         "price": 14.99,
-        "reviews": 525,
+        "reviews": 535,
         "positive": 69,
         "developer": "Onramp Games",
         "earlyAccess": false,
@@ -905,7 +924,7 @@
           "도시 건설",
           "건설"
         ],
-        "revenue": 165265
+        "revenue": 168413
       },
       {
         "appid": 5052710,
@@ -914,17 +933,17 @@
         "released": "2026-11-28",
         "free": false,
         "price": 12.99,
-        "reviews": 569,
-        "positive": 97,
+        "reviews": 594,
+        "positive": 96,
         "developer": "Jilin miaomiao",
         "earlyAccess": false,
         "tags": [
-          "RPG",
           "선정적 콘텐츠",
+          "RPG",
           "연애 시뮬레이션",
           "FMV"
         ],
-        "revenue": 155218
+        "revenue": 162037
       },
       {
         "appid": 3739580,
@@ -933,8 +952,8 @@
         "released": "2026-11-18",
         "free": false,
         "price": 7.99,
-        "reviews": 747,
-        "positive": 82,
+        "reviews": 802,
+        "positive": 81,
         "developer": "TinyToad",
         "earlyAccess": false,
         "tags": [
@@ -943,7 +962,7 @@
           "탄막 천국",
           "스코어 어택"
         ],
-        "revenue": 125339,
+        "revenue": 134568,
         "owners": "20,000 ~ 50,000"
       },
       {
@@ -953,7 +972,7 @@
         "released": "2026-11-16",
         "free": false,
         "price": 13.99,
-        "reviews": 277,
+        "reviews": 313,
         "positive": 79,
         "developer": "yeetgench",
         "earlyAccess": true,
@@ -963,26 +982,7 @@
           "기지 건설",
           "크래프팅"
         ],
-        "revenue": 81380
-      },
-      {
-        "appid": 2483700,
-        "name": "HARMA",
-        "url": "https://store.steampowered.com/app/2483700/",
-        "released": "2026-11-17",
-        "free": false,
-        "price": 12.99,
-        "reviews": 279,
-        "positive": 96,
-        "developer": "IndirectShine",
-        "earlyAccess": true,
-        "tags": [
-          "로그라이크 덱빌딩",
-          "카드 게임",
-          "카드 배틀",
-          "로그라이크"
-        ],
-        "revenue": 76108
+        "revenue": 91956
       },
       {
         "appid": 4634570,
@@ -991,8 +991,8 @@
         "released": "2026-11-20",
         "free": false,
         "price": 7.99,
-        "reviews": 452,
-        "positive": 96,
+        "reviews": 468,
+        "positive": 95,
         "developer": "GrapeScape",
         "earlyAccess": false,
         "tags": [
@@ -1001,7 +1001,26 @@
           "인크리멘탈",
           "릴랙싱"
         ],
-        "revenue": 75841
+        "revenue": 78526
+      },
+      {
+        "appid": 2483700,
+        "name": "HARMA",
+        "url": "https://store.steampowered.com/app/2483700/",
+        "released": "2026-11-17",
+        "free": false,
+        "price": 12.99,
+        "reviews": 287,
+        "positive": 97,
+        "developer": "IndirectShine",
+        "earlyAccess": true,
+        "tags": [
+          "로그라이크 덱빌딩",
+          "카드 게임",
+          "카드 배틀",
+          "로그라이크"
+        ],
+        "revenue": 78291
       },
       {
         "appid": 4430260,
@@ -1010,7 +1029,7 @@
         "released": "2026-11-03",
         "free": false,
         "price": 14.99,
-        "reviews": 226,
+        "reviews": 234,
         "positive": 88,
         "developer": "CyanCoast",
         "earlyAccess": false,
@@ -1020,26 +1039,7 @@
           "음악 기반 절차적 생성",
           "레벨 에디터"
         ],
-        "revenue": 71143
-      },
-      {
-        "appid": 4555040,
-        "name": "Sushiamo",
-        "url": "https://store.steampowered.com/app/4555040/",
-        "released": "2026-11-04",
-        "free": false,
-        "price": 14.99,
-        "reviews": 200,
-        "positive": 98,
-        "developer": "Panello Games",
-        "earlyAccess": false,
-        "tags": [
-          "전략",
-          "로그라이크",
-          "로그라이크 덱빌딩",
-          "아늑함"
-        ],
-        "revenue": 62958
+        "revenue": 73661
       }
     ]
   },
@@ -1047,8 +1047,52 @@
     "sellers": [
       {
         "rank": 1,
-        "lastWeekRank": 3,
-        "weeks": 746,
+        "lastWeekRank": 7,
+        "weeks": 317,
+        "appid": 1172470,
+        "name": "Apex Legends™",
+        "url": "https://store.steampowered.com/app/1172470/",
+        "released": "2020-11-05",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 1083602,
+        "positive": 67,
+        "tags": [
+          "무료 플레이",
+          "멀티플레이어",
+          "배틀 로얄",
+          "1인칭 슈팅"
+        ]
+      },
+      {
+        "rank": 2,
+        "lastWeekRank": 27,
+        "weeks": 3,
+        "appid": 2272360,
+        "name": "Warhammer 40,000: Dawn of War IV",
+        "url": "https://store.steampowered.com/app/2272360/",
+        "released": "2026-12-03",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 3492,
+        "positive": 85,
+        "tags": [
+          "전략",
+          "실시간 전략",
+          "협동",
+          "액션 RTS"
+        ]
+      },
+      {
+        "rank": 3,
+        "lastWeekRank": 1,
+        "weeks": 747,
         "appid": 730,
         "name": "Counter-Strike 2",
         "url": "https://store.steampowered.com/app/730/",
@@ -1058,7 +1102,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 10015736,
+        "reviews": 10017036,
         "positive": 85,
         "tags": [
           "1인칭 슈팅",
@@ -1068,9 +1112,163 @@
         ]
       },
       {
-        "rank": 2,
-        "lastWeekRank": 19,
-        "weeks": 26,
+        "rank": 4,
+        "lastWeekRank": 42,
+        "weeks": 9,
+        "appid": 1091500,
+        "name": "Cyberpunk 2077",
+        "url": "https://store.steampowered.com/app/1091500/",
+        "released": "2020-12-10",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 914038,
+        "positive": 87,
+        "tags": [
+          "사이버펑크",
+          "오픈 월드",
+          "신체 노출",
+          "RPG"
+        ]
+      },
+      {
+        "rank": 5,
+        "lastWeekRank": 34,
+        "weeks": 2,
+        "appid": 1174180,
+        "name": "Red Dead Redemption 2",
+        "url": "https://store.steampowered.com/app/1174180/",
+        "released": "2019-12-05",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 885621,
+        "positive": 92,
+        "tags": [
+          "오픈 월드",
+          "풍부한 스토리",
+          "웨스턴",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 6,
+        "lastWeekRank": 6,
+        "weeks": 12,
+        "appid": 3393110,
+        "name": "AION 2",
+        "url": "https://store.steampowered.com/app/3393110/",
+        "released": "2026-10-05",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 55358,
+        "positive": 54,
+        "tags": [
+          "무료 플레이",
+          "MMORPG",
+          "선정적 콘텐츠",
+          "인공 지능"
+        ]
+      },
+      {
+        "rank": 7,
+        "lastWeekRank": 3,
+        "weeks": 19,
+        "appid": 4080220,
+        "name": "EA SPORTS FC™ 27",
+        "url": "https://store.steampowered.com/app/4080220/",
+        "released": "2026-09-24",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 16705,
+        "positive": 49,
+        "tags": [
+          "스포츠",
+          "축구",
+          "멀티플레이어",
+          "싱글 플레이어"
+        ]
+      },
+      {
+        "rank": 8,
+        "lastWeekRank": 10,
+        "weeks": 71,
+        "appid": 3240220,
+        "name": "Grand Theft Auto V Enhanced",
+        "url": "https://store.steampowered.com/app/3240220/",
+        "released": "2025-03-04",
+        "free": false,
+        "price": 44.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 241998,
+        "positive": 84,
+        "tags": [
+          "오픈 월드",
+          "선정적 콘텐츠",
+          "액션",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 9,
+        "lastWeekRank": 4,
+        "weeks": 470,
+        "appid": 570,
+        "name": "Dota 2",
+        "url": "https://store.steampowered.com/app/570/",
+        "released": "2013-07-09",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 2842702,
+        "positive": 80,
+        "tags": [
+          "무료 플레이",
+          "MOBA",
+          "멀티플레이어",
+          "전략"
+        ]
+      },
+      {
+        "rank": 10,
+        "lastWeekRank": 8,
+        "weeks": 9,
+        "appid": 4435490,
+        "name": "Call of Duty®: Modern Warfare® 4",
+        "url": "https://store.steampowered.com/app/4435490/",
+        "released": "2026-10-23",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 13061,
+        "positive": 68,
+        "tags": [
+          "슈팅",
+          "액션",
+          "1인칭 슈팅",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 11,
+        "lastWeekRank": 2,
+        "weeks": 27,
         "appid": 1675200,
         "name": "Steam Deck",
         "url": "https://store.steampowered.com/app/1675200/",
@@ -1085,570 +1283,9 @@
         "tags": []
       },
       {
-        "rank": 3,
-        "lastWeekRank": 15,
-        "weeks": 18,
-        "appid": 4080220,
-        "name": "EA SPORTS FC™ 27",
-        "url": "https://store.steampowered.com/app/4080220/",
-        "released": "2026-09-24",
-        "free": false,
-        "price": 69.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 16600,
-        "positive": 49,
-        "tags": [
-          "스포츠",
-          "축구",
-          "멀티플레이어",
-          "싱글 플레이어"
-        ]
-      },
-      {
-        "rank": 4,
-        "lastWeekRank": 7,
-        "weeks": 469,
-        "appid": 570,
-        "name": "Dota 2",
-        "url": "https://store.steampowered.com/app/570/",
-        "released": "2013-07-09",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 2841983,
-        "positive": 80,
-        "tags": [
-          "무료 플레이",
-          "MOBA",
-          "멀티플레이어",
-          "전략"
-        ]
-      },
-      {
-        "rank": 5,
-        "lastWeekRank": 12,
-        "weeks": 3,
-        "appid": 4262460,
-        "name": "ROB RUN",
-        "url": "https://store.steampowered.com/app/4262460/",
-        "released": "2026-11-04",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": true,
-        "isNew": true,
-        "reviews": 147764,
-        "positive": 49,
-        "tags": [
-          "멀티플레이어",
-          "익스트랙션 슈터",
-          "범죄",
-          "샌드박스"
-        ]
-      },
-      {
-        "rank": 6,
-        "lastWeekRank": 6,
-        "weeks": 11,
-        "appid": 3393110,
-        "name": "AION 2",
-        "url": "https://store.steampowered.com/app/3393110/",
-        "released": "2026-10-05",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 55212,
-        "positive": 54,
-        "tags": [
-          "무료 플레이",
-          "MMORPG",
-          "인공 지능",
-          "선정적 콘텐츠"
-        ]
-      },
-      {
-        "rank": 7,
-        "lastWeekRank": 1,
-        "weeks": 316,
-        "appid": 1172470,
-        "name": "Apex Legends™",
-        "url": "https://store.steampowered.com/app/1172470/",
-        "released": "2020-11-05",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 1083477,
-        "positive": 67,
-        "tags": [
-          "무료 플레이",
-          "멀티플레이어",
-          "배틀 로얄",
-          "1인칭 슈팅"
-        ]
-      },
-      {
-        "rank": 8,
-        "lastWeekRank": 4,
-        "weeks": 8,
-        "appid": 4435490,
-        "name": "Call of Duty®: Modern Warfare® 4",
-        "url": "https://store.steampowered.com/app/4435490/",
-        "released": "2026-10-23",
-        "free": false,
-        "price": 69.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 12998,
-        "positive": 68,
-        "tags": [
-          "슈팅",
-          "액션",
-          "1인칭 슈팅",
-          "멀티플레이어"
-        ]
-      },
-      {
-        "rank": 9,
-        "lastWeekRank": 5,
-        "weeks": 14,
-        "appid": 2406770,
-        "name": "Bodycam",
-        "url": "https://store.steampowered.com/app/2406770/",
-        "released": "2024-06-07",
-        "free": false,
-        "price": 33.32,
-        "indie": false,
-        "earlyAccess": true,
-        "isNew": false,
-        "reviews": 76903,
-        "positive": 81,
-        "tags": [
-          "1인칭 슈팅",
-          "현실적",
-          "전술",
-          "멀티플레이어"
-        ]
-      },
-      {
-        "rank": 10,
-        "lastWeekRank": 41,
-        "weeks": 70,
-        "appid": 3240220,
-        "name": "Grand Theft Auto V Enhanced",
-        "url": "https://store.steampowered.com/app/3240220/",
-        "released": "2025-03-04",
-        "free": false,
-        "price": 44.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 241567,
-        "positive": 84,
-        "tags": [
-          "오픈 월드",
-          "선정적 콘텐츠",
-          "액션",
-          "멀티플레이어"
-        ]
-      },
-      {
-        "rank": 11,
-        "lastWeekRank": 156,
-        "weeks": 1,
-        "appid": 1401590,
-        "name": "Disney Dreamlight Valley",
-        "url": "https://store.steampowered.com/app/1401590/",
-        "released": "2023-12-05",
-        "free": false,
-        "price": 39.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 22791,
-        "positive": 92,
-        "tags": [
-          "릴랙싱",
-          "생활 시뮬레이션",
-          "캐릭터 커스터마이즈",
-          "탐험"
-        ]
-      },
-      {
         "rank": 12,
-        "lastWeekRank": 8,
-        "weeks": 15,
-        "appid": 4115450,
-        "name": "Phantom Blade Zero",
-        "url": "https://store.steampowered.com/app/4115450/",
-        "released": "2026-10-29",
-        "free": false,
-        "price": 59.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 154143,
-        "positive": 95,
-        "tags": [
-          "액션 RPG",
-          "무협",
-          "무술",
-          "액션"
-        ]
-      },
-      {
-        "rank": 13,
-        "weeks": 1,
-        "appid": 1426210,
-        "name": "It Takes Two",
-        "url": "https://store.steampowered.com/app/1426210/",
-        "released": "2021-03-26",
-        "free": false,
-        "price": 39.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 222118,
-        "positive": 95,
-        "tags": [
-          "협동",
-          "멀티플레이어",
-          "분할 화면",
-          "로컬 협동"
-        ]
-      },
-      {
-        "rank": 14,
-        "lastWeekRank": 22,
-        "weeks": 5,
-        "appid": 3321460,
-        "name": "Crimson Desert Enhanced",
-        "url": "https://store.steampowered.com/app/3321460/",
-        "released": "2026-03-19",
-        "free": false,
-        "price": 69.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 127720,
-        "positive": 84,
-        "tags": [
-          "오픈 월드",
-          "싱글 플레이어",
-          "액션",
-          "탐험"
-        ]
-      },
-      {
-        "rank": 15,
-        "lastWeekRank": 75,
-        "weeks": 2,
-        "appid": 1771300,
-        "name": "Kingdom Come: Deliverance II",
-        "url": "https://store.steampowered.com/app/1771300/",
-        "released": "2025-02-04",
-        "free": false,
-        "price": 59.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 149505,
-        "positive": 93,
-        "tags": [
-          "RPG",
-          "중세",
-          "오픈 월드",
-          "싱글 플레이어"
-        ]
-      },
-      {
-        "rank": 16,
-        "lastWeekRank": 2,
-        "weeks": 3,
-        "appid": 227300,
-        "name": "Euro Truck Simulator 2",
-        "url": "https://store.steampowered.com/app/227300/",
-        "released": "2012-10-12",
-        "free": false,
-        "price": 19.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 772057,
-        "positive": 97,
-        "tags": [
-          "운전",
-          "교통 수단",
-          "시뮬레이션",
-          "오픈 월드"
-        ]
-      },
-      {
-        "rank": 17,
-        "weeks": 1,
-        "appid": 1329410,
-        "name": "雀魂麻將(MahjongSoul)",
-        "url": "https://store.steampowered.com/app/1329410/",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 0,
-        "positive": null,
-        "tags": []
-      },
-      {
-        "rank": 18,
-        "lastWeekRank": 17,
-        "weeks": 208,
-        "appid": 230410,
-        "name": "Warframe",
-        "url": "https://store.steampowered.com/app/230410/",
-        "released": "2013-03-25",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 684541,
-        "positive": 87,
-        "tags": [
-          "무료 플레이",
-          "약탈 슈팅",
-          "액션 RPG",
-          "3인칭 슈팅"
-        ]
-      },
-      {
-        "rank": 19,
-        "lastWeekRank": 13,
-        "weeks": 505,
-        "appid": 578080,
-        "name": "PUBG: BATTLEGROUNDS",
-        "url": "https://store.steampowered.com/app/578080/",
-        "released": "2017-12-21",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 2741779,
-        "positive": 60,
-        "tags": [
-          "생존",
-          "슈팅",
-          "배틀 로얄",
-          "멀티플레이어"
-        ]
-      },
-      {
-        "rank": 20,
-        "lastWeekRank": 11,
-        "weeks": 103,
-        "appid": 2767030,
-        "name": "Marvel Rivals",
-        "url": "https://store.steampowered.com/app/2767030/",
-        "released": "2024-12-06",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 430401,
-        "positive": 74,
-        "tags": [
-          "무료 플레이",
-          "멀티플레이어",
-          "히어로 슈팅",
-          "3인칭 슈팅"
-        ]
-      },
-      {
-        "rank": 21,
-        "lastWeekRank": 124,
-        "weeks": 1,
-        "appid": 1158310,
-        "name": "Crusader Kings III",
-        "url": "https://store.steampowered.com/app/1158310/",
-        "released": "2020-09-01",
-        "free": false,
-        "price": 49.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 95812,
-        "positive": 90,
-        "tags": [
-          "전략",
-          "중세",
-          "대전략",
-          "시뮬레이션"
-        ]
-      },
-      {
-        "rank": 22,
-        "lastWeekRank": 64,
-        "weeks": 44,
-        "appid": 2483190,
-        "name": "Forza Horizon 6",
-        "url": "https://store.steampowered.com/app/2483190/",
-        "released": "2026-05-19",
-        "free": false,
-        "price": 69.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 102955,
-        "positive": 81,
-        "tags": [
-          "레이싱",
-          "오픈 월드",
-          "운전",
-          "멀티플레이어"
-        ]
-      },
-      {
-        "rank": 23,
-        "weeks": 1,
-        "appid": 2215430,
-        "name": "Ghost of Tsushima DIRECTOR'S CUT",
-        "url": "https://store.steampowered.com/app/2215430/",
-        "released": "2024-05-16",
-        "free": false,
-        "price": 59.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 66863,
-        "positive": 93,
-        "tags": [
-          "오픈 월드",
-          "액션",
-          "풍부한 스토리",
-          "싱글 플레이어"
-        ]
-      },
-      {
-        "rank": 24,
-        "lastWeekRank": 20,
-        "weeks": 7,
-        "appid": 216150,
-        "name": "MapleStory",
-        "url": "https://store.steampowered.com/app/216150/",
-        "released": "2012-08-09",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 16693,
-        "positive": 60,
-        "tags": [
-          "MMORPG",
-          "2D 플랫폼",
-          "무료 플레이",
-          "캐릭터 커스터마이즈"
-        ]
-      },
-      {
-        "rank": 25,
-        "weeks": 1,
-        "appid": 2909400,
-        "name": "FINAL FANTASY VII REBIRTH",
-        "url": "https://store.steampowered.com/app/2909400/",
-        "released": "2025-01-23",
-        "free": false,
-        "price": 49.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 27530,
-        "positive": 74,
-        "tags": [
-          "RPG",
-          "액션",
-          "어드벤처",
-          "JRPG"
-        ]
-      },
-      {
-        "rank": 26,
-        "weeks": 1,
-        "appid": 5090170,
-        "name": "Disney Dreamlight Valley: The Keepsake Sea",
-        "url": "https://store.steampowered.com/app/5090170/",
-        "released": "2026-11-18",
-        "free": false,
-        "price": 29.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 37,
-        "positive": 75,
-        "tags": [
-          "액션",
-          "어드벤처",
-          "RPG",
-          "캐주얼"
-        ]
-      },
-      {
-        "rank": 27,
-        "lastWeekRank": 66,
-        "weeks": 2,
-        "appid": 2272360,
-        "name": "Warhammer 40,000: Dawn of War IV",
-        "url": "https://store.steampowered.com/app/2272360/",
-        "released": "2026-12-03",
-        "free": false,
-        "price": 59.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 1882,
-        "positive": 85,
-        "tags": [
-          "전략",
-          "실시간 전략",
-          "협동",
-          "액션 RTS"
-        ]
-      },
-      {
-        "rank": 28,
-        "lastWeekRank": 83,
-        "weeks": 69,
-        "appid": 2807960,
-        "name": "Battlefield™ 6",
-        "url": "https://store.steampowered.com/app/2807960/",
-        "released": "2025-10-10",
-        "free": false,
-        "price": 69.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 306741,
-        "positive": 62,
-        "tags": [
-          "멀티플레이어",
-          "1인칭 슈팅",
-          "군사",
-          "싱글 플레이어"
-        ]
-      },
-      {
-        "rank": 29,
         "lastWeekRank": 29,
-        "weeks": 504,
+        "weeks": 505,
         "appid": 381210,
         "name": "Dead by Daylight",
         "url": "https://store.steampowered.com/app/381210/",
@@ -1658,7 +1295,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 683989,
+        "reviews": 683837,
         "positive": 78,
         "tags": [
           "공포",
@@ -1668,32 +1305,403 @@
         ]
       },
       {
-        "rank": 30,
-        "lastWeekRank": 9,
+        "rank": 13,
+        "lastWeekRank": 56,
+        "weeks": 193,
+        "appid": 1086940,
+        "name": "Baldur's Gate 3",
+        "url": "https://store.steampowered.com/app/1086940/",
+        "released": "2023-08-03",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 770193,
+        "positive": 96,
+        "tags": [
+          "RPG",
+          "캐릭터 커스터마이즈",
+          "선택의 중요성",
+          "턴제 전투"
+        ]
+      },
+      {
+        "rank": 14,
+        "lastWeekRank": 19,
+        "weeks": 506,
+        "appid": 578080,
+        "name": "PUBG: BATTLEGROUNDS",
+        "url": "https://store.steampowered.com/app/578080/",
+        "released": "2017-12-21",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 2741646,
+        "positive": 60,
+        "tags": [
+          "생존",
+          "슈팅",
+          "배틀 로얄",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 15,
+        "lastWeekRank": 85,
+        "weeks": 2,
+        "appid": 3768760,
+        "name": "007 First Light",
+        "url": "https://store.steampowered.com/app/3768760/",
+        "released": "2026-05-26",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 40665,
+        "positive": 91,
+        "tags": [
+          "액션 어드벤처",
+          "첩보 활동",
+          "3인칭 슈팅",
+          "잠입"
+        ]
+      },
+      {
+        "rank": 16,
+        "lastWeekRank": 97,
+        "weeks": 9,
+        "appid": 2138330,
+        "name": "Cyberpunk 2077: Phantom Liberty",
+        "url": "https://store.steampowered.com/app/2138330/",
+        "released": "2023-09-25",
+        "free": false,
+        "price": 29.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 22900,
+        "positive": 89,
+        "tags": [
+          "RPG",
+          "선정적 콘텐츠",
+          "사이버펑크",
+          "오픈 월드"
+        ]
+      },
+      {
+        "rank": 17,
+        "lastWeekRank": 20,
+        "weeks": 104,
+        "appid": 2767030,
+        "name": "Marvel Rivals",
+        "url": "https://store.steampowered.com/app/2767030/",
+        "released": "2024-12-06",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 430499,
+        "positive": 74,
+        "tags": [
+          "무료 플레이",
+          "멀티플레이어",
+          "히어로 슈팅",
+          "3인칭 슈팅"
+        ]
+      },
+      {
+        "rank": 18,
+        "lastWeekRank": 5,
         "weeks": 4,
-        "appid": 4530370,
-        "name": "Football Manager 27",
-        "url": "https://store.steampowered.com/app/4530370/",
-        "released": "2026-11-10",
+        "appid": 4262460,
+        "name": "ROB RUN",
+        "url": "https://store.steampowered.com/app/4262460/",
+        "released": "2026-11-04",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": true,
+        "isNew": true,
+        "reviews": 154297,
+        "positive": 49,
+        "tags": [
+          "멀티플레이어",
+          "익스트랙션 슈터",
+          "범죄",
+          "샌드박스"
+        ]
+      },
+      {
+        "rank": 19,
+        "weeks": 1,
+        "appid": 2947440,
+        "name": "SILENT HILL f",
+        "url": "https://store.steampowered.com/app/2947440/",
+        "released": "2025-09-25",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 20041,
+        "positive": 80,
+        "tags": [
+          "심리적 공포",
+          "공포",
+          "여주인공",
+          "생존 공포"
+        ]
+      },
+      {
+        "rank": 20,
+        "lastWeekRank": 22,
+        "weeks": 45,
+        "appid": 2483190,
+        "name": "Forza Horizon 6",
+        "url": "https://store.steampowered.com/app/2483190/",
+        "released": "2026-05-19",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 103063,
+        "positive": 81,
+        "tags": [
+          "레이싱",
+          "오픈 월드",
+          "운전",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 21,
+        "lastWeekRank": 18,
+        "weeks": 209,
+        "appid": 230410,
+        "name": "Warframe",
+        "url": "https://store.steampowered.com/app/230410/",
+        "released": "2013-03-25",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 684623,
+        "positive": 87,
+        "tags": [
+          "무료 플레이",
+          "약탈 슈팅",
+          "액션 RPG",
+          "3인칭 슈팅"
+        ]
+      },
+      {
+        "rank": 22,
+        "lastWeekRank": 14,
+        "weeks": 6,
+        "appid": 3321460,
+        "name": "Crimson Desert Enhanced",
+        "url": "https://store.steampowered.com/app/3321460/",
+        "released": "2026-03-19",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 127867,
+        "positive": 84,
+        "tags": [
+          "오픈 월드",
+          "싱글 플레이어",
+          "액션",
+          "탐험"
+        ]
+      },
+      {
+        "rank": 23,
+        "lastWeekRank": 80,
+        "weeks": 15,
+        "appid": 4356430,
+        "name": "NBA 2K27",
+        "url": "https://store.steampowered.com/app/4356430/",
+        "released": "2026-09-04",
+        "free": false,
+        "price": 69.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 4143,
+        "positive": 50,
+        "tags": [
+          "스포츠",
+          "시뮬레이션",
+          "3D",
+          "농구"
+        ]
+      },
+      {
+        "rank": 24,
+        "lastWeekRank": 13,
+        "weeks": 2,
+        "appid": 1426210,
+        "name": "It Takes Two",
+        "url": "https://store.steampowered.com/app/1426210/",
+        "released": "2021-03-26",
+        "free": false,
+        "price": 39.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 223066,
+        "positive": 95,
+        "tags": [
+          "협동",
+          "멀티플레이어",
+          "분할 화면",
+          "로컬 협동"
+        ]
+      },
+      {
+        "rank": 25,
+        "lastWeekRank": 24,
+        "weeks": 8,
+        "appid": 216150,
+        "name": "MapleStory",
+        "url": "https://store.steampowered.com/app/216150/",
+        "released": "2012-08-09",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 16700,
+        "positive": 60,
+        "tags": [
+          "MMORPG",
+          "2D 플랫폼",
+          "무료 플레이",
+          "캐릭터 커스터마이즈"
+        ]
+      },
+      {
+        "rank": 26,
+        "weeks": 1,
+        "appid": 5527800,
+        "name": "No Asteroids",
+        "url": "https://store.steampowered.com/app/5527800/",
+        "released": "2026-11-24",
+        "free": false,
+        "price": 7.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 2913,
+        "positive": 95,
+        "tags": [
+          "인크리멘탈",
+          "협동",
+          "마이닝",
+          "인공 지능"
+        ]
+      },
+      {
+        "rank": 27,
+        "lastWeekRank": 12,
+        "weeks": 16,
+        "appid": 4115450,
+        "name": "Phantom Blade Zero",
+        "url": "https://store.steampowered.com/app/4115450/",
+        "released": "2026-10-29",
         "free": false,
         "price": 59.99,
         "indie": false,
         "earlyAccess": false,
         "isNew": true,
-        "reviews": 3587,
-        "positive": 83,
+        "reviews": 154747,
+        "positive": 95,
         "tags": [
-          "경영",
-          "축구",
-          "시뮬레이션",
-          "스포츠"
+          "액션 RPG",
+          "무협",
+          "무술",
+          "액션"
+        ]
+      },
+      {
+        "rank": 28,
+        "lastWeekRank": 76,
+        "weeks": 11,
+        "appid": 4126040,
+        "name": "Aniimo",
+        "url": "https://store.steampowered.com/app/4126040/",
+        "released": "2026-09-16",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 35839,
+        "positive": 75,
+        "tags": [
+          "오픈 월드",
+          "생명체 수집",
+          "인공 지능",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 29,
+        "weeks": 1,
+        "appid": 2183900,
+        "name": "Warhammer 40,000: Space Marine 2",
+        "url": "https://store.steampowered.com/app/2183900/",
+        "released": "2024-09-09",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 177982,
+        "positive": 84,
+        "tags": [
+          "협동",
+          "액션",
+          "3인칭 슈팅",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 30,
+        "lastWeekRank": 15,
+        "weeks": 3,
+        "appid": 1771300,
+        "name": "Kingdom Come: Deliverance II",
+        "url": "https://store.steampowered.com/app/1771300/",
+        "released": "2025-02-04",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 150724,
+        "positive": 93,
+        "tags": [
+          "RPG",
+          "중세",
+          "오픈 월드",
+          "싱글 플레이어"
         ]
       }
     ],
     "mostPlayed": [
       {
         "rank": 1,
-        "peak": 1090035,
+        "peak": 1118828,
         "lastWeekRank": 1,
         "appid": 730,
         "name": "Counter-Strike 2",
@@ -1704,7 +1712,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 10015736,
+        "reviews": 10017036,
         "positive": 85,
         "tags": [
           "1인칭 슈팅",
@@ -1715,7 +1723,7 @@
       },
       {
         "rank": 2,
-        "peak": 759521,
+        "peak": 769365,
         "lastWeekRank": 2,
         "appid": 570,
         "name": "Dota 2",
@@ -1726,7 +1734,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 2841983,
+        "reviews": 2842702,
         "positive": 80,
         "tags": [
           "무료 플레이",
@@ -1737,7 +1745,7 @@
       },
       {
         "rank": 3,
-        "peak": 733453,
+        "peak": 723447,
         "lastWeekRank": 3,
         "appid": 578080,
         "name": "PUBG: BATTLEGROUNDS",
@@ -1748,7 +1756,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 2741779,
+        "reviews": 2741646,
         "positive": 60,
         "tags": [
           "생존",
@@ -1759,8 +1767,8 @@
       },
       {
         "rank": 4,
-        "peak": 106578,
-        "lastWeekRank": 5,
+        "peak": 109137,
+        "lastWeekRank": 4,
         "appid": 431960,
         "name": "Wallpaper Engine",
         "url": "https://store.steampowered.com/app/431960/",
@@ -1770,7 +1778,7 @@
         "indie": true,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 958857,
+        "reviews": 959257,
         "positive": 97,
         "tags": [
           "유틸리티",
@@ -1781,8 +1789,8 @@
       },
       {
         "rank": 5,
-        "peak": 406141,
-        "lastWeekRank": 4,
+        "peak": 415394,
+        "lastWeekRank": 5,
         "appid": 4262460,
         "name": "ROB RUN",
         "url": "https://store.steampowered.com/app/4262460/",
@@ -1792,7 +1800,7 @@
         "indie": false,
         "earlyAccess": true,
         "isNew": true,
-        "reviews": 147764,
+        "reviews": 154297,
         "positive": 49,
         "tags": [
           "멀티플레이어",
@@ -1803,7 +1811,7 @@
       },
       {
         "rank": 6,
-        "peak": 186571,
+        "peak": 183954,
         "lastWeekRank": 6,
         "appid": 1422450,
         "name": "Deadlock",
@@ -1824,7 +1832,7 @@
       },
       {
         "rank": 7,
-        "peak": 227094,
+        "peak": 228621,
         "lastWeekRank": 7,
         "appid": 1172470,
         "name": "Apex Legends™",
@@ -1835,7 +1843,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 1083477,
+        "reviews": 1083602,
         "positive": 67,
         "tags": [
           "무료 플레이",
@@ -1846,7 +1854,7 @@
       },
       {
         "rank": 8,
-        "peak": 125079,
+        "peak": 126319,
         "lastWeekRank": 8,
         "appid": 2868840,
         "name": "Slay the Spire 2",
@@ -1857,7 +1865,7 @@
         "indie": true,
         "earlyAccess": true,
         "isNew": false,
-        "reviews": 217896,
+        "reviews": 218057,
         "positive": 65,
         "tags": [
           "로그라이크",
@@ -1868,8 +1876,8 @@
       },
       {
         "rank": 9,
-        "peak": 90023,
-        "lastWeekRank": 10,
+        "peak": 81613,
+        "lastWeekRank": 11,
         "appid": 1938090,
         "name": "Call of Duty®",
         "url": "https://store.steampowered.com/app/1938090/",
@@ -1879,7 +1887,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 438182,
+        "reviews": 438425,
         "positive": 55,
         "tags": [
           "1인칭 슈팅",
@@ -1890,8 +1898,8 @@
       },
       {
         "rank": 10,
-        "peak": 121833,
-        "lastWeekRank": 11,
+        "peak": 117467,
+        "lastWeekRank": 9,
         "appid": 3240220,
         "name": "Grand Theft Auto V Enhanced",
         "url": "https://store.steampowered.com/app/3240220/",
@@ -1901,7 +1909,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 241567,
+        "reviews": 241998,
         "positive": 84,
         "tags": [
           "오픈 월드",
@@ -1912,8 +1920,8 @@
       },
       {
         "rank": 11,
-        "peak": 80276,
-        "lastWeekRank": 12,
+        "peak": 79510,
+        "lastWeekRank": 13,
         "appid": 1091500,
         "name": "Cyberpunk 2077",
         "url": "https://store.steampowered.com/app/1091500/",
@@ -1923,7 +1931,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 913775,
+        "reviews": 914038,
         "positive": 87,
         "tags": [
           "사이버펑크",
@@ -1934,74 +1942,8 @@
       },
       {
         "rank": 12,
-        "peak": 82163,
-        "lastWeekRank": 23,
-        "appid": 1174180,
-        "name": "Red Dead Redemption 2",
-        "url": "https://store.steampowered.com/app/1174180/",
-        "released": "2019-12-05",
-        "free": false,
-        "price": 59.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 874972,
-        "positive": 92,
-        "tags": [
-          "오픈 월드",
-          "풍부한 스토리",
-          "웨스턴",
-          "멀티플레이어"
-        ]
-      },
-      {
-        "rank": 13,
-        "peak": 68077,
-        "lastWeekRank": 13,
-        "appid": 236390,
-        "name": "War Thunder",
-        "url": "https://store.steampowered.com/app/236390/",
-        "released": "2013-08-15",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": false,
-        "reviews": 809988,
-        "positive": 71,
-        "tags": [
-          "무료 플레이",
-          "차량 전투",
-          "액션",
-          "시뮬레이션"
-        ]
-      },
-      {
-        "rank": 14,
-        "peak": 119887,
-        "lastWeekRank": 9,
-        "appid": 4115450,
-        "name": "Phantom Blade Zero",
-        "url": "https://store.steampowered.com/app/4115450/",
-        "released": "2026-10-29",
-        "free": false,
-        "price": 59.99,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 154143,
-        "positive": 95,
-        "tags": [
-          "액션 RPG",
-          "무협",
-          "무술",
-          "액션"
-        ]
-      },
-      {
-        "rank": 15,
-        "peak": 64972,
-        "lastWeekRank": 16,
+        "peak": 86028,
+        "lastWeekRank": 18,
         "appid": 359550,
         "name": "Tom Clancy's Rainbow Six Siege",
         "url": "https://store.steampowered.com/app/359550/",
@@ -2011,7 +1953,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 1577570,
+        "reviews": 1578082,
         "positive": 82,
         "tags": [
           "1인칭 슈팅",
@@ -2019,56 +1961,122 @@
           "멀티플레이어",
           "슈팅"
         ]
+      },
+      {
+        "rank": 13,
+        "peak": 83492,
+        "lastWeekRank": 20,
+        "appid": 1174180,
+        "name": "Red Dead Redemption 2",
+        "url": "https://store.steampowered.com/app/1174180/",
+        "released": "2019-12-05",
+        "free": false,
+        "price": 59.99,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 885621,
+        "positive": 92,
+        "tags": [
+          "오픈 월드",
+          "풍부한 스토리",
+          "웨스턴",
+          "멀티플레이어"
+        ]
+      },
+      {
+        "rank": 14,
+        "peak": 67094,
+        "lastWeekRank": 12,
+        "appid": 236390,
+        "name": "War Thunder",
+        "url": "https://store.steampowered.com/app/236390/",
+        "released": "2013-08-15",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 810226,
+        "positive": 71,
+        "tags": [
+          "무료 플레이",
+          "차량 전투",
+          "액션",
+          "시뮬레이션"
+        ]
+      },
+      {
+        "rank": 15,
+        "peak": 52309,
+        "lastWeekRank": 15,
+        "appid": 381210,
+        "name": "Dead by Daylight",
+        "url": "https://store.steampowered.com/app/381210/",
+        "released": "2016-06-14",
+        "free": false,
+        "price": 15.38,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": false,
+        "reviews": 683837,
+        "positive": 78,
+        "tags": [
+          "공포",
+          "멀티플레이어",
+          "생존 공포",
+          "유혈"
+        ]
       }
     ],
     "mobileJP": [
       {
         "rank": 1,
+        "name": "ゼンレスゾーンゼロ",
+        "publisher": "COGNOSPHERE PTE. LTD.",
+        "url": "https://apps.apple.com/jp/app/%E3%82%BC%E3%83%B3%E3%83%AC%E3%82%B9%E3%82%BE%E3%83%BC%E3%83%B3%E3%82%BC%E3%83%AD/id1606356401?uo=2"
+      },
+      {
+        "rank": 2,
+        "name": "プロ野球スピリッツＡ",
+        "publisher": "KONAMI",
+        "url": "https://apps.apple.com/jp/app/%E3%83%97%E3%83%AD%E9%87%8E%E7%90%83%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%84%EF%BD%81/id940320341?uo=2"
+      },
+      {
+        "rank": 3,
         "name": "eFootball™",
         "publisher": "KONAMI",
         "url": "https://apps.apple.com/jp/app/efootball/id1117270703?uo=2"
       },
       {
-        "rank": 2,
-        "name": "モンスターハンターアウトランダーズ",
-        "publisher": "Level Infinite",
-        "url": "https://apps.apple.com/jp/app/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%83%B3%E3%83%80%E3%83%BC%E3%82%BA/id6444520814?uo=2"
-      },
-      {
-        "rank": 3,
-        "name": "パズル＆ドラゴンズ",
-        "publisher": "GungHo Online Entertainment, Inc.",
-        "url": "https://apps.apple.com/jp/app/%E3%83%91%E3%82%BA%E3%83%AB-%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%BA/id493470467?uo=2"
-      },
-      {
         "rank": 4,
-        "name": "にゃんこ大戦争",
-        "publisher": "ponos corporation",
-        "url": "https://apps.apple.com/jp/app/%E3%81%AB%E3%82%83%E3%82%93%E3%81%93%E5%A4%A7%E6%88%A6%E4%BA%89/id547145938?uo=2"
-      },
-      {
-        "rank": 5,
         "name": "モンスターストライク",
         "publisher": "XFLAG, Inc.",
         "url": "https://apps.apple.com/jp/app/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%A9%E3%82%A4%E3%82%AF/id658511662?uo=2"
       },
       {
+        "rank": 5,
+        "name": "モンスターハンターアウトランダーズ",
+        "publisher": "Level Infinite",
+        "url": "https://apps.apple.com/jp/app/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%83%B3%E3%83%80%E3%83%BC%E3%82%BA/id6444520814?uo=2"
+      },
+      {
         "rank": 6,
-        "name": "LINE：ディズニー ツムツム",
-        "publisher": "LINE Corporation",
-        "url": "https://apps.apple.com/jp/app/line-%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC-%E3%83%84%E3%83%A0%E3%83%84%E3%83%A0/id724594093?uo=2"
+        "name": "パズル＆ドラゴンズ",
+        "publisher": "GungHo Online Entertainment, Inc.",
+        "url": "https://apps.apple.com/jp/app/%E3%83%91%E3%82%BA%E3%83%AB-%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%BA/id493470467?uo=2"
       },
       {
         "rank": 7,
-        "name": "呪術廻戦 ファントムパレード",
-        "publisher": "Sumzap Inc.",
-        "url": "https://apps.apple.com/jp/app/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6-%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89/id1551798277?uo=2"
-      },
-      {
-        "rank": 8,
         "name": "Fate/Grand Order",
         "publisher": "Aniplex Inc.",
         "url": "https://apps.apple.com/jp/app/fate-grand-order/id1015521325?uo=2"
+      },
+      {
+        "rank": 8,
+        "name": "にゃんこ大戦争",
+        "publisher": "ponos corporation",
+        "url": "https://apps.apple.com/jp/app/%E3%81%AB%E3%82%83%E3%82%93%E3%81%93%E5%A4%A7%E6%88%A6%E4%BA%89/id547145938?uo=2"
       },
       {
         "rank": 9,
@@ -2078,66 +2086,66 @@
       },
       {
         "rank": 10,
-        "name": "Pokémon GO",
-        "publisher": "Scopely Explore, Inc.",
-        "url": "https://apps.apple.com/jp/app/pok%C3%A9mon-go/id1094591345?uo=2"
+        "name": "LINE：ディズニー ツムツム",
+        "publisher": "LINE Corporation",
+        "url": "https://apps.apple.com/jp/app/line-%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC-%E3%83%84%E3%83%A0%E3%83%84%E3%83%A0/id724594093?uo=2"
       },
       {
         "rank": 11,
-        "name": "ドラゴンクエストウォーク 歩く楽しみが増える位置情報ゲーム",
-        "publisher": "SQUARE ENIX",
-        "url": "https://apps.apple.com/jp/app/%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF-%E6%AD%A9%E3%81%8F%E6%A5%BD%E3%81%97%E3%81%BF%E3%81%8C%E5%A2%97%E3%81%88%E3%82%8B%E4%BD%8D%E7%BD%AE%E6%83%85%E5%A0%B1%E3%82%B2%E3%83%BC%E3%83%A0/id1439417234?uo=2"
-      },
-      {
-        "rank": 12,
         "name": "ゴシップハーバー：マージ & ストーリー",
         "publisher": "Microfun Limited",
         "url": "https://apps.apple.com/jp/app/%E3%82%B4%E3%82%B7%E3%83%83%E3%83%97%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC-%E3%83%9E%E3%83%BC%E3%82%B8-%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC/id1623318294?uo=2"
       },
       {
+        "rank": 12,
+        "name": "Pokémon GO",
+        "publisher": "Scopely Explore, Inc.",
+        "url": "https://apps.apple.com/jp/app/pok%C3%A9mon-go/id1094591345?uo=2"
+      },
+      {
         "rank": 13,
-        "name": "SDガンダム ジージェネレーション エターナル",
+        "name": "ドラゴンボール レジェンズ",
         "publisher": "Bandai Namco Entertainment Inc.",
-        "url": "https://apps.apple.com/jp/app/sd%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0-%E3%82%B8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%8D%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3-%E3%82%A8%E3%82%BF%E3%83%BC%E3%83%8A%E3%83%AB/id6692611665?uo=2"
+        "url": "https://apps.apple.com/jp/app/%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB-%E3%83%AC%E3%82%B8%E3%82%A7%E3%83%B3%E3%82%BA/id1358232022?uo=2"
       },
       {
         "rank": 14,
-        "name": "荒野行動-スマホ版バトロワ",
-        "publisher": "NetEase Games",
-        "url": "https://apps.apple.com/jp/app/%E8%8D%92%E9%87%8E%E8%A1%8C%E5%8B%95-%E3%82%B9%E3%83%9E%E3%83%9B%E7%89%88%E3%83%90%E3%83%88%E3%83%AD%E3%83%AF/id1312031248?uo=2"
+        "name": "呪術廻戦 ファントムパレード",
+        "publisher": "Sumzap Inc.",
+        "url": "https://apps.apple.com/jp/app/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6-%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89/id1551798277?uo=2"
       },
       {
         "rank": 15,
-        "name": "プロ野球スピリッツＡ",
-        "publisher": "KONAMI",
-        "url": "https://apps.apple.com/jp/app/%E3%83%97%E3%83%AD%E9%87%8E%E7%90%83%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%84%EF%BD%81/id940320341?uo=2"
+        "name": "崩壊：スターレイル",
+        "publisher": "COGNOSPHERE PTE. LTD.",
+        "url": "https://apps.apple.com/jp/app/%E5%B4%A9%E5%A3%8A-%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%AC%E3%82%A4%E3%83%AB/id1599719154?uo=2"
       }
     ],
     "summary": {
       "sellers": 30,
-      "newCount": 8,
+      "newCount": 9,
       "freeCount": 10,
       "indieCount": 0,
-      "earlyAccessCount": 2,
+      "earlyAccessCount": 1,
       "topTags": [
         {
           "name": "멀티플레이어",
-          "count": 9
+          "count": 8
+        },
+        {
+          "name": "오픈 월드",
+          "count": 7
         },
         {
           "name": "무료 플레이",
           "count": 6
         },
         {
+          "name": "협동",
+          "count": 4
+        },
+        {
           "name": "액션",
-          "count": 6
-        },
-        {
-          "name": "오픈 월드",
-          "count": 5
-        },
-        {
-          "name": "1인칭 슈팅",
           "count": 4
         },
         {
@@ -2145,98 +2153,96 @@
           "count": 3
         },
         {
-          "name": "RPG",
+          "name": "선정적 콘텐츠",
           "count": 3
         },
         {
-          "name": "축구",
-          "count": 2
+          "name": "RPG",
+          "count": 3
         }
       ]
     }
   },
   "insights": {
     "by": "ai",
-    "generatedAt": "2026-11-24T10:52:33.619Z",
+    "generatedAt": "2026-12-02T17:26:04.698Z",
     "model": "claude-opus-5-5",
     "indie": {
-      "headline": "저가 인크리멘탈 시뮬이 돈을 벌고, 퍼즐·카드는 호평 대비 매출이 약하다",
+      "headline": "출시는 시뮬·전략 쏠림, 돈은 저가 인크리멘탈·자동화로",
       "points": [
-        "시뮬레이션은 585개로 출시가 가장 많고 매출 합도 $4.0M으로 1위지만, 1개당 $7K로 경쟁 대비 효율은 중간이다. 반면 샌드박스(113개, 1개당 $14K, 중앙값 $210)·경영(147개, $10K)·자동화(78개, $9K)는 출시 수 대비 효율이 높다.",
-        "매출 상위 20개 중 Potato Please($680K)·Can 'Em All($572K, 긍정 97%)·Find The Needle($279K)·Rip It! Card Collector($179K)·ShredDead($68K)가 인크리멘탈 태그를 달았고, 가격은 $5.99~$14.99 저가대다.",
-        "1위 Warhammer Survivors는 추정 $795K이지만 긍정률이 70%로 낮다. IP 효과로 보이며, 액션 로그라이크 장르 자체는 123개 출시에 중앙값이 $0이다.",
-        "퍼즐(90%)·카드 게임(93%)·슈팅(95%)은 평균 긍정률이 높지만 1개당 매출은 $2K~$7K이고 중앙값은 $0이다. 호평이 매출로 이어지지 않는 구간이다.",
-        "2,122개 중 리뷰 10개 이상은 348개(약 16%)뿐이다. 유튜브 조회수는 전 장르 0으로 수집되어, 이번 데이터로는 화제성과 매출이 일치하는지 판단할 수 없다(매출도 리뷰 기반 추정치다)."
+        "경쟁은 시뮬레이션(544개)과 전략(511개)에 몰렸다. 1개당 매출은 시뮬레이션 $9K, 전략 $5K, 퍼즐(395개) $3K에 그쳤다.",
+        "1개당 매출 상위는 출시 수가 적당한 장르다. 자동화(75개) $20K, 샌드박스(113개) $14K, 로그라이크(182개) $13K, 물리(144개) $12K, 오토 배틀러(70개) $11K 순이다.",
+        "히트작 다수가 $5.99~$9.99 저가 인크리멘탈·릴랙싱 게임이다. Potato Please(리뷰 4,769, $1.0M), SHRED A BILLION(3,810, 긍정 97%), Dice Hoarder(2,755), Find The Needle(1,283), Widget Idle(468)이 그 예다.",
+        "평가와 매출은 따로 움직인다. 덱빌딩은 긍정 96%, 카드 게임은 93%로 평가가 높지만 1개당 매출은 $3K·$2K다. 공포(134개)는 중앙값 $229로 높아도 1개당 $1K에 불과해 소수 히트작이 거의 없다.",
+        "1,966개 중 리뷰 10개 이상은 330개(약 17%)뿐이다. 유튜브 조회수는 전 장르 0으로 집계돼 화제성은 리뷰 수로만 가늠할 수 있다. 매출도 리뷰 기반 추정치라는 한계가 있다."
       ]
     },
     "market": {
-      "headline": "무료 라이브 서비스가 상위 절반, 대작 신작과 GTA6가 지출을 흡수",
+      "headline": "매출 상위는 무료·라이브와 AAA 신작, 일본 모바일은 IP 가챠 독점",
       "points": [
-        "주간 매출 TOP30 중 무료 게임이 15개(Apex·CS2·Dota 2·PUBG 등)로 절반을 차지한다. 신작 표기는 11개로, CoD MW4·Phantom Blade Zero·FM27 같은 대작이 중심이다.",
-        "인디는 ETS2 DLC 2종, Slay the Spire 2, 자동화·협동·인크리멘탈 신작 Moon Sweepers 정도만 TOP30에 들었다. 인크리멘탈·자동화 흐름이 전체 매출 순위까지 닿은 사례다.",
-        "동접 상위에서는 무료 얼리액세스 신작 ROB RUN이 475,041명으로 4위다. 인디 Slay the Spire 2도 139,137명으로 8위를 기록해, 멀티 익스트랙션과 덱빌딩의 화력이 크다.",
-        "일본 App Store 매출 TOP15 중 4개(화이트아웃 서바이벌·킹샷·퍼즐&서바이벌·라스트워)가 서바이벌 4X다. 나머지는 포켓몬·FGO·우마무스메 등 대형 IP라 1인 모바일 진입 여지는 작다.",
-        "기사에 따르면 GTA6 출시일에 미국 모바일 지출이 연중 최저였고, 영국 모바일 액션·전략 지출은 24.5% 감소했다. AI 음악 반발로 Isaac에서 음원이 삭제됐고, AI 클론 대응으로 '발표~출시 간격 단축'이 권고됐다. 일본에서는 硬派 RPG Queen's Domain이 3주 만에 30만 장을 팔았다."
+        "스팀 주간 매출 TOP30 중 무료 게임이 10개다(Apex, CS2, AION 2, ROB RUN 등). 신작도 9개로 Dawn of War IV(2위), CoD MW4 등 대작 위주다.",
+        "인디형 신작 No Asteroids(인크리멘탈·협동)가 26위에 올랐다. 인디 상위권의 인크리멘탈·협동 흐름과 같은 방향이다.",
+        "동접은 CS2 1,118,828, Dota 2 769,365, PUBG 723,447로 장기 운영작이 지배한다. 신작 ROB RUN(415,394)과 Slay the Spire 2(126,319)가 예외적으로 상위에 들었다.",
+        "일본 App Store 매출 TOP15는 젠레스 존 제로·FGO·몬스트 등 대형 IP·라이브 서비스 게임만 있다. 1인 개발자가 모바일 매출로 진입할 여지는 거의 없다.",
+        "플랫폼 이슈도 크다. 밸브가 AI 제작 게임 범람으로 2월 Steam Next Fest를 취소했고, itch.io가 대체 페스티벌을 열었다. 'GTA6 영향으로 스팀 11월 매출이 전년보다 줄었다'는 분석도 나왔다."
       ]
     },
     "ideas": [
       {
-        "title": "물리 기반 인크리멘탈 자동화 시뮬레이터 (한 가지 노동을 점점 자동화)",
+        "title": "물리 기반 '부수기·모으기' 인크리멘탈 자동화 게임",
         "genres": [
           "인크리멘탈",
           "자동화",
           "물리",
-          "시뮬레이션"
+          "캐주얼"
         ],
-        "why": "자동화는 출시 78개로 경쟁이 적은데 1개당 $9K, 긍정 87%다. 물리는 153개에 1개당 $8K다. Can 'Em All($572K, 97%)·Find The Needle($279K)·Potato Please($680K)가 $6.99~$14.99에 상위권에 올랐고, Moon Sweepers는 전체 주간 매출 TOP30에도 들었다.",
-        "scope": "단일 맵에 업그레이드 트리 30~50개, 플레이타임 2~4시간으로 잡는다. 업그레이드는 ScriptableObject 데이터로, 수치 갱신은 R3로 구성하면 6개월 내 데모, 8개월 내 정식 출시가 가능하다.",
+        "why": "자동화 장르는 출시 75개로 경쟁이 적은데 1개당 매출이 $20K로 전 장르 1위이고, 물리 장르도 1개당 $12K다. Find The Needle(리뷰 1,283, 추정 $404K), SHRED A BILLION(리뷰 3,810, 긍정 97%)처럼 $7~15 저가 인크리멘탈이 이번 달 상위를 휩쓸었다.",
+        "scope": "핵심 루프 1개, 업그레이드 트리 30~50개, 2~3시간 분량으로 시작한다. R3로 수치 흐름을 짜고 ScriptableObject로 밸런스 데이터를 관리하면 4~6개월 안에 얼리 액세스를 낼 수 있다.",
         "references": [
-          "Can 'Em All",
           "Find The Needle",
+          "SHRED A BILLION",
           "Potato Please"
         ],
-        "risks": "구조가 단순해 클론이 빠르게 나오므로, 기사 조언대로 발표에서 출시까지의 간격을 짧게 잡고 고유한 '손맛' 동사 하나에 집중해야 한다."
+        "risks": "인크리멘탈 히트가 몰리면서 유사작이 빠르게 늘 수 있으니, 첫 30초 안에 보이는 시각적 쾌감(물리 파괴 연출)으로 차별화해야 한다."
       },
       {
-        "title": "소규모 테마 타이쿤 경영 시뮬 (작은 리조트·가게 하나를 키우기, 일본어 동시 지원)",
+        "title": "슬롯·주사위 조합형 오토배틀러 로그라이크",
         "genres": [
-          "경영",
-          "시뮬레이션",
-          "아늑함",
-          "건설"
+          "오토 배틀러",
+          "로그라이크",
+          "전략"
         ],
-        "why": "경영은 147개 출시에 1개당 $10K, 중앙값 $105로 상위권 효율이다. Ski-E-O! Ski Resort Tycoon($280K, 97%)과 Farm & Feast($215K, 92%)가 $14.99~$19.99에 성공했다. 아늑함(241개, 긍정 90%)과 조합하면 일본어 비즈니스 역량으로 현지화 품질에서 차별화할 수 있다.",
-        "scope": "맵 1개, 시설 15~20종, 손님 AI 3~4종으로 얼리 액세스를 낸다. Unity Test Framework로 경제 밸런스 회귀 테스트를 붙여 9~12개월을 예상한다.",
+        "why": "오토 배틀러는 출시 70개로 적은 편인데 1개당 $11K, 중앙값 $210으로 하위 게임도 일정 매출을 냈다. 로그라이크도 182개 출시에 1개당 $13K, 긍정 90%다. Slotbound는 $9.99에 리뷰 3,241, 추정 $680K를 기록했다.",
+        "scope": "유닛·유물 40~60종과 런 1회 20~30분 구조를 목표로 잡는다. 데이터는 ScriptableObject로 관리하고, Unity Test Framework로 전투 판정을 자동 테스트해 밸런스 수정 속도를 높인다. 8~10개월이면 얼리 액세스를 낼 수 있다.",
         "references": [
-          "Ski-E-O! Ski Resort Tycoon",
-          "Farm & Feast",
-          "Probably Stolen - Cyberpunk Shopkeeper Sim"
+          "Slotbound",
+          "HARMA"
         ],
-        "risks": "경영 장르 평균 긍정률이 80%로 낮은 편이라, 밸런스·버그·콘텐츠 볼륨 불만에 대비해 범위를 좁게 유지해야 한다."
+        "risks": "Next Fest 취소로 데모 노출 창구가 줄었으므로, itch.io 페스티벌과 스트리머용 데모로 위시리스트를 직접 모아야 한다."
       },
       {
-        "title": "수집·정리형 아늑한 캐주얼 (모으고 분류하고 진열하는 짧은 힐링 게임)",
+        "title": "일·영·한 동시 출시 저가 릴랙싱 정리·청소 게임",
         "genres": [
           "아늑함",
-          "정리",
           "캐주얼",
-          "컬렉터톤"
+          "릴랙싱",
+          "정리"
         ],
-        "why": "Dice Hoarder는 $5.99에 리뷰 1,679개(긍정 96%), 추정 $211K를 기록했다. Rip It! Card Collector는 $6.99에 $179K다. 아늑함은 241개 출시에 중앙값 $84, 긍정 90%로 하방이 비교적 안정적이고, 정리·수집은 일본 유저 취향과도 맞는다.",
-        "scope": "수집품 100~150종, 진열·분류 모드 2~3개, 플레이타임 2~3시간 규모다. 아트 부담을 줄이면 6개월 내 출시할 수 있다.",
+        "why": "아늑함 장르는 224개가 출시됐고 1개당 $7K, 중앙값 $105, 긍정 89%로 하한선이 안정적이다. Dice Hoarder($5.99, 리뷰 2,755, 긍정 97%)와 Reshine($9.99, 리뷰 1,547, 긍정 96%)이 소규모 스코프로 상위 10~11위에 올랐다.",
+        "scope": "스테이지 15~20개 분량으로, 본인 JLPT N1·통번역 경력을 살려 일본어·영어 현지화를 직접 처리한다. 3~6개월 안에 정식 출시할 수 있다.",
         "references": [
           "Dice Hoarder",
-          "Rip It! Card Collector"
+          "Reshine"
         ],
-        "risks": "저가·짧은 볼륨 장르라 수집품 아트가 매력을 좌우하며, AI 생성 에셋은 반발 사례(Isaac 음악 삭제)가 있으니 피해야 한다."
+        "risks": "단가가 낮아 리뷰 수가 곧 매출이므로, 질감·사운드 같은 손맛 연출 품질이 떨어지면 묻히기 쉽다."
       }
     ]
   },
   "majors": {
-    "generatedAt": "2026-11-24T11:15:19.649Z",
+    "generatedAt": "2026-12-02T17:28:37.488Z",
     "model": "claude-sonnet-5-5",
     "days": 45,
-    "headline": "GTA 6, 평론 99점과 유저 5.6점의 극단적 온도차",
+    "headline": "GTA VI 메타 99점·첫날 37.9억 달러, 젤다 리메이크·MW4 뒤따라",
     "games": [
       {
         "name": "Grand Theft Auto VI",
@@ -2249,28 +2255,30 @@
         "critic": {
           "score": 99,
           "outOf": 100,
-          "outlet": "Metacritic (PS5)",
-          "count": 150
+          "outlet": "Metacritic",
+          "count": 157
         },
         "user": {
-          "score": 5.6,
+          "score": 6,
           "outOf": 10,
-          "outlet": "Metacritic (PS5, 2차 보도 기준)",
-          "count": 85000
+          "outlet": "Metacritic",
+          "count": 119555
         },
         "steam": null,
         "streams": {
-          "peak": 7914000,
-          "scope": "전 플랫폼 합산 (Twitch, YouTube, Kick), 출시 후 24시간 잠정치",
+          "peak": 7910000,
+          "scope": "전체 라이브 스트리밍 플랫폼 합산 (Twitch, YouTube, Kick 등)",
           "source": "Streams Charts"
         },
-        "sales": "Take-Two 8-K 기준 출시 첫날 소매 매출 37억 9천만 달러, 사전 판매 3,250만 장 (Rockstar/Take-Two 발표, 매출 수치의 별표 정의는 미확인)",
-        "summary": "오픈월드와 Jason·Lucia 서사가 호평받아 Metacritic 99점으로 역대 최고점 타이를 기록했습니다. 반면 유저 점수는 5.2로 시작해 5.6까지 올랐고, 리뷰 폭탄 의혹과 PS5 Pro 30fps 문제 언급이 나왔습니다. 평론가와 유저 반응의 격차가 매우 큽니다.",
+        "sales": "출시 첫날 매출 37.9억 달러 (Take-Two·Rockstar 발표, CNN·Deadline 보도). 첫 주말 약 4,490만 장·40억 달러 이상은 Alinea Analytics 추정으로 퍼블리셔 발표가 아님",
+        "summary": "평론가들은 스토리텔링, 몰입감, 게임플레이, 콘텐츠 규모를 기념비적 성취로 호평했습니다. 반면 유저 점수는 6.0 (Mixed or Average)으로 평론가와 큰 격차를 보이며 평가가 갈렸지만, 그 원인은 확인되지 않았습니다.",
         "sources": [
-          "https://variety.com/2026/gaming/news/gta-6-reviews-highest-rated-video-game-1236951803/",
-          "https://www.gtabase.com/gta-6/articles/gta-6-review-bombed-on-metacritic",
-          "https://streamscharts.com/news/gta-6-day1-recap",
-          "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records"
+          "https://www.metacritic.com/game/grand-theft-auto-vi/",
+          "https://www.cnn.com/2026/11/20/media/gta-vi-launch-sales-numbers",
+          "https://www.techpowerup.com/355144/gta-vi-launch-weekend-sees-nearly-45-million-copies-sold",
+          "https://space4games.com/en/games-en/gta-6-metacritic-reviews-state-news/",
+          "https://variety.com/2026/gaming/news/gta-6-launch-livestream-internet-traffic-records-1236953145/",
+          "https://wccftech.com/grand-theft-auto-vi-twitch-viewers-record-league-of-legends/"
         ]
       },
       {
@@ -2279,12 +2287,12 @@
         "platforms": [
           "Switch 2"
         ],
-        "studio": "Nintendo",
+        "studio": "Nintendo EPD / Nintendo",
         "critic": {
-          "score": 95,
+          "score": 96,
           "outOf": 100,
           "outlet": "Metacritic",
-          "count": 139
+          "count": 42
         },
         "user": null,
         "steam": null,
@@ -2294,147 +2302,62 @@
           "source": "Streams Charts"
         },
         "sales": null,
-        "summary": "원작의 완성도와 세련된 리메이크 방식이 호평받아 2026년 최고점 게임이 되었고 Game Awards GOTY 후보에도 올랐습니다. 유저 점수는 확인되지 않아 평론가와 유저 비교는 어렵습니다.",
+        "summary": "Metacritic 96점으로 2026년 최고점으로 보도됐고, 원작의 위상을 이어받았다는 평가를 받았습니다. Notebookcheck은 과한 호평이 아니냐는 의문을 제기했으나 구체적인 혹평 내용은 확인되지 않았고, 유저 점수도 확인하지 못했습니다.",
         "sources": [
-          "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/",
           "https://www.gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remakes-metacritic-score-makes-it-the-highest-rated-game-of-2026-but-even-it-cant-reach-the-originals-near-perfect-score/",
-          "https://streamscharts.com/news/legend-zelda-ocarina-time-release-week",
-          "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/user-reviews/?platform=nintendo-switch-2&filter=Positive+Reviews"
-        ]
-      },
-      {
-        "name": "World of Warcraft: Forever",
-        "released": "2026-11-04",
-        "platforms": [
-          "PC"
-        ],
-        "studio": "Blizzard Entertainment",
-        "critic": null,
-        "user": null,
-        "steam": null,
-        "streams": {
-          "peak": 1120000,
-          "scope": "Twitch",
-          "source": "Streams Charts"
-        },
-        "sales": null,
-        "summary": "Metacritic 종합 점수는 확인되지 않았고 개별 평론으로 Game Informer 98점, GamePro 100점이 있습니다. MMORPG.com은 출시 후 2주를 매끄러운 출시로 평했으나, 사용자 리뷰에는 엔드게임 루프 부재를 지적하는 의견이 있습니다.",
-        "sources": [
-          "https://www.metacritic.com/game/world-of-warcraft-forever/",
-          "https://www.mmorpg.com/reviews/world-of-warcraft-forever-review-in-progress-a-smooth-launch-and-the-joy-of-taking-it-slow-2000139310",
-          "https://gamefaqs.gamespot.com/pc/714252-world-of-warcraft-forever/reviews",
-          "https://x.com/StreamsCharts/status/2119075902608851165"
+          "https://www.ggrecon.com/articles/ocarina-of-time-remake-reviews-metacritic/",
+          "https://www.notebookcheck.net/Undeserved-rave-reviews-Zelda-remake-scores-96-on-Metacritic.1443061.0.html",
+          "https://en.wikipedia.org/wiki/2026_in_video_games",
+          "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/user-reviews/?platform=nintendo-switch-2",
+          "https://streamscharts.com/news/legend-zelda-ocarina-time-release-week"
         ]
       },
       {
         "name": "Call of Duty: Modern Warfare 4",
         "released": "2026-10-23",
         "platforms": [
-          "PC",
-          "PS5"
+          "PC"
         ],
         "studio": "확인 못 함",
         "critic": {
-          "score": 85,
+          "score": 84,
           "outOf": 100,
-          "outlet": "Metacritic",
-          "count": 54
+          "outlet": "Metacritic (PC)",
+          "count": 56
         },
         "user": null,
         "steam": null,
-        "streams": null,
+        "streams": {
+          "peak": 148300,
+          "scope": "Twitch 단독, 출시 당일 기준",
+          "source": "Streams Charts"
+        },
         "sales": null,
-        "summary": "캠페인, 멀티플레이, 개선된 DMZ 모드 3개 구성이 평론에서 칭찬받았고 시리즈 15년 만의 최고점이라는 보도가 나왔습니다. 유저 반응 수치는 확인되지 않았습니다.",
+        "summary": "평론에서는 캠페인이 호평받았고 멀티플레이와 개선된 DMZ 모드도 좋은 평가를 받았습니다. 혹평 내용과 유저 반응은 확인되지 않았습니다.",
         "sources": [
           "https://www.metacritic.com/game/call-of-duty-modern-warfare-4/",
-          "https://tech.yahoo.com/gaming/articles/call-duty-modern-warfare-4-140740567.html"
-        ]
-      },
-      {
-        "name": "Castlevania: Belmont's Curse",
-        "released": "2026-10-15",
-        "platforms": [
-          "PS5",
-          "Xbox",
-          "PC"
-        ],
-        "studio": "Konami",
-        "critic": {
-          "score": 83,
-          "outOf": 100,
-          "outlet": "Metacritic",
-          "count": 74
-        },
-        "user": null,
-        "steam": null,
-        "streams": null,
-        "sales": null,
-        "summary": "패리, 그래플링 채찍, 보스 디자인이 호평받았으나 평범한 메트로배니아 같다는 점, 불균일한 전개, 높은 난이도가 아쉬움으로 꼽혔습니다. 스팀 평가는 복합적(Mixed)으로, PC 블랙스크린 문제와 카스트바니아답지 않다는 논쟁이 원인입니다.",
-        "sources": [
-          "https://www.metacritic.com/game/castlevania-belmonts-curse/",
-          "https://tech.yahoo.com/gaming/articles/castlevania-belmonts-curse-review-roundup-232407059.html",
-          "https://www.vice.com/en/article/castlevania-belmonts-curse-review-roundup/"
+          "https://www.metacritic.com/game/call-of-duty-modern-warfare-4/critic-reviews/?platform=pc",
+          "https://streamscharts.com/news/cod-mw4-release-day-viewership"
         ]
       }
     ],
-    "upcoming": [
-      {
-        "name": "Dragon Quest Monsters: The Withered World",
-        "date": "2026-12-03",
-        "platforms": [
-          "PS5",
-          "Xbox",
-          "Switch",
-          "Switch 2",
-          "PC"
-        ]
-      },
-      {
-        "name": "Rayman Legends Retold",
-        "date": "2026-12-03",
-        "platforms": [
-          "PS5",
-          "Xbox",
-          "Switch 2",
-          "PC"
-        ]
-      },
-      {
-        "name": "Warhammer 40,000: Dawn of War IV",
-        "date": "2026-12-03",
-        "platforms": [
-          "PC"
-        ]
-      },
-      {
-        "name": "Professor Layton and the New World of Steam",
-        "date": "2026-12-10",
-        "platforms": [
-          "PS5",
-          "Switch",
-          "Switch 2",
-          "PC"
-        ]
-      }
-    ],
+    "upcoming": [],
     "sourceTitles": {
-      "https://variety.com/2026/gaming/news/gta-6-reviews-highest-rated-video-game-1236951803/": "‘GTA 6’ Earns Rave Reviews and Lands 99 Metacritic Score, Tying for Highest-Rated Game of All Time",
-      "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
-      "https://www.gtabase.com/gta-6/articles/gta-6-review-bombed-on-metacritic": "GTA 6 Review Bombed on Metacritic: 5.6 User Score vs 99 From Critics",
-      "https://streamscharts.com/news/gta-6-day1-recap": "Viewership records and top streamers from GTA 6's first 24 hours",
-      "https://www.gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remakes-metacritic-score-makes-it-the-highest-rated-game-of-2026-but-even-it-cant-reach-the-originals-near-perfect-score/": "The Legend of Zelda: Ocarina of Time remake's Metacritic score makes it the highest-rated game of 2026, but even it can't reach the original's near-perfect score",
-      "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/": "The Legend of Zelda: Ocarina of Time Reviews - Metacritic",
-      "https://www.metacritic.com/game/world-of-warcraft-forever/": "World of Warcraft: Forever Reviews - Metacritic",
-      "https://gamefaqs.gamespot.com/pc/714252-world-of-warcraft-forever/reviews": "World of Warcraft: Forever Reviews for PC - GameFAQs",
-      "https://www.mmorpg.com/reviews/world-of-warcraft-forever-review-in-progress-a-smooth-launch-and-the-joy-of-taking-it-slow-2000139310": "World of Warcraft Forever Review-in-Progress: A Smooth Launch and the Joy of Taking It Slow",
+      "https://en.wikipedia.org/wiki/2026_in_video_games": "2026 in video games",
+      "https://space4games.com/en/games-en/gta-6-metacritic-reviews-state-news/": "GTA 6 on Metacritic: Critics love it, players are divided",
+      "https://www.metacritic.com/game/grand-theft-auto-vi/": "Grand Theft Auto VI Reviews - Metacritic",
+      "https://www.techpowerup.com/355144/gta-vi-launch-weekend-sees-nearly-45-million-copies-sold": "GTA VI Launch Weekend Sees Nearly 45 Million Copies Sold",
+      "https://www.cnn.com/2026/11/20/media/gta-vi-launch-sales-numbers": "GTA VI sales blew past $3 billion in a single day, making it one of the biggest entertainment launches ever",
       "https://www.metacritic.com/game/call-of-duty-modern-warfare-4/": "Call of Duty: Modern Warfare 4 Reviews - Metacritic",
-      "https://tech.yahoo.com/gaming/articles/call-duty-modern-warfare-4-140740567.html": "The ‘Call Of Duty: Modern Warfare 4’ Metacritic Review Score Is The Best In 15 Years",
-      "https://tech.yahoo.com/gaming/articles/castlevania-belmonts-curse-review-roundup-232407059.html": "Castlevania Belmont's Curse Review Roundup: Critics Love The Whip, But Steam Players Meet A Black Screen Of Death",
-      "https://www.metacritic.com/game/castlevania-belmonts-curse/": "Castlevania: Belmont's Curse Reviews - Metacritic",
-      "https://www.vice.com/en/article/castlevania-belmonts-curse-review-roundup/": "Castlevania Belmont’s Curse Review Roundup",
-      "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/user-reviews/?platform=nintendo-switch-2&filter=Positive+Reviews": "The Legend of Zelda: Ocarina of Time user reviews - Metacritic",
+      "https://www.metacritic.com/game/call-of-duty-modern-warfare-4/critic-reviews/?platform=pc": "Call of Duty: Modern Warfare 4 Critic Reviews - Metacritic",
+      "https://www.gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remakes-metacritic-score-makes-it-the-highest-rated-game-of-2026-but-even-it-cant-reach-the-originals-near-perfect-score/": "The Legend of Zelda: Ocarina of Time remake's Metacritic score makes it the highest-rated game of 2026, but even it can't reach the original's near-perfect score",
+      "https://www.ggrecon.com/articles/ocarina-of-time-remake-reviews-metacritic/": "Ocarina of Time remake reviews: 96 Metacritic, best of 2026",
+      "https://www.notebookcheck.net/Undeserved-rave-reviews-Zelda-remake-scores-96-on-Metacritic.1443061.0.html": "Undeserved rave reviews? Zelda remake scores 96 on Metacritic - Notebookcheck News",
+      "https://variety.com/2026/gaming/news/gta-6-launch-livestream-internet-traffic-records-1236953145/": "GTA 6 Launch Sets Livestream, Internet Traffic Records",
+      "https://wccftech.com/grand-theft-auto-vi-twitch-viewers-record-league-of-legends/": "Rockstar's Grand Theft Auto VI Peaks at 3.3 Million Twitch Viewers a Day Before Launch, Passing League of Legends' Historic Twitch Record",
+      "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/user-reviews/?platform=nintendo-switch-2": "The Legend of Zelda: Ocarina of Time User Reviews - Metacritic",
       "https://streamscharts.com/news/legend-zelda-ocarina-time-release-week": "The Legend of Zelda: Ocarina of Time reaches 209,642 peak viewers",
-      "https://x.com/StreamsCharts/status/2119075902608851165": "Streams Charts 🇺🇦 on X: \"⚔️ World of Warcraft: Forever reached 1.12M Peak Viewers on Twitch! WoW's second-highest Twitch peak ever and its biggest since 2019! Full breakdown 👇 https://t.co/z5ZAT4Fkwl\" / X"
+      "https://streamscharts.com/news/cod-mw4-release-day-viewership": "Modern Warfare 4 launch draws 148.3K peak viewers"
     }
   },
   "sources": {
