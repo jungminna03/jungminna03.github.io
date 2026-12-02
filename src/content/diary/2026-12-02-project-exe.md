@@ -8,6 +8,8 @@ team: 2인 팀
 role: 프레임워크 프로그래밍
 skills: [Unity, C#, VContainer, UniTask, R3, Unity Input System]
 highlight: 씬 단위 FSM과 씬마다 하나인 VContainer 스코프로 프레임워크를 잡아, 씬이 내려가면 UI·사운드·입력·에셋 캐시가 저절로 정리되고 새 씬은 CoreLoop 하나와 enum·switch 두 줄로 붙게 설계
+links:
+  GitHub: https://github.com/jungminna03/exe-unity-framework
 ---
 
 Unity로 만드는 PC 디펜스 게임. 2인 팀에서 프레임워크 프로그래밍을 맡았다. 구조와 원칙은 내가 정하고 구현은 Claude Code와 했다. 콘텐츠를 올리기 전에 씬 흐름, DI, UI, 입력, 사운드, 에셋 로드를 먼저 잡았다. 지금은 Title · Ingame 데모 씬 두 개로 흐름을 확인한 단계다.
