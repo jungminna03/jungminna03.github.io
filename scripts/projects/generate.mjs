@@ -5,11 +5,13 @@ import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
 
 /** 규칙(프롬프트)을 바꾸면 올린다 → 모든 프로젝트의 해시가 바뀌어 다시 만들어진다 */
-export const PROMPT_VERSION = 5;
+export const PROMPT_VERSION = 6;
 /** 신경 쓴 점 카드 수. 카드 한 장이 한 화면이다 */
 export const MAX_POINTS = 3;
 /** 카드의 '방법' 줄 수 */
 export const MAX_STEPS = 3;
+/** 카드 한 장의 글 길이 한도 (목표 + 방법 + 결과, 글자 수). 넘으면 그림과 합쳐 한 화면을 넘기 쉽다 */
+export const MAX_CARD_CHARS = 260;
 export const MAX_NOTES_PER_LINE = 3;
 /** 이보다 긴 코드 블록은 카드 그림 후보에서 뺀다 (카드가 한 화면을 넘지 않게) */
 export const MAX_CODE_LINES = 15;
@@ -125,11 +127,11 @@ const SYSTEM = `너는 게임 클라이언트 프로그래머 지망생의 포�
 - intro: 두괄식 2~3문장. 첫 문장은 무엇을 했는지, 그다음은 왜 했는지와 대표 성과. 대표 성과는 노트에 결과로 적힌 것(highlight, '결과' 문단, 수치)만 쓰고 highlight 를 1순위로 본다. 노트에 결과가 없으면 성과 문장을 만들지 말고 한 일과 이유만 쓴다.
 - points (신경 쓴 점 카드): 노트의 '신경 쓴 점'과 작업 노트에서 한 일 중 보여 줄 만한 것. 중요한 순서로 최대 ${MAX_POINTS}장.
   - 카드 한 장은 주제 하나다. 노트 하나가 카드 한 장이 아니다. 여러 노트에 걸친 같은 주제는 카드 한 장으로 합치고, 노트 하나에 주제가 여럿이면 카드 여러 장으로 나눈다. 한 주제를 여러 카드로 쪼개지 않는다 (목표·방법·결과는 한 카드에).
-  - 카드 한 장은 한 화면에 들어와야 한다. 짧게 쓴다.
+  - 카드 한 장은 그림과 함께 한 화면에 들어와야 한다. 목표·방법·결과를 합쳐 ${MAX_CARD_CHARS}자를 넘지 않는다. 자세한 내용은 근거 노트에 있으니 카드에는 핵심만 쓴다.
   - title: 카드 제목. 무엇을 했는지 짧게 (20자 안팎).
-  - goal: 목표 또는 풀려던 문제. 1~2문장.
-  - steps: 고른 방법과 이유. 1~${MAX_STEPS}줄, 줄마다 한 문장.
-  - result: 노트에 결과로 적힌 것 한 문장. 수치가 있으면 넣는다. 노트에 결과가 없으면 빈 문자열.
+  - goal: 목표 또는 풀려던 문제. 60자 이내.
+  - steps: 고른 방법과 이유. 1~${MAX_STEPS}줄, 줄마다 45자 이내 한 문장. 기술 이름·수치처럼 보여 줄 것을 남기고 풀어 쓴 설명은 줄인다.
+  - result: 노트에 결과로 적힌 것 한 문장, 60자 이내. 수치가 있으면 넣는다. 노트에 결과가 없으면 빈 문자열.
   - visual: 이 카드를 가장 잘 보여 주는 그림 또는 코드 하나의 번호. 노트 본문에 [그림 V1: 설명], [코드 V2] 로 표시돼 있다. 구조·관계는 그림이, 흐름·사용법은 코드가 잘 보여 주는 편이다. 둘 중 이 카드의 내용을 더 잘 보여 주는 것을 고른다. 이 카드의 근거 노트(notes)에 있는 것만 고르고, 한 번호는 카드 한 장에만 쓴다. 맞는 것이 없으면 빈 문자열.
 - extras (추가 경험): 노트의 '추가 경험', 막혔던 점, 곁가지 작업(출시·저장·일정 관리 등), 카드에 들지 못한 보여 줄 만한 작업. 한 일과 결과를 한 문장으로 짧게 쓰고 화살표(→)는 쓰지 않는다. 없으면 빈 배열.
 - 카드와 줄마다 근거가 된 노트 id 를 1~${MAX_NOTES_PER_LINE}개 단다. 여러 노트가 같은 주제면 근거 노트를 모두 단다.
@@ -200,9 +202,25 @@ export function unsupportedWords(result, entries) {
   return RESULT_WORDS.filter((word) => out.includes(word) && !notes.includes(word));
 }
 
-/** 다시 만들 때 프롬프트 끝에 붙이는 말 */
-export const retryNote = (words) =>
-  `\n\n<검토>\n이전 결과에 노트에 없는 표현이 있었다: ${words.join(', ')}. 노트에 적힌 동사·결과까지만 쓰고, 이 말은 쓰지 않는다.\n</검토>`;
+/** 카드의 글 길이 (목표 + 방법 + 결과) */
+export const cardLength = (point) => [point.goal, ...point.steps, point.result].join('').length;
+
+/**
+ * 글이 길어 한 화면을 넘기 쉬운 카드의 제목
+ * @param {{ points: { title: string, goal: string, steps: string[], result: string }[] }} result
+ */
+export const longCards = (result) => result.points.filter((point) => cardLength(point) > MAX_CARD_CHARS).map((point) => point.title);
+
+/**
+ * 다시 만들 때 프롬프트 끝에 붙이는 말
+ * @param {string[]} words 노트에 없는 표현 @param {string[]} [long] 너무 긴 카드 제목
+ */
+export const retryNote = (words, long = []) => {
+  const lines = [];
+  if (words.length) lines.push(`이전 결과에 노트에 없는 표현이 있었다: ${words.join(', ')}. 노트에 적힌 동사·결과까지만 쓰고, 이 말은 쓰지 않는다.`);
+  if (long.length) lines.push(`이전 결과의 카드가 길어 한 화면을 넘었다: ${long.join(', ')}. 카드마다 목표·방법·결과를 합쳐 ${MAX_CARD_CHARS}자 안으로 줄인다.`);
+  return `\n\n<검토>\n${lines.join('\n')}\n</검토>`;
+};
 
 /** 한 줄로 모으고 끝 마침표를 뗀다 */
 const tidy = (text) => text.trim().replace(/\s+/g, ' ').replace(/[.。]$/, '');

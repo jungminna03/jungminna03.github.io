@@ -13,7 +13,7 @@ import { aiEnabled, generateObject } from '../lib/ai.mjs';
 import { loadDiary } from '../lib/diary.mjs';
 import { kstDate, writeText } from '../lib/util.mjs';
 import {
-  buildProjectPrompt, groupProjects, hashProject, parseProjectFile, ProjectSchema, projectSlug, renderProjectFile, retryNote, unsupportedWords, validateResult,
+  buildProjectPrompt, groupProjects, hashProject, longCards, parseProjectFile, ProjectSchema, projectSlug, renderProjectFile, retryNote, unsupportedWords, validateResult,
 } from './generate.mjs';
 
 const DIR = 'src/content/projects';
@@ -109,16 +109,20 @@ for (const { name, entries, hash } of todo) {
   try {
     const prompt = buildProjectPrompt(name, entries);
     let result = validateResult(await generate({ ...prompt, schema: ProjectSchema, effort: 'high' }), entries);
-    // 노트에 없는 과장 표현(해결·개선 …)이 나오면 짚어 주고 한 번 다시 만든다
+    // 노트에 없는 과장 표현(해결·개선 …)이나 한 화면을 넘는 긴 카드가 나오면 짚어 주고 한 번 다시 만든다
     const flagged = unsupportedWords(result, entries);
-    if (flagged.length) {
-      console.log(`  ↻ 노트에 없는 표현: ${flagged.join(', ')} — 다시 만듭니다`);
+    const long = longCards(result);
+    if (flagged.length || long.length) {
+      if (flagged.length) console.log(`  ↻ 노트에 없는 표현: ${flagged.join(', ')} — 다시 만듭니다`);
+      if (long.length) console.log(`  ↻ 긴 카드: ${long.join(', ')} — 다시 만듭니다`);
       result = validateResult(
-        await generate({ ...prompt, prompt: prompt.prompt + retryNote(flagged), schema: ProjectSchema, effort: 'high' }),
+        await generate({ ...prompt, prompt: prompt.prompt + retryNote(flagged, long), schema: ProjectSchema, effort: 'high' }),
         entries,
       );
       const still = unsupportedWords(result, entries);
       if (still.length) console.log(`::warning::${name}: 다시 만들어도 노트에 없는 표현이 남음 (${still.join(', ')})`);
+      const stillLong = longCards(result);
+      if (stillLong.length) console.log(`::warning::${name}: 다시 만들어도 긴 카드가 남음 (${stillLong.join(', ')})`);
     }
     // 같은 프로젝트의 기존 파일 이름을 유지한다 (가장 오래된 노트가 바뀌어도 주소가 그대로)
     const file = existing.get(name)?.file ?? `${projectSlug(entries)}.md`;

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { firstSentence, introOf, linkedNoteIds } from '../../src/lib/projects.mjs';
 import {
-  buildProjectPrompt, collectVisuals, groupProjects, hashProject, MAX_CODE_LINES, parseProjectFile, projectSlug, renderProjectFile, unsupportedWords, validateResult,
+  buildProjectPrompt, collectVisuals, groupProjects, hashProject, longCards, MAX_CARD_CHARS, MAX_CODE_LINES, parseProjectFile, projectSlug, renderProjectFile, retryNote, unsupportedWords,
+  validateResult,
 } from './generate.mjs';
 
 const note = (id, date, extra = {}) => ({ id, title: `제목 ${id}`, date: new Date(date), tags: [], skills: [], links: {}, body: `본문 ${id}`, project: '퐁퐁샷', ...extra });
@@ -159,6 +160,15 @@ test('unsupportedWords: 결과에 있고 노트에 없는 과장 후보만 (카�
   };
   assert.deepEqual(unsupportedWords(result, notes), ['개선', '크게', '대폭', '획기적']);
   assert.deepEqual(unsupportedWords({ ...result, intro: '도입했다.', points: [] }, notes), []);
+});
+
+test('longCards · retryNote: 목표·방법·결과를 합쳐 한도를 넘는 카드만 짚는다', () => {
+  const short = point('짧은 카드', [a.id]);
+  const long = point('긴 카드', [a.id], { steps: ['가'.repeat(MAX_CARD_CHARS)] });
+  assert.deepEqual(longCards({ points: [short, long] }), ['긴 카드']);
+  assert.match(retryNote([], ['긴 카드']), /^\n\n<검토>\n이전 결과의 카드가 길어 한 화면을 넘었다: 긴 카드\. .*\n<\/검토>$/);
+  assert.match(retryNote(['개선'], ['긴 카드']), /노트에 없는 표현이 있었다: 개선[\s\S]*카드가 길어/);
+  assert.doesNotMatch(retryNote(['개선']), /카드가 길어/);
 });
 
 test('groupProjects: 같은 날이면 git 에 먼저 들어온 노트가 앞, 해시는 addedAt 과 무관', () => {
