@@ -1077,6 +1077,72 @@ html:has(.sheet[open]) {
 .insight li::marker {
   color: var(--accent);
 }
+.insight-conclusion {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+/* 리포트 전체 결론 */
+.insight-verdict {
+  box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 3px var(--paper-3);
+}
+.insight-verdict .insight-head {
+  font-size: 20px;
+}
+/* 흐름: 근거 → 왜 */
+.flows {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.flow {
+  padding: 14px 18px;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 2px var(--paper-3);
+}
+.flow-title {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.flow-evidence {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.flow-why {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.flow-why strong {
+  margin-right: 6px;
+  color: var(--accent-text);
+  font-family: var(--pixel);
+  font-size: 12px;
+}
+.flow-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.flow-foot .mini {
+  margin-left: 0;
+}
+.flow-foot a {
+  color: var(--faint);
+}
+.flow-foot .mini-good {
+  color: var(--good);
+}
+.flow-foot .mini-warn {
+  color: var(--warn);
+}
 .kpis {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

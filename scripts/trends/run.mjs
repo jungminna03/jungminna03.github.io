@@ -101,29 +101,7 @@ const report = {
   sources: { youtube: youtubeEnabled() },
 };
 
-// 6) 인사이트 — AI 는 aiEveryDays 마다 (숫자는 매일 갱신)
-report.insights = ruleInsights({ windowDays, indie: report.indie, market }, config);
-if (aiEnabled()) {
-  const last = previous?.insights;
-  const fresh = last?.by === 'ai' && now.getTime() - Date.parse(last.generatedAt) < config.aiEveryDays * 86_400_000;
-  if (fresh && !process.argv.includes('--force-ai')) {
-    report.insights = last;
-    console.log(`AI 인사이트 유지 (${last.generatedAt.slice(0, 10)} 작성)`);
-  } else {
-    try {
-      const news = await recentNews(config.feeds, config.newsHours);
-      report.insights = await aiInsights({ report, news, profile });
-      console.log('✓ AI 인사이트 작성');
-    } catch (err) {
-      failed = true;
-      warn(`AI 인사이트 실패 — 규칙 요약으로 대체: ${err.message}`);
-    }
-  }
-} else {
-  console.log('ANTHROPIC_API_KEY 가 없어서 규칙 요약만 씁니다.');
-}
-
-// 7) 대작 출시·평가 — 웹 검색이라 majors.everyDays 마다, majors.model 로 (실패하면 이전 값 유지)
+// 6) 대작 출시·평가 — 웹 검색이라 majors.everyDays 마다, majors.model 로 (실패하면 이전 값 유지). AI 분석이 이 결과도 읽는다
 if (aiEnabled()) {
   const last = previous?.majors;
   const fresh = last && now.getTime() - Date.parse(last.generatedAt) < config.majors.everyDays * 86_400_000;
@@ -138,6 +116,35 @@ if (aiEnabled()) {
       warn(`대작 현황 조사 실패 — 이전 값 유지: ${err.message}`);
     }
   }
+}
+
+// 7) AI 분석 — aiEveryDays 마다 (숫자는 매일 갱신). 흐름의 원인을 웹 검색으로 조사한 뒤 결론 · 흐름 · 만들어 볼 게임을 쓴다
+report.insights = ruleInsights({ windowDays, indie: report.indie, market }, config);
+if (aiEnabled()) {
+  const last = previous?.insights;
+  const fresh = last?.by === 'ai' && now.getTime() - Date.parse(last.generatedAt) < config.aiEveryDays * 86_400_000;
+  if (fresh && !process.argv.includes('--force-ai')) {
+    report.insights = last;
+    console.log(`AI 분석 유지 (${last.generatedAt.slice(0, 10)} 작성)`);
+  } else {
+    try {
+      const news = await recentNews(config.feeds, config.newsHours);
+      report.insights = await aiInsights({
+        report,
+        news,
+        profile,
+        previous: last?.by === 'ai' ? last : null,
+        today: kstDate(now),
+        maxSearches: config.analysis.maxSearches,
+      });
+      console.log('✓ AI 분석 작성');
+    } catch (err) {
+      failed = true;
+      warn(`AI 분석 실패 — 규칙 요약으로 대체: ${err.message}`);
+    }
+  }
+} else {
+  console.log('ANTHROPIC_API_KEY 가 없어서 규칙 요약만 씁니다.');
 }
 
 await writeJson(OUTPUT, report);

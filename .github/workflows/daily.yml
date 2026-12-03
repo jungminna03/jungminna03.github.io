@@ -7,11 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       force_ai:
-        description: '트렌드 AI 인사이트를 지금 다시 쓰기 (평소엔 7일마다)'
+        description: '트렌드 AI 분석(원인 조사 포함)과 대작 현황을 지금 다시 쓰기 (평소엔 3일마다)'
         type: boolean
         default: false
       force_majors:
-        description: '대작 출시·평가 현황을 지금 다시 조사 (평소엔 7일마다)'
+        description: '대작 출시·평가 현황만 지금 다시 조사 (평소엔 3일마다)'
+        type: boolean
+        default: false
+      trends_only:
+        description: '게임 트렌드만 (채용 · 기술 카드뉴스는 건너뜀)'
         type: boolean
         default: false
 
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45 # 트렌드 분석이 웹 검색으로 원인을 조사하는 날은 오래 걸린다
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # 없으면 AI 없이 동작
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # 없으면 유튜브 화제성 생략
@@ -41,6 +45,7 @@ jobs:
 
       - name: 채용 공고 수집 + AI 추천
         id: jobs
+        if: ${{ !inputs.trends_only }}
         continue-on-error: true
         run: npm run jobs
 
@@ -50,6 +55,7 @@ jobs:
         run: npm run trends -- ${{ inputs.force_ai && '--force-ai' || '' }} ${{ inputs.force_majors && '--force-majors' || '' }}
 
       - name: 기술 트렌드 카드뉴스
+        if: ${{ !inputs.trends_only }}
         continue-on-error: true
         run: npm run technews
 

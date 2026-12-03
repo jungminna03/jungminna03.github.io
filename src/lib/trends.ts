@@ -46,13 +46,32 @@ export interface RankEntry {
   lastWeekRank?: number;
 }
 
+/** 흐름 하나: 데이터 근거 → 왜 그렇게 됐는지 (confirmed: 웹 자료로 확인한 원인, 아니면 데이터로 추정) */
+export interface Flow {
+  title: string;
+  evidence: string;
+  why: string;
+  confirmed: boolean;
+  sources: string[];
+}
+
+/** AI 분석은 결론(headline · conclusion) + 흐름(flows), 규칙 요약은 headline + points */
+export interface InsightSection {
+  headline: string;
+  conclusion?: string;
+  flows?: Flow[];
+  points?: string[];
+}
+
 export interface Insights {
   by: 'ai' | 'rule';
   generatedAt?: string;
   model?: string;
-  indie: { headline: string; points: string[] };
-  market: { headline: string; points: string[] };
+  verdict?: { headline: string; body: string };
+  indie: InsightSection;
+  market: InsightSection;
   ideas: { title: string; genres: string[]; why: string; scope: string; references: string[]; risks: string }[];
+  sourceTitles?: Record<string, string>;
 }
 
 export interface MajorScore {

@@ -1,6 +1,8 @@
 ---
 // 게임 트렌드 리포트 — 신문 1면. 데이터: scripts/trends (스팀 공식 API · SteamSpy · Apple · YouTube)
 import Sprite from '../Sprite.astro';
+import TrendInsight from '../TrendInsight.astro';
+import config from '../../../config/trends.mjs';
 import { formatDate, formatDateTime } from '../../lib/site';
 import { compact, trends, usd } from '../../lib/trends';
 
@@ -24,6 +26,7 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
     {formatDateTime(trends.generatedAt)} 갱신
   </p>
   <nav class="report-toc" aria-label="리포트 목차">
+    {insights.verdict && <a href="#trend-verdict">결론</a>}
     <a href="#trend-indie">인디 시장</a>
     {majors && majors.games.length > 0 && <a href="#trend-majors">대작 출시</a>}
     <a href="#trend-market">전체 시장</a>
@@ -31,12 +34,21 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
   </nav>
 </header>
 
+{
+  insights.verdict && (
+    <section id="trend-verdict">
+      <h3 class="sec-title">결론</h3>
+      <div class="insight insight-verdict">
+        <p class="insight-head">{insights.verdict.headline}</p>
+        <p class="insight-conclusion">{insights.verdict.body}</p>
+      </div>
+    </section>
+  )
+}
+
 <section id="trend-indie">
   <h3 class="sec-title">인디 시장</h3>
-  <div class="insight">
-    <p class="insight-head">{insights.indie.headline}</p>
-    <ul>{insights.indie.points.map((point) => <li>{point}</li>)}</ul>
-  </div>
+  <TrendInsight section={insights.indie} sourceTitles={insights.sourceTitles} />
 
   <div class="kpis">
     <div class="kpi"><b>{indie.releases.toLocaleString()}</b><span>인디 신작</span></div>
@@ -236,7 +248,7 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
         )
       }
       <p class="method">
-        {formatDate(majors.generatedAt)} · {majors.model} 웹 검색 조사 (최근 {majors.days}일 출시작, 매주 갱신) · 점수·시청자 수는 기사와 집계 사이트 기준이라 출처마다
+        {formatDate(majors.generatedAt)} · {majors.model} 웹 검색 조사 (최근 {majors.days}일 출시작, {config.majors.everyDays}일마다 갱신) · 점수·시청자 수는 기사와 집계 사이트 기준이라 출처마다
         다를 수 있어요
       </p>
     </section>
@@ -245,10 +257,7 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
 
 <section id="trend-market">
   <h3 class="sec-title">전체 시장 · 플랫폼</h3>
-  <div class="insight">
-    <p class="insight-head">{insights.market.headline}</p>
-    <ul>{insights.market.points.map((point) => <li>{point}</li>)}</ul>
-  </div>
+  <TrendInsight section={insights.market} sourceTitles={insights.sourceTitles} />
   <div class="rank-cols">
     <div>
       <h4 class="sub-title">스팀 주간 매출 TOP 10</h4>
@@ -369,5 +378,11 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
       </div>
     )
   }
-  {insights.by === 'ai' && insights.generatedAt && <p class="method">{formatDate(insights.generatedAt)} · {insights.model} 분석 (매주 갱신)</p>}
+  {
+    insights.by === 'ai' && insights.generatedAt && (
+      <p class="method">
+        {formatDate(insights.generatedAt)} · {insights.model} 분석 ({config.aiEveryDays}일마다 갱신){insights.verdict && ' · 원인은 웹 검색으로 조사, 확인 못 한 것은 추정'}
+      </p>
+    )
+  }
 </section>

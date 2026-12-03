@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { estimateRevenue, genreStats, marketSummary, normalizeGame, opportunities, rankEntry, ruleInsights, topGames, usd } from './analyze.mjs';
-import { buildTrendsPrompt } from './insights.mjs';
+import { basisOf, buildResearchPrompt, buildTrendsPrompt, cleanInsights, compareWithPrevious } from './insights.mjs';
 
 const ko = new Map([[492, '인디'], [1716, '로그라이크'], [1662, '생존'], [599, '시뮬레이션']]);
 const item = (appid, { tags = [492, 1716], reviews = 100, cents = 999, free = false, days = 5, positive = 90 } = {}) => ({
@@ -114,6 +114,69 @@ test('buildTrendsPrompt: 장르 표·상위 게임·시장·프로필이 들어�
   assert.match(prompt, /1\. CS2 \[무료\] FPS/);
   assert.match(prompt, /\[GI\] Switch 2 sales/);
   assert.match(prompt, /Unity 1인 개발/);
+  assert.match(prompt, /조사 없음 — 원인은 모두 데이터로 짐작한 "추정"이다/);
+  assert.doesNotMatch(prompt, /지난 분석/);
+});
+
+/** 분석 테스트용 리포트 */
+const sampleReport = (genres, topGames = [], sellers = []) => ({
+  window: { days: 30, from: '2026-11-03', to: '2026-12-03' },
+  method: { reviewMultiplier: 30, priceRealization: 0.7, tractionReviews: 10 },
+  indie: { releases: 10, paid: 8, free: 2, withTraction: 3, genres, topGames },
+  market: { sellers, mostPlayed: [], mobileJP: [] },
+});
+const genre = (en, name, releases, perRelease) => ({ en, name, releases, perRelease, traction: 1, revenue: 0, median: 0, positive: null, youtube: 0 });
+const hit = (name, revenue) => ({ name, revenue, reviews: 100, tags: [], released: '2026-11-20', price: 9.99, positive: 90 });
+
+test('buildResearchPrompt: 데이터와 대작 조사를 넣고 흐름마다 원인을 조사하게 한다', () => {
+  const report = {
+    ...sampleReport([genre('Automation', '자동화', 75, 20_000)], [hit('Potato Please', 1_000_000)]),
+    majors: { headline: 'GTA VI 출시', games: [{ name: 'GTA VI', released: '2026-11-19', platforms: ['PS5'], summary: '호평', sales: '첫날 37.9억 달러' }] },
+  };
+  const prompt = buildResearchPrompt({ report, news: [], today: '2026-12-03' });
+  assert.match(prompt, /^오늘은 2026-12-03 이다/);
+  assert.match(prompt, /- 자동화\(Automation\): 75 /);
+  assert.match(prompt, /1\. Potato Please/);
+  assert.match(prompt, /- GTA VI \(2026-11-19, PS5\): 호평 \/ 첫날 37\.9억 달러/);
+  assert.match(prompt, /확인한 원인/);
+});
+
+test('compareWithPrevious: 지난 분석의 숫자와 비교하고, 새로 오른 게임을 짚는다', () => {
+  const before = sampleReport([genre('Automation', '자동화', 75, 20_000), genre('Horror', '공포', 134, 1_000)], [hit('Old Hit', 500_000)], [{ name: 'CS2', tags: [] }]);
+  const previous = {
+    basis: basisOf(before),
+    verdict: { headline: '저가 인크리멘탈이 돈을 번다' },
+    indie: { flows: [{ title: '인크리멘탈 히트 연속' }] },
+    market: { flows: [] },
+  };
+  const now = sampleReport([genre('Automation', '자동화', 80, 18_000)], [hit('Old Hit', 600_000), hit('New Hit', 300_000)], [{ name: 'CS2', tags: [] }, { name: 'GTA VI', tags: [] }]);
+  const text = compareWithPrevious(previous, now);
+  assert.match(text, /^## 지난 분석 \(2026-12-03\) 대비\n지난 결론: 저가 인크리멘탈이 돈을 번다\n지난 흐름:\n- 인크리멘탈 히트 연속/);
+  assert.match(text, /- 자동화: 출시 75 → 80, 1개당 \$20K → \$18K/);
+  assert.doesNotMatch(text, /공포/);
+  assert.match(text, /새로 매출 상위 10에 든 인디 신작\nNew Hit\n/);
+  assert.match(text, /새로 스팀 주간 매출 TOP 10에 든 게임\nGTA VI$/);
+  assert.equal(compareWithPrevious({ indie: {} }, now), '');
+  assert.equal(compareWithPrevious(null, now), '');
+  assert.match(buildTrendsPrompt({ report: now, news: [], profile: { targetRoles: [], experience: '', skills: [], languages: [] }, previous }), /지난 흐름이 이어졌는지 꺾였는지/);
+});
+
+test('cleanInsights: 출처는 실제 검색 URL 만, 출처 없는 "확인"은 "추정"으로', () => {
+  const flow = (title, confirmed, sources) => ({ title: ` ${title} `, evidence: '근거', why: '원인', confirmed, sources });
+  const section = (flows) => ({ headline: '결론', conclusion: '뜻', flows });
+  const out = cleanInsights(
+    {
+      verdict: { headline: ' 전체 결론 ', body: '본문' },
+      indie: section([flow('확인됨', true, ['https://a.dev/1', 'https://made.up/x', 'https://a.dev/1']), flow('지어낸 출처뿐', true, ['https://made.up/y']), flow('추정', false, [])]),
+      market: section([]),
+      ideas: [1, 2, 3, 4],
+    },
+    [{ url: 'https://a.dev/1', title: 'A 기사' }, { url: 'https://b.dev/2', title: 'B' }],
+  );
+  assert.equal(out.verdict.headline, '전체 결론');
+  assert.deepEqual(out.indie.flows.map((f) => [f.title, f.confirmed, f.sources]), [['확인됨', true, ['https://a.dev/1']], ['지어낸 출처뿐', false, []], ['추정', false, []]]);
+  assert.deepEqual(out.sourceTitles, { 'https://a.dev/1': 'A 기사' });
+  assert.equal(out.ideas.length, 3);
 });
 
 test('sourcesOf: 검색 결과와 인용에서 URL 을 중복 없이 모은다', async () => {
