@@ -104,6 +104,28 @@ co_return result;
 
 대신 권장하는 나누는 법(기능 하나 = Model / ViewModel / View, 코어 루프는 흐름과 연결만)을 문서와 샘플로 두고, 씬 안 공통 장치는 게임 두 개에서 같은 패턴이 반복된 뒤에만 넣기로 했다. 이 방향을 보여 주는 최소 예제를 [exe-cpp-framework](https://github.com/jungminna03/exe-cpp-framework)로 따로 공개했다. 프레임워크 약 500줄과 샘플(타이틀 → 인게임, 일시 정지 창)로 이루어진다.
 
+### 가독성이 메인: 함수 하나에 씬 전체
+
+사용자는 이 구조의 메인 가치를 가독성으로 정했다. Rx로 짠 코드는 start 함수 하나만 보면 모든 흐름이 보이고, 스트림과 거기 등록한 함수로 기능 하나가 도는 주기를 나눠서 판단할 수 있다는 점이다. 이 기준으로 예제를 다시 보니 장점이 반만 드러나 있었다. 씬 사이(`MetaGame::RunAsync` · `CoreLoop::RunAsync`)는 함수 하나에 다 보였지만, 씬 안은 "흐름과 연결을 나눈다"는 규칙 때문에 구독 목록이 `Connect()`로 빠져 있었다. Space를 눌렀을 때 일어나는 일을 알려면 함수 세 개를 오가야 했다. README도 "얇게"를 앞세우고 구독 목록은 보여 주지 않았다.
+
+| 전 | 후 |
+| --- | --- |
+| `OnRunAsync`에는 `Connect(bag);` 한 줄, 구독은 `Connect()`에 | `OnRunAsync` 위쪽에 주기 목록, 아래쪽에 흐름 |
+| 핸들러 안 `if (!m_popup.IsOpen())` | `Submit().Where(notAsking).Subscribe(…)`: 한 줄이 "언제 · 어떤 때만 · 무엇을"로 읽힘 |
+| `WhenAny(…).first` → `finished == 1` | 양쪽이 `PlayEnd` 값을 돌려주고 그 값으로 가름 |
+| README 첫 절 "일부러 얇게" | README 첫 절 "함수 하나를 읽으면 씬 전체가 보임": 인게임 `OnRunAsync` 전체와 "Space를 누르면?" 줄 따라가기. "얇게"는 그 근거로 뒤에 둠 |
+
+```cpp
+// ---- 씬 내내 도는 주기: 한 줄 = 스트림 -> 할 일 ----
+Scene().input.Submit().Where(notAsking).Subscribe([this] { m_counter.Add(); }).AddTo(whileRunning);
+m_counter.Scored().Subscribe([this](int score) { m_counterViewModel.OnScored(score); }).AddTo(whileRunning);
+R3::Observable<>::EveryUpdate().Subscribe([this] { m_counterViewModel.Advance(Scene::DeltaTime()); }).AddTo(whileRunning);
+
+// ---- 흐름: 위에서 아래로 ----
+```
+
+목록이 길어져도 다른 함수로 빼지 않고 기능별로 빈 줄과 주석으로 묶는다는 규칙을 문서에 넣었다. 쪼개는 순간 함수 하나에 씬 전체가 보이는 장점이 사라지기 때문이다. Arimu의 전투 코어 루프는 아직 주기 목록이 `connectBattle()`(약 140줄)로 빠져 있어서, 같은 모양으로 맞추는 것이 다음 제안이다.
+
 ## 결과
 
 - R3Cpp(v0.1.2)와 arimu-cpp-framework(v0.2.0)를 GitHub에 공개했다. 프레임워크 샘플은 `--autoplay`로 키를 스스로 눌러 타이틀 → 인게임 → 팝업 → 타이틀 → 종료까지 돈다.
