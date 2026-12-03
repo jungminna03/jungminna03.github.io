@@ -1604,6 +1604,88 @@ html:has(.sheet[open]) {
   box-shadow: 0 0 0 3px var(--paper-3);
 }
 
+/* ───────── 프로젝트 포폴의 신경 쓴 점 카드 — 한 장이 한 화면에 들어온다 ───────── */
+.project-doc .point {
+  margin: 0 0 36px;
+  padding: 22px 26px 16px;
+  background: #fffaf0;
+  box-shadow: var(--outline), var(--lift);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.project-doc .point h3 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.4;
+}
+.project-doc .point img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(400px, 46vh);
+  margin: 0 auto 18px;
+}
+.project-doc .point pre {
+  max-height: 46vh;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  overflow: auto;
+}
+.project-doc .point > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-doc .point > ul > li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 56px;
+}
+/* 목표 · 방법 · 결과 */
+.project-doc .point > ul > li > strong:first-child {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  background: none;
+  color: var(--faint);
+  font-family: var(--pixel);
+  font-size: 14px;
+  font-weight: 400;
+}
+.project-doc .point > ul > li > strong:nth-child(2) {
+  color: var(--ink);
+}
+.project-doc .point > ul > li > ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.project-doc .point > p:last-child {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 2px dashed var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+/* 추가 경험: 줄 끝의 근거 노트는 작게 */
+.project-doc > ul > li a {
+  color: var(--faint);
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  .project-doc .point {
+    padding: 18px 16px 14px;
+  }
+  .project-doc .point > ul > li {
+    padding-left: 0;
+  }
+  .project-doc .point > ul > li > strong:first-child {
+    position: static;
+    margin-right: 8px;
+  }
+}
+
 /* ───────── 종이 넘기기 — 쓰던 종이를 옆으로 치우고, 다음 종이를 끌어와 내려놓는다 ───────── */
 @keyframes paper-in-right {
   0% {

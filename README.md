@@ -68,9 +68,10 @@ links:                                             # 결과물 링크 (카드와
 
 ### 프로젝트 포폴 (AI)
 
-노트가 바뀐 채로 `main` 에 push 하면 [`portfolio.yml`](.github/workflows/portfolio.yml) 이 `npm run projects` 로 **그 프로젝트의 포폴** `src/content/projects/<slug>.md` 를 다시 만들어 커밋하고 배포한다. 노트만 바뀐 push 는 `deploy.yml` 이 건너뛰고, 포폴을 만든 뒤 한 번 배포한다.
+노트가 바뀐 채로 `main` 에 push 하면 [`portfolio.yml`](.github/workflows/portfolio.yml) 이 `npm run projects` 로 **그 프로젝트의 포폴** `src/content/projects/<slug>.md` 를 다시 만들어 커밋하고 배포한다. 노트만 바뀐 push 는 `deploy.yml` 이 건너뛰고, 포폴을 만든 뒤 한 번 배포한다. 생성 규칙(`scripts/projects`)이 바뀐 push 도 portfolio.yml 을 돌린다.
 
-- AI 는 그 프로젝트의 노트를 모두 읽고 **보여 줄 만한 것만 골라** 한 줄 정의, 두괄식 소개 2~3문장, `신경 쓴 점`(최대 5줄)·`추가 경험` 목록을 쓴다. 줄마다 근거 노트 1~3개로 링크한다. 뽑히지 않은 노트는 기술 일기에만 남는다.
+- AI 는 그 프로젝트의 노트를 모두 읽고 **보여 줄 만한 것만 골라** 한 줄 정의, 두괄식 소개 2~3문장, `신경 쓴 점` 카드(최대 3장)·`추가 경험` 목록을 쓴다. 카드와 줄마다 근거 노트 1~3개로 링크한다. 뽑히지 않은 노트는 기술 일기에만 남는다.
+- 신경 쓴 점 카드는 한 장이 한 화면에 들어온다: 제목 · 그림 또는 코드 · 목표 · 방법(3줄까지) · 결과. 카드는 주제 단위라 여러 노트를 합치거나 노트 하나를 여러 장으로 나눈다. 그림·코드는 노트 본문의 그림과 15줄 이내 코드 블록에 붙인 번호(V1, V2 …)로 AI 가 고르고, 내용은 노트에서 그대로 가져온다 (AI 가 코드를 옮겨 쓰지 않는다).
 - 기간·팀·역할·링크·커버는 AI 를 거치지 않고 노트 frontmatter 값을 쓴다. 프로젝트 기술 태그는 포폴에 링크된 노트들의 `skills` 를 합친 것이고, 포트폴리오의 기술 스택은 그 태그를 `skillGroups` 분야별로 모은 것이다.
 - 노트(frontmatter+본문)의 해시가 바뀐 프로젝트만, 매번 처음부터 다시 만든다. 포폴 파일은 손으로 고쳐도 다음 생성 때 덮어쓴다.
 - 지금 전부 다시: Actions → Portfolio → Run workflow 에서 `force`. 로컬: `npm run projects -- --force` 또는 `--project <이름>` (`.env` 에 키 필요).

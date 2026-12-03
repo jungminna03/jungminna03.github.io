@@ -45,6 +45,30 @@ test('renderBasePortfolio: 프로젝트 포폴이 있으면 노트 목록 대신
   assert.doesNotMatch(md, /곁가지|Blender/);
 });
 
+test('renderBasePortfolio: 신경 쓴 점 카드는 태그·그림을 빼고 제목을 두 단계 낮춘다', () => {
+  const body = [
+    '소개.',
+    '',
+    '## 신경 쓴 점',
+    '',
+    '<article class="point">',
+    '',
+    '### 구조 나누기',
+    '',
+    '![구조](../diary/images/p/s.svg)',
+    '',
+    '- **목표** 쉽게 늘린다',
+    '',
+    '노트 · [슈팅](/diary/a/)',
+    '',
+    '</article>',
+  ].join('\n');
+  const docs = { 슈팅: { summary: 'AI 정의', intro: '소개.', linked: ['a'], body } };
+  const md = renderBasePortfolio(profile, buildPortfolio([projectNote], [], docs), '2026-11-24');
+  assert.match(md, /\n\n소개\.\n\n#### 신경 쓴 점\n\n##### 구조 나누기\n\n- \*\*목표\*\* 쉽게 늘린다\n\n노트 · \[슈팅\]\(\/diary\/a\/\)\n\n/);
+  assert.doesNotMatch(md, /article|\.svg/);
+});
+
 test('diaryForPrompt: 프로젝트의 정의·기간·팀·역할·링크가 AI 에게 전달된다', () => {
   assert.equal(
     diaryForPrompt([projectNote]),

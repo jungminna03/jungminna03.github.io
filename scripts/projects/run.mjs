@@ -123,7 +123,8 @@ for (const { name, entries, hash } of todo) {
     // 같은 프로젝트의 기존 파일 이름을 유지한다 (가장 오래된 노트가 바뀌어도 주소가 그대로)
     const file = existing.get(name)?.file ?? `${projectSlug(entries)}.md`;
     await writeText(join(DIR, file), renderProjectFile({ name, hash, date, result, entries }));
-    console.log(`  ✓ ${file} — 신경 쓴 점 ${result.points.length}줄 · 추가 경험 ${result.extras.length}줄`);
+    const shown = result.points.filter((p) => p.visual).length;
+    console.log(`  ✓ ${file} — 신경 쓴 점 ${result.points.length}장 (그림·코드 ${shown}장) · 추가 경험 ${result.extras.length}줄`);
   } catch (err) {
     failed.push(name);
     console.error(`  ✗ ${name}: ${err.message}`);

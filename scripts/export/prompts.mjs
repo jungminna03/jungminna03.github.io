@@ -176,8 +176,12 @@ export function renderBasePortfolio(profile, portfolio, date) {
       ].filter(Boolean),
     );
     if (project.doc?.body) {
-      // 프로젝트 포폴(AI 가 기술 노트로 만든 것): 소목은 한 단계 낮춘다
-      out.push('', project.doc.body.replace(/^## /gm, '#### '), '');
+      // 프로젝트 포폴(AI 가 기술 노트로 만든 것): 카드 태그와 그림(사이트 안 경로)은 빼고, 소목은 두 단계 낮춘다
+      const body = project.doc.body
+        .replace(/^<\/?article\b[^>]*>\n*/gm, '')
+        .replace(/^!\[[^\]]*]\([^)]*\)\n*/gm, '')
+        .replace(/^(#{2,3}) /gm, (_, marks) => `${marks}## `);
+      out.push('', body.trim(), '');
     } else {
       out.push(...project.entries.map((e) => `- ${ymd(e.date)} ${e.title}${e.highlight ? ` — ${e.highlight}` : ''}`), '');
     }
