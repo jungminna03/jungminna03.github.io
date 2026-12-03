@@ -1676,6 +1676,15 @@ html:has(.sheet[open]) {
 @media (max-width: 560px) {
   .project-doc .point {
     padding: 18px 16px 14px;
+    font-size: 15px;
+  }
+  /* 휴대폰은 글이 여러 줄로 접히니 그림·코드 몫을 줄인다 */
+  .project-doc .point img,
+  .project-doc .point pre {
+    max-height: 34vh;
+  }
+  .project-doc .point pre {
+    font-size: 12.5px;
   }
   .project-doc .point > ul > li {
     padding-left: 0;
