@@ -42,7 +42,7 @@ const profile = {
   languages: [
     { name: '한국어', level: '모국어' },
     { name: '日本語', level: 'JLPT N1' },
-    { name: 'English', level: '통역병 1년 6개월, 국제행사 통번역' },
+    { name: 'English', level: '통역병 1년 7개월, 국제행사 통번역' },
   ],
   skills: ['Unity', 'C#', 'C++', 'R3', 'Unity Test Framework', 'ScriptableObject', 'EnTT', 'Siv3D'], // 주력 기술 — 포트폴리오에서 진하게 강조
   skillGroups: [
