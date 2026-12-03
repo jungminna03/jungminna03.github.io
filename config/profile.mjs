@@ -46,11 +46,11 @@ const profile = {
   ],
   skills: ['Unity', 'C#', 'C++', 'R3', 'Unity Test Framework', 'ScriptableObject', 'EnTT', 'Siv3D'], // 주력 기술 — 포트폴리오에서 진하게 강조
   skillGroups: [
-    { name: '언어', skills: ['C#', 'C++', 'JavaScript', 'TypeScript', 'Kotlin'] },
+    { name: '언어', skills: ['C#', 'C++', 'JavaScript', 'TypeScript', 'Kotlin', 'Python'] },
     { name: '엔진·라이브러리', skills: ['Unity', 'Siv3D', 'EnTT', 'R3', 'ReactivePlusPlus', 'VContainer', 'UniTask', 'Unity Input System', 'Phaser', 'Svelte', 'GSAP'] },
     { name: '설계·테스트', skills: ['ECS', 'ScriptableObject', 'MVVM', 'Unity Test Framework'] },
-    { name: '출시·서비스', skills: ['Unity Ads', 'Unity IAP', 'Electron', 'Instant DB', 'Tailwind CSS', 'Tailscale Funnel', 'OrangeUI'] },
-    { name: 'AI 활용', skills: ['Claude Code', 'ComfyUI', 'TTS'] },
+    { name: '출시·서비스', skills: ['Unity Ads', 'Unity IAP', 'Electron', 'Instant DB', 'Tailwind CSS', 'Tailscale Funnel', 'Caddy', 'OrangeUI'] },
+    { name: 'AI 활용', skills: ['Claude Code', 'ComfyUI', 'Chainlit', 'TTS'] },
     { name: '협업 툴', skills: ['Git', 'GitHub', 'GitLab', 'Notion', 'Slack'] },
   ],
   experience: '신입',
