@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T07:20:57.843Z",
+  "generatedAt": "2026-12-03T07:27:54.414Z",
   "window": {
     "days": 30,
     "from": "2026-11-03",
@@ -11,22 +11,22 @@
     "priceRealization": 0.7,
     "tractionReviews": 10
   },
-  "total": 5722,
+  "total": 5723,
   "indie": {
     "releases": 1962,
     "paid": 1812,
     "free": 150,
-    "withTraction": 343,
+    "withTraction": 344,
     "genres": [
       {
         "id": 599,
         "name": "시뮬레이션",
         "en": "Simulation",
         "releases": 549,
-        "traction": 125,
-        "revenue": 4895526,
+        "traction": 126,
+        "revenue": 4896467,
         "median": 126,
-        "perRelease": 8917,
+        "perRelease": 8919,
         "positive": 81,
         "youtube": 0,
         "top": {
@@ -96,9 +96,9 @@
         "en": "Cozy",
         "releases": 226,
         "traction": 47,
-        "revenue": 1525138,
+        "revenue": 1525243,
         "median": 105,
-        "perRelease": 6748,
+        "perRelease": 6749,
         "positive": 89,
         "youtube": 0,
         "top": {
@@ -168,9 +168,9 @@
         "en": "Roguelike",
         "releases": 181,
         "traction": 31,
-        "revenue": 2328046,
+        "revenue": 2329725,
         "median": 84,
-        "perRelease": 12862,
+        "perRelease": 12871,
         "positive": 89,
         "youtube": 0,
         "top": {
@@ -204,9 +204,9 @@
         "en": "Physics",
         "releases": 147,
         "traction": 36,
-        "revenue": 1675530,
+        "revenue": 1675635,
         "median": 63,
-        "perRelease": 11398,
+        "perRelease": 11399,
         "positive": 86,
         "youtube": 0,
         "top": {
@@ -222,9 +222,9 @@
         "en": "Horror",
         "releases": 137,
         "traction": 38,
-        "revenue": 183836,
+        "revenue": 184234,
         "median": 168,
-        "perRelease": 1342,
+        "perRelease": 1345,
         "positive": 84,
         "youtube": 0,
         "top": {
@@ -240,9 +240,9 @@
         "en": "Action Roguelike",
         "releases": 122,
         "traction": 18,
-        "revenue": 1429072,
+        "revenue": 1430751,
         "median": 0,
-        "perRelease": 11714,
+        "perRelease": 11727,
         "positive": 86,
         "youtube": 0,
         "top": {
@@ -276,9 +276,9 @@
         "en": "Sandbox",
         "releases": 110,
         "traction": 30,
-        "revenue": 1587312,
+        "revenue": 1587417,
         "median": 200,
-        "perRelease": 14430,
+        "perRelease": 14431,
         "positive": 83,
         "youtube": 0,
         "top": {
@@ -294,9 +294,9 @@
         "en": "Psychological Horror",
         "releases": 105,
         "traction": 33,
-        "revenue": 192271,
+        "revenue": 192669,
         "median": 158,
-        "perRelease": 1831,
+        "perRelease": 1835,
         "positive": 84,
         "youtube": 0,
         "top": {
@@ -348,9 +348,9 @@
         "en": "Online Co-Op",
         "releases": 83,
         "traction": 21,
-        "revenue": 738139,
+        "revenue": 738454,
         "median": 189,
-        "perRelease": 8893,
+        "perRelease": 8897,
         "positive": 79,
         "youtube": 0,
         "top": {
@@ -510,16 +510,16 @@
         "en": "Party Game",
         "releases": 68,
         "traction": 8,
-        "revenue": 23245,
+        "revenue": 23350,
         "median": 0,
-        "perRelease": 342,
+        "perRelease": 343,
         "positive": 93,
         "youtube": 0,
         "top": {
           "appid": 5178240,
           "name": "Just Weeding",
           "url": "https://store.steampowered.com/app/5178240/",
-          "revenue": 5868
+          "revenue": 5973
         }
       },
       {
@@ -2165,83 +2165,363 @@
   },
   "insights": {
     "by": "ai",
-    "generatedAt": "2026-12-03T07:24:30.775Z",
+    "generatedAt": "2026-12-03T07:36:20.621Z",
     "model": "claude-opus-5-5",
+    "verdict": {
+      "headline": "출시 전 데모로 수요를 쌓은 싼 게임만 팔렸다",
+      "body": "스팀 인디는 30일 동안 1,962개가 쏟아졌고, 전략·퍼즐·아케이드는 추정 매출 중앙값이 $0입니다. 반면 상위작은 대부분 출시 전 무료 데모로 위시리스트를 키운 뒤 $6~15에 내놓은 게임이었습니다. SHRED A BILLION은 데모 공개 후 위시리스트가 9일 만에 3만에서 6만이 됐고, Warhammer Survivors는 출시 전 위시리스트가 50만이었습니다. 공급 과잉으로 Valve가 2027년 2월 넥스트 페스트를 취소해, 6월 행사 전까지는 데모를 알릴 공식 창구도 없습니다. 전체 시장 상위는 무료 라이브 서비스와 대작이 차지하고 있어, 인디가 노릴 틈은 '작고 싼 반복 루프'와 '확실한 완성도' 두 갈래뿐입니다. 그래서 지금은 Unity로 3~4개월 안에 짧은 데모를 만들고, 틱톡용 클립과 한·영·일 동시 지원으로 6월 넥스트 페스트 전까지 위시리스트를 직접 쌓아야 합니다."
+    },
     "indie": {
-      "headline": "출시는 시뮬·전략 과밀, 돈은 인크리멘탈·로그라이크로",
-      "points": [
-        "시뮬레이션 549개·전략 507개로 출시가 가장 많지만 1개당 매출은 각각 $9K·$5K이고, 전략의 중앙값은 $0입니다. 물량 대비 수익이 얇습니다.",
-        "1개당 매출 상위는 샌드박스 $14K(110개), 로그라이크 $13K(181개), 액션 로그라이크 $12K(122개), 오토 배틀러 $11K(72개)입니다. 오토 배틀러는 중앙값도 $210으로 가장 높습니다.",
-        "매출 상위 20개 중 인크리멘탈·아이들러·정리류가 5개입니다: Potato Please $1.0M, SHRED A BILLION $587K, Dice Hoarder $347K, Widget Idle $80K, Find The Needle $405K. 저가($5.99~$14.99)에 높은 긍정률(86~97%)을 보입니다.",
-        "공포는 137개 출시에 1개당 $1K, 심리적 공포는 $2K입니다. 출시 수 대비 수익성이 낮습니다. 덱빌딩은 긍정률 96%로 최고지만 1개당 $3K에 그칩니다.",
-        "유튜브 조회수가 전 장르 0으로 수집되어 화제성과 매출의 일치 여부는 이 데이터로 판단할 수 없습니다. 리뷰 수 기반 추정치라 1위 Warhammer Survivors($1.2M)처럼 IP 효과가 섞인 사례도 걸러 봐야 합니다."
+      "headline": "싸고 반복적인 루프와 데모가 이겼고, 나머지는 묻혔다",
+      "conclusion": "돈은 1인칭 인크리멘탈, 로그라이크·오토배틀러, 그리고 소수의 완성도 높은 작품에 몰렸습니다. 공통점은 장르보다 출시 전 데모와 SNS 노출로 수요를 먼저 만든 것입니다. 1인 개발자에게는 '무엇을 만드느냐'만큼 '출시 전 6개월 동안 무엇을 보여주느냐'가 중요해졌습니다. 매출은 리뷰 수 기반 추정치이고, Slotbound 사례로 보면 실제보다 낮게 잡히는 편입니다.",
+      "flows": [
+        {
+          "title": "1인칭 인크리멘탈이 상위권을 채웠다",
+          "evidence": "상위 10위 안에 Potato Please(추정 $1.0M), SHRED A BILLION($587K, 긍정 97%), Find The Needle($405K)이 들었습니다. 아이들러는 193개 중 48개(약 25%)가 리뷰 10개를 넘어 전체 평균 17.5%보다 높습니다. 다만 출시 1개당 매출은 $5K로, 돈이 소수 히트작에 몰렸습니다.",
+          "why": "조사 메모에 따르면 Potato Please는 출시 전 Indie Game Joe의 틱톡 영상(좋아요 6.6만)으로 먼저 알려졌습니다. SHRED A BILLION은 스팀 공지 기준 위시리스트 7,000건 시점에 무료 데모를 냈고, 이후 9일 만에 3만에서 6만이 됐습니다. 여기에 최대 8인 협동과 출시 할인 20%가 더해졌습니다. Find The Needle도 데모와 15% 출시 할인을 썼습니다. 순서로 보면 '짧은 영상으로 이해되는 촉감 있는 반복 노동'이 먼저 화제를 만들고, 데모와 할인이 그것을 위시리스트와 매출로 바꾼 구조로 추정합니다. 원조 히트작이 무엇인지는 확인하지 못했습니다.",
+          "confirmed": true,
+          "sources": [
+            "https://www.tiktok.com/@indiegamejoe/video/7687700968707804438",
+            "https://steamcommunity.com/games/5472080/announcements/detail/672884264786725822",
+            "https://store.steampowered.com/app/5160800/Find_The_Needle?snr=1_7001_topselling__7003"
+          ]
+        },
+        {
+          "title": "로그라이크·오토배틀러는 1개당 매출이 높다",
+          "evidence": "출시 1개당 매출은 로그라이크 $13K, 액션 로그라이크 $12K, 오토 배틀러 $11K입니다. 오토 배틀러는 72개만 나왔는데 중앙값이 $210으로 표 안에서 가장 높습니다. 대표작은 Warhammer Survivors($1.2M, 긍정 79%)와 1인 개발작 Slotbound($680K)입니다.",
+          "why": "Warhammer Survivors는 공식 워해머 IP에 Vampire Survivors 개발사 poncle이 협업했고(Windows Central), 출시 전 위시리스트가 50만이었습니다(Notebookcheck). 긍정률이 79%로 낮은데도 1위인 것은 평가보다 IP와 사전 수요가 먼저 작동했다는 뜻입니다. 매체 평가도 poncle 게임과 비슷하다는 쪽으로 엇갈렸습니다. Slotbound는 GamesRadar에 따르면 코딩 경험 없는 1인 개발자의 첫 작품입니다. 생성형 AI 사용을 미리 밝히고 무료 데모를 낸 뒤 첫 주에 약 $133만, 20만 장 이상을 팔았습니다. 이 장르가 데모 한 판으로 재미가 바로 전달된다는 점이 1개당 매출을 끌어올린 것으로 추정합니다.",
+          "confirmed": true,
+          "sources": [
+            "https://www.windowscentral.com/gaming/pc-gaming/warhammer-survivors-announced-steam-2026",
+            "https://www.notebookcheck.net/Warhammer-Survivors-launches-on-PC-consoles-and-mobile-with-40-characters.1446727.0.html",
+            "https://www.gamesradar.com/games/roguelike/a-solo-developers-first-game-made-usd1-3-million-on-steam-in-a-week-despite-gen-ai-use/"
+          ]
+        },
+        {
+          "title": "출시 과잉으로 전략·퍼즐·아케이드는 대부분 0원",
+          "evidence": "시뮬레이션 549개, 전략 507개가 나왔습니다. 전략·퍼즐·아케이드는 추정 매출 중앙값이 $0이고, 리뷰 10개를 넘긴 비율은 아케이드 10%, 전략 14%에 그칩니다.",
+          "why": "Game Developer 보도에 따르면 Valve는 게임·데모·DLC 등록이 크게 늘어 심사가 지연되자 2027년 2월 넥스트 페스트를 취소했습니다. 여러 매체는 그 배경으로 AI 제작 게임의 급증을 지목했지만, Valve가 공지에서 AI를 직접 언급하지는 않았습니다. Slotbound가 빌드 심사 때문에 출시가 나흘 밀린 것도 같은 맥락입니다. 시뮬레이션·전략에 AI 게임이 몰렸는지는 통계로 확인하지 못했습니다.",
+          "confirmed": true,
+          "sources": [
+            "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements",
+            "https://www.tomshardware.com/video-games/valve-cancels-steams-february-2027-next-fest-as-it-faces-deluge-of-ai-generated-games-platform-promises-to-make-improvements-to-event-format",
+            "https://www.digitaltrends.com/gaming/valve-cancels-steam-next-fest-as-ai-slop-floods-its-platform/"
+          ]
+        },
+        {
+          "title": "레드오션 장르에서도 완성도가 높으면 팔린다",
+          "evidence": "퍼즐은 중앙값이 $0인데, Funeral for the Sun은 긍정 99%에 추정 $394K입니다. 덱빌딩(평균 긍정 96%)과 카드 게임(93%)은 평가가 높지만 1개당 매출은 $2~3K에 그칩니다.",
+          "why": "Thinky Games 기사에 따르면 Funeral for the Sun은 23세 1인 개발자의 추리 게임으로, 전문 매체의 극찬을 받았습니다. 즉 레드오션에서는 '전문 큐레이터가 고를 만큼 뾰족한 완성도'가 노출 창구 역할을 했습니다. 반면 덱빌딩은 평가는 높지만 1개당 매출이 낮습니다. 동접 11만 9,507명의 Slay the Spire 2가 관심을 흡수하고 있기 때문으로 추정합니다.",
+          "confirmed": true,
+          "sources": [
+            "https://thinkygames.com/features/funeral-for-the-sun-is-a-deduction-game-with-something-to-say/"
+          ]
+        }
       ]
     },
     "market": {
-      "headline": "매출 상위는 무료·라이브 서비스 대작이 장악",
-      "points": [
-        "주간 매출 TOP30 중 무료 게임이 10개(Apex, CS2, Dota 2, PUBG 등), 신작이 8개입니다. 나머지는 사이버펑크·RDR2 같은 장기 판매작입니다.",
-        "인디 성격의 신작 No Asteroids(인크리멘탈·협동·마이닝)가 주간 매출 26위에 올랐습니다. 무료 얼리 액세스 ROB RUN은 최고 동접 402,347로 동접 5위입니다.",
-        "동접 TOP15에서 Slay the Spire 2가 최고 동접 119,507을 기록했습니다. 싱글 덱빌딩 수요는 크지만 강자에게 쏠리는 구조입니다.",
-        "일본 App Store 매출 TOP15는 パズドラ·モンスト·FGO 등 장기 라이브 서비스와 KONAMI 스포츠가 중심이고, Century Games가 2개(ホワイトアウト・サバイバル, キングショット)입니다. 1인 개발이 진입할 여지는 사실상 없습니다.",
-        "기사 흐름: Valve가 AI 게임 범람으로 Steam Next Fest를 취소했고, itch.io가 대체 페스티벌을 열었습니다. Steam Machine은 12월 10일 일본 에디온에서 첫 실물 판매를 시작합니다. 데모 노출 전략과 일본 PC 시장 변화를 함께 봐야 합니다."
+      "headline": "전체 매출은 무료 라이브 서비스와 IP 대작이 차지했다",
+      "conclusion": "스팀 주간 매출 상위 30개 중 10개가 무료 게임이고, 동접 상위 3개는 10년 안팎 된 무료 게임입니다. 신작 중 인디가 닿을 수 있는 자리는 No Asteroids 같은 저가 협동 인크리멘탈 정도입니다. 일본 모바일은 장수 IP와 대형 4X가 막고 있어 1인 개발자에게는 닫힌 시장입니다. 일본 진출은 스팀 일본어판으로 노리는 편이 현실적입니다.",
+      "flows": [
+        {
+          "title": "상위권은 무료 라이브 서비스와 장수 게임이 차지한다",
+          "evidence": "주간 매출 TOP30 중 무료 게임이 Apex Legends, Counter-Strike 2, Dota 2, PUBG, Marvel Rivals, MapleStory 등 10개입니다. 동접 1~3위도 CS2(1,223,777), PUBG(825,775), Dota 2(772,723)입니다. Cyberpunk 2077, RDR2처럼 5~6년 된 유료작도 상위에 남아 있습니다.",
+          "why": "조사 메모에 이 흐름의 원인은 없습니다. 오래 운영된 무료 게임이 인게임 결제로 매주 매출을 내는 구조라서 상위에 고정된 것으로 추정합니다. 인디 신작 중에는 No Asteroids(인크리멘탈·협동)만 26위에 올랐습니다. 저가 협동 인크리멘탈이 전체 시장에서도 통한다는 신호로 읽히지만, 그 원인은 확인하지 못했습니다.",
+          "confirmed": false,
+          "sources": []
+        },
+        {
+          "title": "무료 얼리 액세스 ROB RUN이 동접 40만을 찍었다",
+          "evidence": "11월 4일에 나온 ROB RUN은 최고 동접 402,347명으로 동접 5위이고, 무료인데 주간 매출 18위입니다. 스팀 리뷰는 약 45% 긍정의 '복합적'입니다.",
+          "why": "UNI 리뷰는 무료라서 진입 장벽이 낮은 점을 가장 큰 이유로 꼽았습니다. 게임메카는 Last Day on Earth 개발사 Kefir의 신작이고, GTA5·Rust·타르코프를 섞은 익숙한 콘셉트라고 평가했습니다. 다만 Techloy에 따르면 11월 23일 기준 치트 계정 20만 개 이상을 차단했고, 이것이 낮은 평가로 이어졌습니다. GTA VI가 11월 19일 콘솔로만 나와 PC 유저가 몰렸을 가능성은 근거가 없는 추정입니다.",
+          "confirmed": true,
+          "sources": [
+            "https://buzz.uni.edu/thethicktake/rob-run-review/",
+            "https://www.gamemeca.com/en/view.php?gid=1783202",
+            "https://www.techloy.com/rob-run-anti-cheat-why-200-000-blocked-accounts-havent-ended-its-cheating-problem/"
+          ]
+        },
+        {
+          "title": "Dawn of War IV는 선행 판매로 출시 당일 2위에 올랐다",
+          "evidence": "12월 3일 출시 당일에 이미 주간 매출 2위였습니다. 동접 최고치 42,992명으로 전작 Dawn of War III의 25,676명을 넘었습니다.",
+          "why": "80.lv에 따르면 비싼 Commander Edition을 사면 11월 30일부터 먼저 플레이할 수 있었습니다. 이 덕에 정식 출시 전에 스팀 판매 1위에 올랐습니다. gg.deals 기준 메타크리틱 83~84점, 스팀 긍정 약 86%로 평가도 받쳐 줬습니다. 같은 달 Warhammer Survivors와 워해머 IP 관심을 서로 끌어올렸을 가능성은 추정입니다.",
+          "confirmed": true,
+          "sources": [
+            "https://80.lv/articles/steam-s-new-best-selling-game-is-a-classic-style-warhammer-rts",
+            "https://gg.deals/gaming-news/dawn-of-war-iv-enjoys-a-successful-early-access-launch-with-nearly-43000-concurrent-players/"
+          ]
+        },
+        {
+          "title": "일본 모바일은 장수 IP와 4X가 막고 있다",
+          "evidence": "일본 App Store 매출 TOP15에는 プロ野球スピリッツA, モンスターストライク, パズル＆ドラゴンズ, にゃんこ大戦争, Fate/Grand Order 같은 장수 IP가 몰려 있습니다. 여기에 Century Games의 4X 2종(ホワイトアウト・サバイバル, キングショット)이 들어 있습니다. 콘솔에서는 GTA VI가 첫날 리테일 매출 37.9억 달러(Take-Two 발표)를 냈습니다.",
+          "why": "조사 메모에 원인 자료는 없습니다. 일본 모바일은 대형 마케팅과 오래 쌓인 이용자 기반이 필요한 구조라서, 신규 인디가 들어갈 자리가 없는 것으로 추정합니다. 반면 AUTOMATON·4Gamer는 『コメンテーター』『ミリオンデプス』 같은 독특한 인디를 꾸준히 기사로 다룹니다. 일본은 모바일보다 스팀 일본어판과 현지 매체 노출로 접근하는 편이 낫다고 추정합니다.",
+          "confirmed": false,
+          "sources": []
+        }
       ]
     },
     "ideas": [
       {
-        "title": "손맛 있는 물리 오브젝트를 부수고 정리하는 저가 인크리멘탈",
+        "title": "손맛 있는 1인칭 반복 노동이 자동화로 커지는 저가 인크리멘탈",
         "genres": [
           "인크리멘탈",
-          "아이들러",
-          "캐주얼",
-          "물리"
+          "시뮬레이션",
+          "물리",
+          "온라인 협동"
         ],
-        "why": "아이들러는 193개 출시에 1개당 $5K로 평범하지만, 매출 상위권에 Potato Please $1.0M, SHRED A BILLION $587K(긍정 97%), Dice Hoarder $347K가 몰려 있습니다. No Asteroids도 주간 매출 26위에 올라 '촉각적 인크리멘탈'의 상단 성과가 뚜렷합니다. 물리 태그 역시 1개당 $11K입니다.",
-        "scope": "핵심 루프 1개, 업그레이드 트리 약 50개, 2~3시간 분량을 $5.99~$7.99에 내는 정식 출시를 목표로 4~6개월입니다. 업그레이드 데이터는 ScriptableObject, 수치 갱신은 R3로 구성해 신입 포트폴리오로도 활용할 수 있습니다.",
+        "why": "아이들러는 193개 중 약 25%가 리뷰 10개를 넘어 인디 평균(17.5%)보다 뜰 확률이 높습니다. Potato Please($1.0M), SHRED A BILLION($587K, 긍정 97%), Find The Needle($405K)이 같은 공식으로 상위권에 들었습니다. 물리 태그는 출시 147개에 1개당 $11K로, 경쟁에 비해 수익성이 좋습니다. 틱톡 한 클립으로 이해되는 손맛과 데모가 히트 경로로 확인됐으니, 짧은 개발 기간에 맞는 장르입니다.",
+        "scope": "수작업 1종 → 기계 자동화 3단계 → 배율 업그레이드로 2~3시간 분량의 싱글 플레이를 만들고, 3개월 차에 데모를 공개합니다. 협동은 반응을 본 뒤 2~4인으로 추가하고, $6~10 얼리 액세스까지 6개월을 잡습니다.",
         "references": [
-          "Dice Hoarder",
+          "Potato Please",
           "SHRED A BILLION",
-          "Potato Please"
+          "Find The Needle"
         ],
-        "risks": "아이들러 평균 긍정률이 81%로 낮아, 첫 30초의 손맛과 시각적 피드백이 약하면 묻힙니다."
+        "risks": "Potato Please의 표절 논란처럼 비슷한 게임이 빠르게 쏟아지는 중이라, 소재가 겹치면 클론 취급을 받고 붐이 반년 안에 꺼질 수 있습니다."
       },
       {
-        "title": "슬롯·배치 기반 로그라이크 오토 배틀러",
+        "title": "ScriptableObject로 짠 슬롯·배치형 오토배틀러 로그라이크",
         "genres": [
           "오토 배틀러",
           "로그라이크",
           "전략"
         ],
-        "why": "오토 배틀러는 72개 출시로 경쟁이 적은데, 1개당 $11K·중앙값 $210으로 전 장르 중 중앙값이 가장 높습니다. Slotbound가 $9.99에 리뷰 3,241개, 추정 $680K를 기록했습니다.",
-        "scope": "유닛 30종, 시너지 6~8개, 3막 런 구조의 얼리 액세스를 8~10개월 안에 냅니다. EnTT 경험을 살린 결정론적 전투 시뮬레이션과 Unity Test Framework 기반 밸런스 자동 테스트가 강점이 됩니다.",
+        "why": "오토 배틀러는 출시 72개뿐인데 1개당 $11K, 중앙값 $210으로 표에서 가장 '평균적인 게임도 버는' 장르입니다. 1인 첫 작품 Slotbound가 데모 하나로 첫 주 약 $133만을 냈습니다. 로그라이크 1개당 매출도 $13K로 높습니다. 유닛·시너지를 ScriptableObject 데이터로 짜고 Unity Test Framework로 밸런스를 자동 검증하면, 프로그래머 혼자서도 콘텐츠 양을 늘리기 좋습니다.",
+        "scope": "유닛 30종, 시너지 8종, 런 1회 30분 분량으로 4개월 차에 데모, 9~10개월에 $9.99 얼리 액세스를 냅니다. 아트는 단순한 아이콘형으로 제한합니다.",
         "references": [
           "Slotbound",
+          "Warhammer Survivors",
           "Sushiamo"
         ],
-        "risks": "콘텐츠량과 밸런스에 대한 요구가 커서, 데모 단계에서 시너지 조합의 재미를 검증하지 못하면 범위가 무너집니다."
+        "risks": "Slay the Spire 2(동접 11만 9,507명)가 이 장르 유저의 시간을 차지하고 있고, AI 게임이 넘치는 분위기에서 아트 품질이 낮으면 AI 게임으로 오해받을 수 있습니다."
       },
       {
-        "title": "한·일·영 동시 현지화한 소규모 테마 경영 타이쿤",
+        "title": "한·영·일 동시 출시하는 소규모 추리 미스터리",
         "genres": [
-          "경영",
-          "시뮬레이션",
-          "아늑함"
+          "미스터리",
+          "퍼즐",
+          "추리",
+          "어드벤처"
         ],
-        "why": "경영은 158개 출시에 1개당 $11K입니다. Ski-E-O! Ski Resort Tycoon이 $19.99에 긍정 97%·추정 $391K, Farm & Feast가 $437K를 기록해 높은 가격대에서도 팔립니다. 일본어 N1 역량으로 직접 현지화하면 일본 PC 이용자층을 추가로 노릴 수 있습니다.",
-        "scope": "하나의 테마 시설(예: 온천·역 매점)에 건설·손님 AI·경영 지표를 담은 1맵 데모를 6개월, 얼리 액세스를 10~12개월로 잡습니다.",
+        "why": "미스터리는 출시 82개로 경쟁이 적고, 1개당 매출이 $6K입니다. 1인 개발 Funeral for the Sun은 퍼즐 중앙값 $0 속에서도 긍정 99%, $394K를 냈고, 전문 매체 Thinky Games의 극찬이 노출 창구가 됐습니다. 일본어 N1과 통번역 경력이 있으면 번역비 없이 일본어판을 동시에 내고 AUTOMATON·4Gamer에 직접 소개를 요청할 수 있습니다. 넥스트 페스트가 취소된 지금, 이것이 경쟁자에게 없는 홍보 경로가 됩니다.",
+        "scope": "사건 1개, 장소 5곳, 단서 조합 추리 시스템을 갖춘 2~3시간 분량으로 4개월 차에 첫 장 데모, 8~10개월에 $12~15로 정식 출시합니다.",
         "references": [
-          "Ski-E-O! Ski Resort Tycoon",
-          "Farm & Feast"
+          "Funeral for the Sun"
         ],
-        "risks": "경영 평균 긍정률이 80%로, UI·밸런스 완성도에 대한 기대치가 높습니다. 신선한 테마 없이 범용 타이쿤이 되면 시뮬레이션 549개 사이에 묻힙니다."
+        "risks": "퍼즐 장르 중앙값이 $0이라 완성도가 평범하면 묻힙니다. 시나리오와 아트 부담이 커서 프로그래머 1인에게는 외주나 협업자가 필요할 수 있습니다."
       }
-    ]
+    ],
+    "sourceTitles": {
+      "https://www.tiktok.com/@indiegamejoe/video/7687700968707804438": "Your job is simple comrade, peel the potatoes, the army is hungry - Peel them by hand with real physics - Cut thin, do not waste any of it - Buy machines and automate the lot Game is Potato Please. You can wishlist it on Steam now. hey guys, i've actually just started my own indie games newsletter! I share 5 cool indie games like this every week, completely free. if that sounds like your thing, feel free to join! :) indiegamejoe.player.gg  #gamingontiktok #whattoplay #indigames #videogame #gaming",
+      "https://steamcommunity.com/games/5472080/announcements/detail/672884264786725822": "Steam :: SHRED A BILLION :: 7,000 wishlists and the free demo is out now! 🎉",
+      "https://store.steampowered.com/app/5160800/Find_The_Needle?snr=1_7001_topselling__7003": "Save 15% on Find The Needle on Steam",
+      "https://www.windowscentral.com/gaming/pc-gaming/warhammer-survivors-announced-steam-2026": "Warhammer Survivors brilliantly mashes up Vampire Survivors with 40K and Age of Sigmars — and it's coming to PC next year",
+      "https://www.notebookcheck.net/Warhammer-Survivors-launches-on-PC-consoles-and-mobile-with-40-characters.1446727.0.html": "Warhammer Survivors launches on PC, consoles and mobile with 40+ characters - Notebookcheck News",
+      "https://www.gamesradar.com/games/roguelike/a-solo-developers-first-game-made-usd1-3-million-on-steam-in-a-week-despite-gen-ai-use/": "A solo developer's first game made $1.3 million on Steam in a week despite gen AI use",
+      "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements": "Valve cancels upcoming Steam Next Fest after AI submission surge",
+      "https://www.tomshardware.com/video-games/valve-cancels-steams-february-2027-next-fest-as-it-faces-deluge-of-ai-generated-games-platform-promises-to-make-improvements-to-event-format": "Valve cancels Steam's February 2027 Next Fest as it faces deluge of AI-generated games — platform promises to ‘make improvements’ to event format",
+      "https://www.digitaltrends.com/gaming/valve-cancels-steam-next-fest-as-ai-slop-floods-its-platform/": "Valve cancels Steam Next Fest, and it seems a tide of AI slop is the culprit - Digital Trends",
+      "https://thinkygames.com/features/funeral-for-the-sun-is-a-deduction-game-with-something-to-say/": "Funeral for the Sun is a deduction game with something to say · Thinky Games",
+      "https://buzz.uni.edu/thethicktake/rob-run-review/": "Rob Run Review - The Thick Take",
+      "https://www.gamemeca.com/en/view.php?gid=1783202": "[Today's steam] Extraction GTA? Crime sandbox ROB RUN surges in popularity - Gamemeca",
+      "https://www.techloy.com/rob-run-anti-cheat-why-200-000-blocked-accounts-havent-ended-its-cheating-problem/": "ROB RUN Anti-Cheat: Why 200,000 Blocked Accounts Haven't Ended Its Cheating Problem",
+      "https://80.lv/articles/steam-s-new-best-selling-game-is-a-classic-style-warhammer-rts": "Steam's New Best-Selling Game Is a Classic-Style Warhammer RTS",
+      "https://gg.deals/gaming-news/dawn-of-war-iv-enjoys-a-successful-early-access-launch-with-nearly-43000-concurrent-players/": "Dawn of War IV enjoys a successful early access launch with nearly 43,000 concurrent players"
+    },
+    "basis": {
+      "date": "2026-12-03",
+      "genres": [
+        {
+          "en": "Simulation",
+          "name": "시뮬레이션",
+          "releases": 549,
+          "perRelease": 8919
+        },
+        {
+          "en": "Strategy",
+          "name": "전략",
+          "releases": 507,
+          "perRelease": 4598
+        },
+        {
+          "en": "Puzzle",
+          "name": "퍼즐",
+          "releases": 394,
+          "perRelease": 2838
+        },
+        {
+          "en": "Arcade",
+          "name": "아케이드",
+          "releases": 263,
+          "perRelease": 999
+        },
+        {
+          "en": "Cozy",
+          "name": "아늑함",
+          "releases": 226,
+          "perRelease": 6749
+        },
+        {
+          "en": "Roguelite",
+          "name": "로그라이트",
+          "releases": 224,
+          "perRelease": 9681
+        },
+        {
+          "en": "RPG",
+          "name": "RPG",
+          "releases": 202,
+          "perRelease": 10731
+        },
+        {
+          "en": "Idler",
+          "name": "아이들러",
+          "releases": 193,
+          "perRelease": 4880
+        },
+        {
+          "en": "Roguelike",
+          "name": "로그라이크",
+          "releases": 181,
+          "perRelease": 12871
+        },
+        {
+          "en": "Management",
+          "name": "경영",
+          "releases": 158,
+          "perRelease": 10771
+        },
+        {
+          "en": "Physics",
+          "name": "물리",
+          "releases": 147,
+          "perRelease": 11399
+        },
+        {
+          "en": "Horror",
+          "name": "공포",
+          "releases": 137,
+          "perRelease": 1345
+        },
+        {
+          "en": "Action Roguelike",
+          "name": "액션 로그라이크",
+          "releases": 122,
+          "perRelease": 11727
+        },
+        {
+          "en": "Card Game",
+          "name": "카드 게임",
+          "releases": 117,
+          "perRelease": 2027
+        },
+        {
+          "en": "Sandbox",
+          "name": "샌드박스",
+          "releases": 110,
+          "perRelease": 14431
+        },
+        {
+          "en": "Psychological Horror",
+          "name": "심리적 공포",
+          "releases": 105,
+          "perRelease": 1835
+        },
+        {
+          "en": "Shooter",
+          "name": "슈팅",
+          "releases": 103,
+          "perRelease": 2782
+        },
+        {
+          "en": "Turn-Based Strategy",
+          "name": "턴제 전략",
+          "releases": 89,
+          "perRelease": 1244
+        },
+        {
+          "en": "Online Co-Op",
+          "name": "온라인 협동",
+          "releases": 83,
+          "perRelease": 8897
+        },
+        {
+          "en": "Mystery",
+          "name": "미스터리",
+          "releases": 82,
+          "perRelease": 6236
+        }
+      ],
+      "topGames": [
+        {
+          "name": "Warhammer Survivors",
+          "revenue": 1161778,
+          "reviews": 6924
+        },
+        {
+          "name": "Potato Please",
+          "revenue": 1000489,
+          "reviews": 4769
+        },
+        {
+          "name": "Slotbound",
+          "revenue": 679929,
+          "reviews": 3241
+        },
+        {
+          "name": "SHRED A BILLION",
+          "revenue": 586866,
+          "reviews": 3998
+        },
+        {
+          "name": "Gold Mining Simulator - Definitive Edition",
+          "revenue": 532427,
+          "reviews": 634
+        },
+        {
+          "name": "Farm & Feast",
+          "revenue": 436886,
+          "reviews": 1006
+        },
+        {
+          "name": "Find The Needle",
+          "revenue": 405450,
+          "reviews": 1288
+        },
+        {
+          "name": "Funeral for the Sun",
+          "revenue": 393763,
+          "reviews": 938
+        },
+        {
+          "name": "Ski-E-O! Ski Resort Tycoon",
+          "revenue": 390824,
+          "reviews": 931
+        },
+        {
+          "name": "Dice Hoarder",
+          "revenue": 346551,
+          "reviews": 2755
+        }
+      ],
+      "sellers": [
+        "Apex Legends™",
+        "Warhammer 40,000: Dawn of War IV",
+        "Counter-Strike 2",
+        "Cyberpunk 2077",
+        "Red Dead Redemption 2",
+        "AION 2",
+        "EA SPORTS FC™ 27",
+        "Grand Theft Auto V Enhanced",
+        "Dota 2",
+        "Call of Duty®: Modern Warfare® 4"
+      ]
+    }
   },
   "majors": {
-    "generatedAt": "2026-12-03T07:26:37.614Z",
+    "generatedAt": "2026-12-03T07:32:10.128Z",
     "model": "claude-sonnet-5-5",
     "days": 45,
-    "headline": "GTA VI 메타 99점·첫날 37.9억 달러, 유저 점수는 5점대",
+    "headline": "GTA VI 99점·방송 791만, 젤다 리메이크 96점·520만 장 판매",
     "games": [
       {
         "name": "Grand Theft Auto VI",
@@ -2250,43 +2530,43 @@
           "PS5",
           "Xbox Series X|S"
         ],
-        "studio": "Rockstar Games (Take-Two)",
+        "studio": "Rockstar Games",
         "critic": {
           "score": 99,
           "outOf": 100,
           "outlet": "Metacritic",
-          "count": 163
+          "count": null
         },
         "user": {
           "score": 5.7,
           "outOf": 10,
           "outlet": "Metacritic",
-          "count": 130365
+          "count": 132245
         },
         "steam": null,
         "streams": {
-          "peak": 7914273,
-          "scope": "전체 플랫폼 합산 (Twitch 단독 약 331만, Kick 약 150만)",
+          "peak": 7910000,
+          "scope": "전 플랫폼 합산 (Twitch 단독 3.31M, 출시 후 24시간 내 잠정치)",
           "source": "Streams Charts"
         },
-        "sales": "Take-Two·Rockstar 발표: 출시 첫날 리테일 매출 37.9억 달러(사전 판매 포함 회사 추정). Sensor Tower의 사전 주문 추정치는 23.6억 달러.",
-        "summary": "평론가들은 99점으로 Ocarina of Time과 함께 Metacritic 역대 최고점을 줬고, 13년 기다릴 가치가 있는 걸작이라는 평이 있었다. 반면 유저 점수는 5점대 중반에서 후반의 Mixed로, 심부름형 미션, PS5 Pro 30fps, PS5 크래시에 대한 불만과 리뷰 폭탄이 거론된다. 어느 쪽이 주된 원인인지는 확인하지 못했다.",
+        "sales": "Take-Two가 첫날 리테일 매출 37.9억 달러를 공식 발표. Alinea Analytics는 1주일 5,300만 장·47억 달러로 추정(Take-Two 미확인).",
+        "summary": "오픈월드 디테일, 두 주인공의 이야기, 운전과 사운드트랙이 호평받았고, 모든 콘솔 30fps와 느린 초반, 불편한 조작은 혹평받았다. 평론가는 99점으로 역대 최고점 타이를 기록했지만 유저 점수는 5점대 중반~후반으로 크게 낮아 리뷰 폭탄 의혹과 30fps 불만이 겹쳤다.",
         "sources": [
           "https://www.metacritic.com/game/grand-theft-auto-vi/",
-          "https://streamscharts.com/news/gta-vi-breaks-streaming-launch-records-within-minutes-its-release",
-          "https://www.cnn.com/2026/11/20/media/gta-vi-launch-sales-numbers",
-          "https://www.gtabase.com/gta-6/articles/gta-6-review-bombed-on-metacritic"
+          "https://streamscharts.com/news/gta-6-streaming-records",
+          "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+          "https://dotesports.com/gta/news/gta-6-review-roundup"
         ]
       },
       {
-        "name": "The Legend of Zelda: Ocarina of Time (리메이크)",
+        "name": "The Legend of Zelda: Ocarina of Time 리메이크",
         "released": "2026-11-05",
         "platforms": [
-          "Switch 2"
+          "Nintendo Switch 2"
         ],
-        "studio": "Nintendo EPD / Nintendo",
+        "studio": "Nintendo (개발은 Nintendo EPD로 알려짐)",
         "critic": {
-          "score": 95,
+          "score": 96,
           "outOf": 100,
           "outlet": "Metacritic",
           "count": null
@@ -2295,61 +2575,30 @@
           "score": 9.6,
           "outOf": 10,
           "outlet": "Metacritic",
-          "count": null
+          "count": 12435
         },
         "steam": null,
         "streams": {
           "peak": 209642,
-          "scope": "Twitch",
+          "scope": "Twitch 단독",
           "source": "Streams Charts"
         },
-        "sales": null,
-        "summary": "평론가 점수는 95점이다. 유저 점수는 리뷰 폭탄 속에서도 Metacritic 유저 평점 역대 최고 수준인 9.6점으로 보도됐고, 이는 Expedition 33을 넘어선 수치다. 구체적인 호평 포인트와 판매·방송 수치는 확인하지 못했다.",
+        "sales": "Nintendo가 출시 후 4일 만에 520만 장 이상 판매했다고 직접 발표. Switch 2 타이틀 중 가장 빠른 판매.",
+        "summary": "평론가 96점으로 GTA VI 출시 전까지 올해 최고점이었고, 유저 점수 9.6점은 Metacritic 유저 점수 역대 최고로 보도됐다. 평론가와 유저 반응 차이는 크지 않으며, 향수 보정이 과한 것 아니냐는 논점이 일부 제기됐다.",
         "sources": [
-          "https://en.wikipedia.org/wiki/2026_in_video_games",
-          "https://games.gg/news/the-legend-of-zelda-ocarina-of-time-remake-metacritic-user-record/",
-          "https://streamscharts.com/news/legend-zelda-ocarina-time-release-week"
-        ]
-      },
-      {
-        "name": "Warhammer 40,000: Dawn of War IV",
-        "released": "2026-12-03",
-        "platforms": [
-          "PC"
-        ],
-        "studio": "확인 못 함",
-        "critic": {
-          "score": 83,
-          "outOf": 100,
-          "outlet": "Metacritic",
-          "count": null
-        },
-        "user": null,
-        "steam": null,
-        "streams": {
-          "peak": 36274,
-          "scope": "Twitch",
-          "source": "SteamDB"
-        },
-        "sales": null,
-        "summary": "PC Games는 기술적 결함은 있지만 팬들이 기다린 속편이라고 평했고, Game Informer는 1편의 매력을 되살렸다고 평했다. 출시 당일이라 유저 점수와 스팀 평가는 확인하지 못했다.",
-        "sources": [
-          "https://www.metacritic.com/publication/pc-games/",
-          "https://www.metacritic.com/publication/game-informer/",
-          "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/",
-          "https://steamdb.info/app/2272360/charts/"
+          "https://www.gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remakes-metacritic-score-makes-it-the-highest-rated-game-of-2026-but-even-it-cant-reach-the-originals-near-perfect-score/",
+          "https://www.zeldadungeon.net/the-ocarina-of-time-remake-has-set-an-all-time-metacritic-record/",
+          "https://streamscharts.com/news/legend-zelda-ocarina-time-release-week",
+          "https://variety.com/2026/gaming/news/legend-of-zelda-ocarina-of-time-sales-remake-5-million-copies-1236945069/"
         ]
       }
     ],
     "upcoming": [
       {
-        "name": "Rayman Legends Retold",
+        "name": "Warhammer 40,000: Dawn of War IV",
         "date": "2026-12-03",
         "platforms": [
-          "PC",
-          "PS5",
-          "Xbox Series X",
-          "Switch 2"
+          "PC"
         ]
       },
       {
@@ -2364,6 +2613,13 @@
         ]
       },
       {
+        "name": "Monster Hunter Wilds Switch 2판",
+        "date": "2026-12-04",
+        "platforms": [
+          "Switch 2"
+        ]
+      },
+      {
         "name": "Professor Layton and the New World of Steam",
         "date": "2026-12-10",
         "platforms": [
@@ -2374,28 +2630,24 @@
         ]
       },
       {
-        "name": "Attack on Titan 3",
-        "date": "2026-12",
-        "platforms": []
-      },
-      {
-        "name": "Thief: The Dark Project Remastered",
-        "date": "2026-12",
-        "platforms": []
+        "name": "Path of Exile 2 정식 출시(1.0)",
+        "date": "2026-12-11",
+        "platforms": [
+          "PC",
+          "PS5",
+          "Xbox Series X|S"
+        ]
       }
     ],
     "sourceTitles": {
-      "https://en.wikipedia.org/wiki/2026_in_video_games": "2026 in video games",
-      "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/": "2026 Upcoming Games Release Schedule - GameSpot",
-      "https://www.metacritic.com/publication/pc-games/": "PC Games Reviews - Metacritic",
-      "https://www.metacritic.com/publication/game-informer/": "Game Informer Reviews - Metacritic",
       "https://www.metacritic.com/game/grand-theft-auto-vi/": "Grand Theft Auto VI Reviews - Metacritic",
-      "https://www.gtabase.com/gta-6/articles/gta-6-review-bombed-on-metacritic": "GTA 6 Review Bombed on Metacritic: 5.6 User Score vs 99 From Critics",
-      "https://streamscharts.com/news/gta-vi-breaks-streaming-launch-records-within-minutes-its-release": "GTA VI Breaks All-Time Game Launch Viewership Record",
-      "https://www.cnn.com/2026/11/20/media/gta-vi-launch-sales-numbers": "GTA VI sales blew past $3 billion in a single day, making it one of the biggest entertainment launches ever",
-      "https://games.gg/news/the-legend-of-zelda-ocarina-of-time-remake-metacritic-user-record/": "Ocarina of Time remake leads Metacritic's user rankings at 9.6",
+      "https://streamscharts.com/news/gta-6-streaming-records": "GTA 6 Streaming Records: Twitch, Kick & Launch Stats",
+      "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
+      "https://dotesports.com/gta/news/gta-6-review-roundup": "GTA 6 review roundup: Metacritic score, praise, and criticisms",
+      "https://www.gamesradar.com/games/the-legend-of-zelda/the-legend-of-zelda-ocarina-of-time-remakes-metacritic-score-makes-it-the-highest-rated-game-of-2026-but-even-it-cant-reach-the-originals-near-perfect-score/": "The Legend of Zelda: Ocarina of Time remake's Metacritic score makes it the highest-rated game of 2026, but even it can't reach the original's near-perfect score",
+      "https://www.zeldadungeon.net/the-ocarina-of-time-remake-has-set-an-all-time-metacritic-record/": "The Ocarina of Time Remake Has Set an All-Time Metacritic Record - Zelda Dungeon",
       "https://streamscharts.com/news/legend-zelda-ocarina-time-release-week": "The Legend of Zelda: Ocarina of Time reaches 209,642 peak viewers",
-      "https://steamdb.info/app/2272360/charts/": "Warhammer 40,000: Dawn of War IV Steam Charts · SteamDB"
+      "https://variety.com/2026/gaming/news/legend-of-zelda-ocarina-of-time-sales-remake-5-million-copies-1236945069/": "Legend of Zelda Ocarina of Time Sales: Remake Hits 5.2 Million Copies"
     }
   },
   "sources": {
