@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-08T07:30:13.769Z",
+  "updatedAt": "2026-12-10T10:17:02.415Z",
   "jobs": [
+    {
+      "id": "hrmos:bandainamcostudios:050_0060_et010_0500_0010",
+      "title": "開発サポートコーディネーター",
+      "location": "東京都江東区永代2丁目37-25",
+      "url": "https://hrmos.co/pages/bandainamcostudios/jobs/050_0060_et010_0500_0010",
+      "department": "エンジニア職",
+      "source": "hrmos",
+      "company": "Bandai Namco Studios",
+      "companyKey": "hrmos:bandainamcostudios",
+      "firstSeenAt": "2026-12-10T10:17:02.415Z",
+      "fit": {
+        "level": "maybe",
+        "score": 2,
+        "family": "programmer",
+        "reason": "프로그래머"
+      }
+    },
     {
       "id": "hrmos:colorfulpalette:BB-06-03a",
       "title": "【新規開発】カットシーンデザイナー（3D）",
@@ -2006,23 +2023,6 @@
         "score": 1,
         "family": "server",
         "reason": "서버·인프라"
-      }
-    },
-    {
-      "id": "hrmos:cygames:0000247",
-      "title": "【LogicLinks】フロントエンドエンジニア",
-      "location": "東京都渋谷区渋谷2丁目12-4 ネクストサイト渋谷ビル",
-      "url": "https://hrmos.co/pages/cygames/jobs/0000247",
-      "department": "株式会社LogicLinks",
-      "source": "hrmos",
-      "company": "Cygames",
-      "companyKey": "hrmos:cygames",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 2,
-        "family": "programmer",
-        "reason": "프로그래머"
       }
     },
     {
