@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T10:17:02.415Z",
+  "updatedAt": "2026-12-11T11:29:32.175Z",
   "jobs": [
     {
       "id": "hrmos:bandainamcostudios:050_0060_et010_0500_0010",
@@ -1462,23 +1462,6 @@
         "score": -1,
         "family": "art",
         "reason": "직군이 달라요 (아트) · 기술 일치: Unity"
-      }
-    },
-    {
-      "id": "hrmos:colorfulpalette:BB-14-10a",
-      "title": "【新規開発】ローカライザー（日→簡体）",
-      "location": "東京都目黒区青葉台3-6-28 住友不動産青葉台タワー",
-      "url": "https://hrmos.co/pages/colorfulpalette/jobs/BB-14-10a",
-      "department": "【新規開発】ローカライザー（日→簡体）",
-      "source": "hrmos",
-      "company": "Colorful Palette",
-      "companyKey": "hrmos:colorfulpalette",
-      "firstSeenAt": "2026-11-24T11:21:25.166Z",
-      "fit": {
-        "level": "maybe",
-        "score": 2,
-        "family": "programmer",
-        "reason": "프로그래머"
       }
     },
     {
