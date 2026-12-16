@@ -2,7 +2,7 @@
 # 기술 노트(src/content/diary)로 AI 가 만든 파일. 그 프로젝트 노트가 바뀌면 npm run projects 가 덮어쓴다.
 project: UNTAMED
 summary: 오디세이아를 소재로 한 로우폴리 탑다운 지략 디펜스. 낮에 짓고, 밤은 플레이어가 부르고, 아침에 투자한다.
-sourceHash: 3f96b0c23584392a
+sourceHash: regenerate
 generatedAt: 2026-12-16
 ---
 
