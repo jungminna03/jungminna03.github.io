@@ -5,6 +5,7 @@ project: HSC Senior
 period: 2026.06 – 진행 중
 skills: [Kotlin, MVVM, TTS]
 highlight: 토큰 상한 설정과 프롬프트 엔지니어링으로 AI API 토큰 사용량을 6배 줄임
+draft: true
 ---
 
 교내 창업 동아리 HSC에서 시니어용 AI 친화 앱·디지털 교육 앱과 성과보고용 웹을 개발했다.

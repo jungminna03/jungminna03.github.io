@@ -8,6 +8,7 @@ team: 1인 개발
 role: 서버 구성·워크플로우·프론트·LLM 생성기
 skills: [ComfyUI, Python, Tailscale Funnel, Caddy, OrangeUI, Chainlit]
 highlight: 프록시 모드와 Caddy 압축으로 ComfyUI 초기 다운로드를 29MB→7MB로 줄여 접속을 5초 안팎으로 만들고, 영상 모델과 직접 만든 ComfyUI 노드로 캐릭터 이미지 한 장에서 이음새 없는 스프라이트 애니메이션 시트를 뽑음
+draft: true
 ---
 
 Emotive Play Lab에서 혼자 맡은 프로젝트. 연구실 GPU 서버의 ComfyUI로 게임 에셋 이미지를 만드는 툴이다. 장기적으로 학과 학생들에게 공개하는 것이 목표이고, 지금은 랩 내부에서 시험하고 있다.
