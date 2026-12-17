@@ -8,7 +8,7 @@ team: 4인 팀
 role: 프로그래밍 전반
 cover: ./images/portfolio/deadlands.png
 skills: [Unity, C#, ScriptableObject, Unity Ads, Unity IAP]
-highlight: Google Play 출시 후 3개월 운영. SO·추상화로 코드를 다 몰라도 새 적·강화를 추가할 수 있게 설계해, 인수인계 없이 넘겨받은 후임이 업데이트 2건을 무리 없이 진행
+highlight: Google Play 출시 후 3개월 운영. SO·추상화로 코드를 다 몰라도 새 적·강화를 추가할 수 있게 설계해, 인수인계를 간략하게만 받은 후임이 업데이트 2건을 무리 없이 진행
 links:
   App Store: https://apps.apple.com/kr/app/deadlands-idle-defense/id6479624100
 ---
@@ -49,7 +49,7 @@ Google Play에 출시해 3개월간 서비스했다. 지금은 Google Play에서
 
 #### 결과
 
-군입대 때문에 인수인계를 하지 못했다. 그래도 후임은 업데이트 2건을 무리 없이 진행했고, 보자마자 어떻게 작성해야 할지 파악할 수 있었다고 말해 줬다.
+군입대 때문에 인수인계는 간략하게만 했다. 그래도 후임은 업데이트 2건을 무리 없이 진행했고, 무언가를 추가하려고 하면 이미 준비되어 있어서 할 게 없었다고 말해 줬다.
 
 ## 추가 경험
 
