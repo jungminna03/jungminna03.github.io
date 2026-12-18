@@ -76,6 +76,8 @@ protected override async UniTask<SceneResult> OnRunAsync(CancellationToken ct)
 
 새 씬은 씬 파일에 `SceneScope` 를 하나 놓고, 코드로는 `SceneResult` 값 하나 · `switch` 한 줄 · `CoreLoop` 하나를 추가하면 붙는다.
 
+Esc로 연 팝업이 같은 Esc에 바로 닫히는 문제는 AI 없이 MetaGame → 그 씬의 CoreLoop → 팝업 순서로 흐름을 따라가 몇 분 만에 찾았다.
+
 ### 씬과 수명을 같이하는 DI 스코프
 
 씬을 바꿀 때 정리할 것을 쓰는 쪽이 챙기지 않게 하는 것이 목표였다.
