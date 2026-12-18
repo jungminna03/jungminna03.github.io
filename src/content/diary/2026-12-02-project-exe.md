@@ -85,6 +85,7 @@ VContainer를 표준 방식으로 썼다. `VContainerSettings` 의 Root로 지�
 - UIManager · SoundManager는 캔버스와 AudioSource를 `SceneScope` 오브젝트 밑에 만든다. 씬이 내려가면 같이 사라진다.
 - ResourceManager · InputManager는 `IDisposable` 이다. 씬이 내려가면 VContainer가 `Dispose` 를 부른다.
 - CoreLoop는 순수 C#이라 MetaGame이 `new` 로 만들고, 씬을 연 뒤 그 씬의 컨테이너로 `[Inject]` 를 채운다. 씬 전용과 앱 전체 둘 다 여기서 들어온다.
+- CoreLoop는 의존성을 `[Inject]` 가 붙은 `Construct` 함수 하나에서만 받는다. 그 씬이 무엇을 쓰는지는 이 함수 하나만 보면 된다. 주입은 `PrepareAsync` 보다 먼저 끝난다.
 - UI도 그 씬의 컨테이너로 만든다. 비활성 오브젝트 밑에서 생성 · 주입한 뒤 활성화해서 `Awake` · `OnEnable` 보다 `[Inject]` 가 먼저 채워진다.
 
 | 매니저 | 씬이 내려가면 |
