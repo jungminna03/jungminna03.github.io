@@ -4,22 +4,32 @@
 import Sprite from './Sprite.astro';
 import DiaryPaper from './papers/DiaryPaper.astro';
 import JobsPaper from './papers/JobsPaper.astro';
+import LetterPaper from './papers/LetterPaper.astro';
 import PortfolioPaper from './papers/PortfolioPaper.astro';
 import TechPaper from './papers/TechPaper.astro';
 import TrendsPaper from './papers/TrendsPaper.astro';
 import profile from '../../config/profile.mjs';
-import { SECTIONS, type SectionKey } from '../lib/sections';
+import { SECTIONS, TREND_VIEWS, type SectionKey, type TrendView } from '../lib/sections';
 import { url } from '../lib/site';
 
 interface Props {
   active: SectionKey;
+  /** 트렌드 분석 종이에서 펼쳐 둘 칸 */
+  view?: TrendView;
 }
 
-const { active } = Astro.props;
-const at = (offset: number) => SECTIONS[(SECTIONS.findIndex((s) => s.key === active) + offset + SECTIONS.length) % SECTIONS.length];
+const { active, view = 'game' } = Astro.props;
+const views = TREND_VIEWS.map((v) => ({ ...v, href: url(v.path), title: `${v.label} · ${profile.siteTitle}` }));
+const shownView = views.find((v) => v.key === view)!;
+// 트렌드 분석 종이의 주소·제목은 펼쳐 둔 칸을 따른다
+const sections = SECTIONS.map((s) =>
+  s.key === 'trends'
+    ? { ...s, href: shownView.href, title: shownView.title }
+    : { ...s, href: url(s.path), title: `${s.label} · ${profile.siteTitle}` },
+);
+const at = (offset: number) => sections[(sections.findIndex((s) => s.key === active) + offset + sections.length) % sections.length];
 const prev = at(-1);
 const next = at(1);
-const sections = SECTIONS.map((s) => ({ ...s, href: url(s.path), title: `${s.label} · ${profile.siteTitle}` }));
 ---
 
 <div class="stack" data-stack data-active={active} data-sections={JSON.stringify(sections)}>
@@ -36,7 +46,7 @@ const sections = SECTIONS.map((s) => ({ ...s, href: url(s.path), title: `${s.lab
   </nav>
 
   <div class="stage">
-    <a class="arrow arrow-prev" href={url(prev.path)} data-go="-1" aria-label={`이전 종이: ${prev.label}`}>
+    <a class="arrow arrow-prev" href={prev.href} data-go="-1" aria-label={`이전 종이: ${prev.label}`}>
       <Sprite name="arrowL" scale={5} />
     </a>
 
@@ -47,18 +57,32 @@ const sections = SECTIONS.map((s) => ({ ...s, href: url(s.path), title: `${s.lab
       <section class="paper paper-portfolio" data-paper="portfolio" aria-label="포트폴리오" hidden={active !== 'portfolio'}>
         <PortfolioPaper />
       </section>
+      <section class="paper paper-letter" data-paper="letter" aria-label="자소서" hidden={active !== 'letter'}>
+        <LetterPaper />
+      </section>
       <section class="paper paper-jobs" data-paper="jobs" aria-label="채용 추천" data-nosnippet hidden={active !== 'jobs'}>
         <JobsPaper />
       </section>
-      <section class="paper paper-trends" data-paper="trends" aria-label="게임 트렌드" hidden={active !== 'trends'}>
-        <TrendsPaper />
-      </section>
-      <section class="paper paper-tech" data-paper="tech" aria-label="기술 트렌드" hidden={active !== 'tech'}>
-        <TechPaper />
+      <section class="paper paper-trends" data-paper="trends" aria-label="트렌드 분석" hidden={active !== 'trends'}>
+        <nav class="subtabs" aria-label="트렌드 고르기">
+          {
+            views.map((v) => (
+              <a class="tab" href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === view ? 'page' : undefined}>
+                {v.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div data-view-pane="game" hidden={view !== 'game'}>
+          <TrendsPaper />
+        </div>
+        <div data-view-pane="tech" hidden={view !== 'tech'}>
+          <TechPaper />
+        </div>
       </section>
     </div>
 
-    <a class="arrow arrow-next" href={url(next.path)} data-go="1" aria-label={`다음 종이: ${next.label}`}>
+    <a class="arrow arrow-next" href={next.href} data-go="1" aria-label={`다음 종이: ${next.label}`}>
       <Sprite name="arrowR" scale={5} />
     </a>
   </div>
@@ -128,6 +152,30 @@ const sections = SECTIONS.map((s) => ({ ...s, href: url(s.path), title: `${s.lab
     };
 
     const go = (offset: 1 | -1) => show(at(offset).key, offset);
+
+    // 트렌드 분석 종이 안의 칸 (게임 트렌드 · 기술 트렌드)
+    const viewLinks = Array.from(stack.querySelectorAll<HTMLAnchorElement>('[data-view]'));
+    const panes = Array.from(stack.querySelectorAll<HTMLElement>('[data-view-pane]'));
+    for (const link of viewLinks) {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const key = link.dataset.view!;
+        for (const other of viewLinks) {
+          if (other === link) other.setAttribute('aria-current', 'page');
+          else other.removeAttribute('aria-current');
+        }
+        for (const pane of panes) pane.hidden = pane.dataset.viewPane !== key;
+        const section = sections[indexOf('trends')];
+        section.href = link.href;
+        section.title = link.dataset.title!;
+        if (current === 'trends') {
+          history.replaceState(null, '', section.href);
+          document.title = section.title;
+        }
+        sync();
+      });
+    }
 
     prevLink.addEventListener('click', (event) => {
       event.preventDefault();

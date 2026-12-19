@@ -1,0 +1,35 @@
+---
+// 자소서 — 회사마다 한 편. 데이터: src/content/letters/*.md (손으로 쓴다)
+import { getCollection, render } from 'astro:content';
+import Sprite from '../Sprite.astro';
+
+const letters = await Promise.all(
+  (await getCollection('letters'))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(async (letter) => ({ letter, Body: (await render(letter)).Content })),
+);
+---
+
+<header class="paper-head">
+  <Sprite name="page" scale={3} />
+  <div>
+    <h2>자소서</h2>
+  </div>
+</header>
+
+{
+  letters.length === 0 ? (
+    <div class="empty-note">
+      <p class="empty-title">아직 자소서가 없어요</p>
+    </div>
+  ) : (
+    letters.map(({ letter, Body }) => (
+      <article class="letter">
+        <h3 class="sec-title">{letter.data.title}</h3>
+        <div class="prose letter-body">
+          <Body />
+        </div>
+      </article>
+    ))
+  )
+}

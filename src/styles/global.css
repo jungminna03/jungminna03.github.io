@@ -425,6 +425,25 @@ code {
 .paper-trends {
   background-color: #f8f1df;
 }
+.paper-letter {
+  background-color: #fdfaf0;
+}
+/* 자소서는 쓴 줄바꿈 그대로 보인다 (자소서 입력칸처럼) */
+.letter-body p {
+  white-space: pre-line;
+}
+
+/* 트렌드 분석 종이 안의 칸 고르기 (게임 트렌드 · 기술 트렌드) */
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 30px;
+}
+.subtabs .tab {
+  padding: 7px 14px 5px;
+  font-size: 14px;
+}
 
 .paper-head {
   display: flex;

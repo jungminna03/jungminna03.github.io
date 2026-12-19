@@ -37,4 +37,12 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { diary, projects };
+/** 자소서 — src/content/letters/*.md. 회사마다 한 파일, 손으로 쓴다 (AI 가 덮어쓰지 않는다) */
+const letters = defineCollection({
+  loader: glob({ base: './src/content/letters', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(), // 회사 이름
+  }),
+});
+
+export const collections = { diary, projects, letters };

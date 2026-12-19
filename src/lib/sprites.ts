@@ -65,6 +65,27 @@ export const SPRITES = {
       '................',
     ],
   },
+  page: {
+    palette: { o: INK, p: '#fbf3dc', s: '#d6c39c', l: '#8a7a63' },
+    rows: [
+      '................',
+      '..ooooooooo.....',
+      '..opppppppso....',
+      '..opppppppsso...',
+      '..opppppppoooo..',
+      '..oppppppppppo..',
+      '..opllllllllpo..',
+      '..oppppppppppo..',
+      '..opllllllllpo..',
+      '..oppppppppppo..',
+      '..opllllllllpo..',
+      '..oppppppppppo..',
+      '..oplllllppppo..',
+      '..oppppppppppo..',
+      '..oooooooooooo..',
+      '................',
+    ],
+  },
   chart: {
     palette: { o: INK, p: '#fbf3dc', r: '#c0392b', b: '#3f5873', g: '#6b8e23', y: '#d9a032' },
     rows: [
