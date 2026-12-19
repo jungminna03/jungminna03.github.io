@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-18T01:20:13.231Z",
+  "updatedAt": "2026-12-19T01:07:18.258Z",
   "jobs": [
+    {
+      "id": "hrmos:colorfulpalette:BB-14-03a",
+      "title": "【新規開発】LQAコーディネーター",
+      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "url": "https://hrmos.co/pages/colorfulpalette/jobs/BB-14-03a",
+      "department": "中途採用",
+      "source": "hrmos",
+      "company": "Colorful Palette",
+      "companyKey": "hrmos:colorfulpalette",
+      "firstSeenAt": "2026-12-19T01:07:18.258Z",
+      "fit": {
+        "level": "maybe",
+        "score": 2,
+        "family": "programmer",
+        "reason": "프로그래머"
+      }
+    },
     {
       "id": "hrmos:bandainamcostudios:0000002",
       "title": "家庭用ゲームエンジニア (クライアント)",
@@ -1620,7 +1637,7 @@
     {
       "id": "hrmos:colorfulpalette:BB-13-03a",
       "title": "【新規開発】3DCGリードモデラー（キャラクター）",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
+      "location": "東京都目黒区青葉台3-6-28 住友不動産青葉台タワー",
       "url": "https://hrmos.co/pages/colorfulpalette/jobs/BB-13-03a",
       "department": "中途採用",
       "source": "hrmos",
@@ -3761,241 +3778,242 @@
     }
   ],
   "recommendations": {
-    "generatedAt": "2026-12-18T01:20:13.231Z",
+    "generatedAt": "2026-12-19T01:07:18.258Z",
     "model": "claude-opus-5-5",
-    "inputHash": "9a4b8c80eb71e2b2efa08b187f3774443dc6e35a",
+    "inputHash": "05ae6aa3eb5546b4c55aecd4fc27f2d3cbcad55d",
     "picks": [
       {
         "type": "match",
         "jobId": "hrmos:colorfulpalette:AI-02-2026",
-        "reason": "신규 타이틀의 Unity 클라이언트 기능 개발과 Editor 확장 툴 제작을 맡는 신입 인턴이라 경력 요건이 없습니다. project.exe의 VContainer·씬 FSM 프레임워크와 UNTAMED의 MVVM 구조처럼 '새 콘텐츠를 쉽게 붙이는 설계' 기록이 기능 개발과 개발 효율화 업무에 바로 이어집니다. JLPT N1이라 타 직군과 일본어로 소통하는 데도 문제가 없습니다.",
+        "reason": "신입 대상 인턴이라 경력 요건이 없고, Unity 신규 타이틀의 기능 개발과 Editor 확장 툴 제작을 맡는 자리입니다. UNTAMED·project.exe에서 R3·UniTask·VContainer로 씬 구조와 MVVM을 직접 설계한 기록이 신규 개발 클라이언트 업무와 바로 이어집니다. 다른 직군과 소통하는 업무라 2인 팀에서 기획자와 맞춰 온 경험과 N1 일본어도 쓸 수 있습니다.",
         "gaps": [
-          "Unity Editor 확장(커스텀 인스펙터·윈도우) 제작 사례가 기록에 없음",
-          "3D 게임 개발 경험이 약함(로우폴리 탑다운 외 기록 부족)"
+          "Unity Editor 확장(커스텀 인스펙터·툴) 결과물이 기록에 없음",
+          "3D 프로젝트 경험이 로우폴리 디펜스(UNTAMED) 하나뿐"
         ],
-        "tip": "새 적을 ViewModel 상속 34~42줄로 추가한 사례처럼, 구조 설계로 기획·아트의 작업량을 줄인 수치를 앞에 내세우세요."
+        "tip": "UNTAMED에서 새 적을 그래픽 교체와 34~42줄 ViewModel 상속만으로 추가한 확장성 설계를 수치와 함께 강조하세요."
       },
       {
         "type": "reach",
-        "jobId": "hrmos:cygames:0000019",
-        "reason": "iOS/Android 네이티브 게임의 설계·개발·운용과 기획 실현성 검토를 맡는 정규직 포지션으로, 경력자 중심 채용일 가능성이 높아 신입에게는 상향 지원입니다. 다만 Deadlands를 Google Play에 출시해 3개월 운영하고 퐁퐁샷을 양대 스토어에 출시·운영한 기록은 모바일 라이브 운영 경험으로 내세울 수 있습니다.",
+        "jobId": "hrmos:colorfulpalette:BB-09-01a",
+        "reason": "경력직 계약사원 공고라 상업 게임 실무 경험이 필수입니다. 다만 Deadlands를 Google Play에 출시해 3개월 운영했고 후임 인수인계까지 해서 운영 타이틀 경험에 가깝습니다. Unity·C# 코어 시스템과 UI 설계, N1 요건은 충족하고, 우대 항목인 툴로 업무 효율화하기도 SO 기반 설계로 일부 보여줄 수 있습니다.",
         "gaps": [
-          "회사 실무 경력이 없음(연구실·팀 프로젝트 기록뿐)",
-          "서버·DB 연동 및 성능 최적화 사례가 기록에 적음"
+          "회사 소속 상업 개발 실무 경력이 없음(학부연구생 출시 경험뿐)",
+          "CI/CD와 iOS/Android 플러그인 개발 경험이 기록에 없음",
+          "3D 게임 개발 경험이 적음"
         ],
-        "tip": "출시·운영 경험과, 후임이 인수인계 없이 업데이트 2건을 진행한 유지보수성 설계를 운용 관점에서 강조하세요."
+        "tip": "Deadlands 출시·운영과 '코드를 다 몰라도 후임이 업데이트 2건을 진행한 구조'를 실무 경험에 준하는 성과로 앞세우세요."
       },
       {
         "type": "interest",
         "jobId": "hrmos:colorfulpalette:AG-02-2026",
-        "reason": "관심 기업 Colorful Palette의 리듬 게임 '프로세카' 클라이언트 인턴입니다. C++로 리듬 액션 게임 Project Arimu를 만들며 판정을 리듬 틀 하나로 통일하고 스토리 연출·코어 루프를 재설계한 기록이 장르와 직접 맞닿아 있습니다. 대규모 운영 타이틀이므로 퐁퐁샷·Deadlands의 운영 경험도 함께 어필할 수 있습니다.",
+        "reason": "관심 기업 Colorful Palette의 신입 인턴으로, 리듬 & 어드벤처 게임 프로세카의 클라이언트 운영 개발을 체험하는 자리입니다. 리듬 액션 게임 Project Arimu에서 리듬 판정 틀, 스토리 연출 시스템, 가챠·호감도 아웃게임 루프를 직접 설계한 경험이 프로세카 구조와 많이 겹칩니다.",
         "gaps": [
-          "Unity로 만든 리듬 게임 기록이 없음(Arimu는 C++·Siv3D)",
-          "대규모 운영 타이틀 규모의 코드베이스 경험 부족"
+          "Project Arimu가 C++/Siv3D라 Unity 리듬게임 구현 사례는 따로 없음",
+          "대규모 운영 타이틀 경험 부족"
         ],
-        "tip": "Arimu의 리듬 판정 통합과 연출 시스템화 경험을 프로세카의 기능 확장 관점에서 연결해 쓰세요."
+        "tip": "Project Arimu에서 미니게임까지 하나의 리듬 판정 틀로 묶고 스토리 연출을 시스템화한 경험을 프로세카 운영과 연결해 쓰세요."
       }
     ],
     "ratings": {
       "hrmos:sumzap:09_01_01_01": {
         "level": "maybe",
-        "reason": "Unity·C#·UniTask는 맞지만 테크리드 정규직이라 신입엔 부담"
+        "reason": "Unity·UniTask 환경은 맞지만 테크리드 포지션이라 신입에겐 부담"
       },
       "smartrecruiters:KeywordsStudios:744000146667289": {
         "level": "low",
-        "reason": "UE 실무 수년·콘솔 출시 경험 필수, 신입과 거리 멂"
+        "reason": "UE 수년 실무와 콘솔 출시 경험 필수, UE 경험 없음"
       },
       "smartrecruiters:KeywordsStudios:744000146664081": {
         "level": "low",
-        "reason": "UE 실무 수년·콘솔 출시 경험 필수, 신입과 거리 멂"
+        "reason": "UE 수년 실무와 콘솔 출시 경험 필수, UE 경험 없음"
       },
       "hrmos:bandainamcostudios:0000017": {
         "level": "low",
-        "reason": "Maya·DCC 파이프라인 중심 TA직, 관련 기록 없음"
+        "reason": "Maya·DCC 파이프라인 중심 TA직, 관련 경험 없음"
       },
       "hrmos:bandainamcostudios:050_0060_ta020_0500_0020": {
         "level": "low",
-        "reason": "Maya·DCC 파이프라인 중심 TA직, 관련 기록 없음"
+        "reason": "Maya·DCC 파이프라인 중심 TA직, 관련 경험 없음"
       },
       "hrmos:cygames:0000021": {
         "level": "maybe",
-        "reason": "TS·Svelte·Tailwind 경험 맞음, 다만 희망 직무 밖"
+        "reason": "Svelte·TS·Tailwind 경험은 있으나 희망 직무와 다름"
       },
       "hrmos:cygames:1984149015409414197": {
         "level": "low",
-        "reason": "프리랜서 업무위탁이라 신입 졸업예정자에 부적합"
+        "reason": "업무위탁 프리랜서 계약이라 신입 졸업예정자에 부적합"
       },
       "hrmos:colorfulpalette:AG-02-2026": {
         "level": "good",
-        "reason": "신입 인턴, 리듬 액션 Arimu 개발 경험과 장르 일치"
+        "reason": "신입 인턴, 리듬게임 Arimu 설계 경험이 프로세카와 직결"
       },
       "hrmos:colorfulpalette:AI-02-2026": {
         "level": "good",
-        "reason": "신입 인턴, Unity 프레임워크 설계·툴 지향과 부합"
+        "reason": "신입 인턴, Unity 구조 설계와 툴 개발 업무가 기록과 일치"
       },
       "hrmos:bandainamcostudios:0000038": {
         "level": "low",
-        "reason": "온라인 게임 통신 개발 경험 필수, 기록 없음"
+        "reason": "온라인 게임 통신 개발 경험 필수, 네트워크 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0030": {
         "level": "low",
-        "reason": "온라인 게임 통신 개발 경험 필수, 기록 없음"
+        "reason": "온라인 게임 통신 개발 경험 필수, 네트워크 기록 없음"
       },
       "hrmos:colorfulpalette:BB-09-01a": {
         "level": "maybe",
-        "reason": "Unity·N1 충족, 단 회사 실무 경력 필수라 신입엔 높음"
+        "reason": "Unity·N1 충족하나 상업 실무 경험 필수라 상향 지원"
       },
       "smartrecruiters:KeywordsStudios:744000158458299": {
         "level": "low",
-        "reason": "렌더링·셰이더 수년 경력 필수, 관련 기록 없음"
+        "reason": "렌더링·셰이더 수년 경력과 콘솔 출시 필수"
       },
       "smartrecruiters:KeywordsStudios:744000146665815": {
         "level": "low",
-        "reason": "커스텀 엔진 수년·콘솔 출시 경력 필수"
+        "reason": "커스텀 엔진 수년 실무와 콘솔 출시 경험 필수"
       },
       "smartrecruiters:KeywordsStudios:744000146666791": {
         "level": "low",
-        "reason": "커스텀 엔진 수년·콘솔 출시 경력 필수"
+        "reason": "커스텀 엔진 수년 실무와 콘솔 출시 경험 필수"
       },
       "smartrecruiters:KeywordsStudios:744000138021279": {
         "level": "low",
-        "reason": "C++·C#은 맞으나 수년 실무 경력 요구"
+        "reason": "C++·C#은 맞지만 수년 실무 경력 요구"
       },
       "smartrecruiters:KeywordsStudios:744000138021024": {
         "level": "low",
-        "reason": "C++·C#은 맞으나 수년 실무 경력·일본 거주 요구"
+        "reason": "C++·C#은 맞지만 수년 실무 경력 요구"
       },
       "hrmos:sumzap:09_01_01_02": {
         "level": "low",
-        "reason": "URP·HLSL·DCC 그래픽스 경험 필요, 기록 없음"
+        "reason": "URP·HLSL·DCC 그래픽스 업무, 관련 기록 없음"
       },
       "hrmos:colorfulpalette:BB-09-04a": {
         "level": "low",
-        "reason": "셰이더·SRP 그래픽스 경력직, 관련 기록 없음"
+        "reason": "셰이더·SRP 그래픽스 경력직, 관련 경험 없음"
       },
       "smartrecruiters:KeywordsStudios:744000138021559": {
         "level": "low",
-        "reason": "리얼타임 네트워킹 수년 경력 필수"
+        "reason": "실시간 네트워킹 수년 경력 필수, 서버 경험 없음"
       },
       "smartrecruiters:KeywordsStudios:744000138021509": {
         "level": "low",
-        "reason": "리얼타임 네트워킹 수년 경력 필수"
+        "reason": "실시간 네트워킹 수년 경력 필수, 서버 경험 없음"
       },
       "hrmos:bandainamcostudios:0000002": {
         "level": "low",
-        "reason": "C++ 콘솔 개발 5년 이상 필수, 신입과 격차 큼"
+        "reason": "C++ 콘솔·PC 게임 개발 5년 이상 필수"
       },
       "hrmos:bandainamcostudios:0000003": {
         "level": "low",
-        "reason": "상용 3D 그래픽스·셰이더 실무 필수"
+        "reason": "상용 3D 그래픽스와 콘솔 개발 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0100_0010": {
         "level": "low",
-        "reason": "C++ 게임 개발 3년 이상 필수, 신입엔 부족"
+        "reason": "C++ 게임 개발 3년 이상 필수, 신입에겐 무리"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0020": {
         "level": "low",
-        "reason": "상용 3D 그래픽스·셰이더 실무 필수"
+        "reason": "상용 3D 그래픽스와 콘솔 개발 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0040": {
         "level": "low",
-        "reason": "C++ 콘솔 개발 5년 이상 필수, 신입과 격차 큼"
+        "reason": "C++ 콘솔·PC 게임 개발 5년 이상 필수"
       },
       "hrmos:colorfulpalette:AJ-02-2026": {
         "level": "low",
-        "reason": "신입 인턴이나 3D 그래픽스·셰이더 기록 없음"
+        "reason": "신입 인턴이지만 셰이더·3D 그래픽스 기록이 없음"
       },
       "hrmos:bandainamcostudios:0000008": {
         "level": "low",
-        "reason": "WPF 앱·엔진 확장 실무 필수, 기록 없음"
+        "reason": "WPF와 UE·DCC 확장 실무 필수, 관련 기록 없음"
       },
       "hrmos:bandainamcostudios:0000009": {
-        "level": "low",
-        "reason": "MVVM은 맞으나 WPF·실무 경력 필수"
+        "level": "maybe",
+        "reason": "C#·MVVM은 맞으나 WPF와 소프트웨어 실무 경험 요구"
       },
       "hrmos:bandainamcostudios:0000010": {
         "level": "low",
-        "reason": "테스트 설계·구현 3년 이상 필수"
+        "reason": "테스트 설계 3년 이상과 CI/CD 실무 필수"
       },
       "hrmos:bandainamcostudios:0000014": {
         "level": "low",
-        "reason": "Jenkins 등 CI/CD·QA 실무 중심, 기록 없음"
+        "reason": "Jenkins 등 CI/CD·QA 자동화 실무 중심, 경험 없음"
       },
       "hrmos:bandainamcostudios:0000037": {
         "level": "low",
-        "reason": "DX12·PBR·콘솔 렌더링 실무 필수"
+        "reason": "DX12·Vulkan, PBR, 콘솔 실무 필수"
       },
       "hrmos:sumzap:09_01_01_04": {
         "level": "low",
-        "reason": "ML 전문지식·실무 필수, Python 기록 없음"
+        "reason": "AI·ML 전문지식과 실무 필수, Python 경험 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0010": {
         "level": "low",
-        "reason": "C++ 실무·콘솔 개발 경험 필수"
+        "reason": "C++ 실무와 콘솔 개발 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0020": {
         "level": "low",
-        "reason": "WPF 앱·엔진 확장 실무 필수, 기록 없음"
+        "reason": "WPF와 UE·DCC 확장 실무 필수, 관련 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0030": {
         "level": "low",
-        "reason": "DX12·PBR·콘솔 렌더링 실무 필수"
+        "reason": "DX12·Vulkan, PBR, 콘솔 실무 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0050": {
         "level": "low",
-        "reason": "C# 에디터·로컬라이즈 개발 경험 필요"
+        "reason": "C# 에디터 개발과 로컬라이즈 경험 필수, 기록 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0060": {
         "level": "low",
-        "reason": "사운드 개발 실무 필수, 관련 기록 없음"
+        "reason": "사운드 개발 실무 필수, 오디오 시스템 경험 얕음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0080": {
         "level": "low",
-        "reason": "테스트 자동화 3년 이상 필수"
+        "reason": "테스트 설계 3년 이상과 CI/CD 실무 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0081": {
         "level": "low",
-        "reason": "테스트 계획·설계 실무 필수, 직무 불일치"
+        "reason": "테스트 계획·관리 실무 필수, QA 경험 없음"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0082": {
         "level": "low",
-        "reason": "대규모 CI/CD·클라우드 운영 경력 필수"
+        "reason": "대규모 CI/CD 구축·운영 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0083": {
         "level": "low",
-        "reason": "요구정의·CS 전반 실무 경력 필요"
+        "reason": "상류 설계 실무, CS 전반 전문성과 Python 요구"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0090": {
-        "level": "low",
-        "reason": "MVVM은 맞으나 WPF·실무 경력 필수"
+        "level": "maybe",
+        "reason": "C#·MVVM은 맞으나 WPF와 소프트웨어 실무 경험 요구"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_1000": {
         "level": "low",
-        "reason": "C++ 실무·콘솔 개발 경험 필수"
+        "reason": "C++ 실무와 콘솔 개발 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0080_qa010_0500_0010": {
         "level": "low",
-        "reason": "Jenkins 등 CI/CD·QA 실무 중심, 기록 없음"
+        "reason": "Jenkins 등 CI/CD·QA 자동화 실무 중심, 경험 없음"
       },
       "hrmos:colorfulpalette:BB-13-06a": {
         "level": "low",
-        "reason": "TA·리거 실무 경력 필수, 기록 없음"
+        "reason": "TA·리거 실무 필수, 아트 파이프라인 경험 없음"
       },
       "hrmos:cygames:0000019": {
         "level": "maybe",
-        "reason": "모바일 출시·운영 경험 맞음, 실무 경력은 부족"
+        "reason": "Unity 모바일 출시·운영 경험은 맞으나 경력 정규직 공고"
       },
       "hrmos:cygames:0000020": {
         "level": "maybe",
-        "reason": "게임 시스템·연출 구현 맞음, 3D·콘솔 경험은 약함"
+        "reason": "게임 진행·연출 시스템 경험은 맞으나 경력·3D 부족"
       },
       "hrmos:cygames:0000082": {
         "level": "maybe",
-        "reason": "오사카 근무 가능, 3D 캐릭터 제어 경험은 약함"
+        "reason": "오사카 근무 가능, 게임 시스템 구현은 맞으나 경력 부족"
       },
       "hrmos:cygames:1984149015409414195": {
         "level": "low",
-        "reason": "프리랜서 업무위탁이라 신입 졸업예정자에 부적합"
+        "reason": "업무위탁 프리랜서 계약이라 신입에 부적합"
       }
     }
   }
