@@ -432,7 +432,7 @@ code {
 .letter-body p {
   white-space: pre-line;
 }
-/* 예상 질문 — <details> 로 접어 두고 Q 줄을 누르면 답이 펼쳐진다. <details 미완> 이면 옆에 미완 표시 */
+/* 자소서 문항 — <details> 로 접어 두고 Q 줄을 누르면 답이 펼쳐진다. <details 미완> 이면 옆에 미완 표시 */
 .letter-body details {
   margin: 0 0 12px;
   background: var(--paper);
