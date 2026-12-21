@@ -45,4 +45,12 @@ const letters = defineCollection({
   }),
 });
 
-export const collections = { diary, projects, letters };
+/** 자소서 메모 — src/content/letters/notes/*.md. 특강·작성 요령처럼 자소서를 쓰며 볼 것. 자소서 종이의 자소서들 아래에 나온다 */
+const letterNotes = defineCollection({
+  loader: glob({ base: './src/content/letters/notes', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+  }),
+});
+
+export const collections = { diary, projects, letters, letterNotes };

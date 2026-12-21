@@ -8,6 +8,12 @@ const letters = await Promise.all(
     .sort((a, b) => a.id.localeCompare(b.id))
     .map(async (letter) => ({ letter, Body: (await render(letter)).Content })),
 );
+// 자소서 메모 (특강 등) — src/content/letters/notes/*.md, 자소서들 아래에
+const notes = await Promise.all(
+  (await getCollection('letterNotes'))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(async (note) => ({ note, Body: (await render(note)).Content })),
+);
 ---
 
 <header class="paper-head">
@@ -32,4 +38,15 @@ const letters = await Promise.all(
       </article>
     ))
   )
+}
+
+{
+  notes.map(({ note, Body }) => (
+    <article class="letter">
+      <h3 class="sec-title">{note.data.title}</h3>
+      <div class="prose letter-body">
+        <Body />
+      </div>
+    </article>
+  ))
 }
