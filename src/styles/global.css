@@ -492,6 +492,10 @@ code {
 .letter-body details[open] > :last-child {
   padding-bottom: 6px;
 }
+/* 머리줄이 빈 2칸 표 (항목 | 내용) 는 머리줄을 숨긴다 */
+.letter-body thead:not(:has(th:not(:empty))) {
+  display: none;
+}
 @keyframes answer-drop {
   from {
     opacity: 0;

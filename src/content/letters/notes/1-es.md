@@ -4,6 +4,8 @@ title: 반다이남코 스튜디오 ES 기출
 
 23졸 エンジニア職 통과 ES 두 편 (就活会議, 2022.06 공개): [A](https://syukatsu-kaigi.jp/companies/108981/entry_sheets/84366) · [B](https://syukatsu-kaigi.jp/companies/108981/entry_sheets/87340)
 
+26졸 エンジニア職 ES 에도 온라인 서비스 세 문항을 뺀 일곱 문항이 같은 문장으로 있다 ([就活会議](https://syukatsu-kaigi.jp/companies/108981/entry_sheets/192408), 2025.04). 28졸 공고: 「志望動機、自己PRはESにてご記入いただきます」 ([출처](https://bandainamcostudios.snar.jp/jobboard/detail.aspx?id=OU-4of7dvDuy9BGLvRtDXQ))
+
 ## 지원 동기
 
 - 「バンダイナムコスタジオ、またはゲーム業界を就職先として目指す理由は何ですか？その実現の為に何かしていますか？」
