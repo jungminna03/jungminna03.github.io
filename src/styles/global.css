@@ -432,6 +432,77 @@ code {
 .letter-body p {
   white-space: pre-line;
 }
+/* 예상 질문 — <details> 로 접어 두고 Q 줄을 누르면 답이 펼쳐진다. <details 미완> 이면 옆에 미완 표시 */
+.letter-body details {
+  margin: 0 0 12px;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--paper-3);
+}
+.letter-body summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 16px 8px;
+  color: var(--ink);
+  line-height: 1.65;
+  cursor: pointer;
+  list-style: none;
+}
+.letter-body summary::-webkit-details-marker {
+  display: none;
+}
+.letter-body summary:hover {
+  background: var(--paper-2);
+}
+.letter-body details[미완] > summary::after {
+  content: '미완';
+  flex-shrink: 0;
+  padding: 0 6px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: var(--pixel);
+  font-size: 12px;
+  line-height: 1.7;
+  box-shadow: 0 0 0 2px #e8cf8a;
+}
+.letter-body summary::before {
+  content: '▼';
+  order: 1;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--accent-text);
+  font-family: var(--pixel);
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+.letter-body details[open] > summary::before {
+  transform: rotate(180deg);
+}
+.letter-body details > :not(summary) {
+  margin-inline: 16px;
+}
+.letter-body details[open] > :not(summary) {
+  animation: answer-drop 0.25s ease-out;
+}
+.letter-body details[open] > summary + * {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--line);
+}
+.letter-body details[open] > :last-child {
+  padding-bottom: 6px;
+}
+@keyframes answer-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter-body details[open] > :not(summary) {
+    animation: none;
+  }
+}
 
 /* 트렌드 분석 종이 안의 칸 고르기 (게임 트렌드 · 기술 트렌드) */
 .subtabs {

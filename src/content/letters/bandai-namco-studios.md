@@ -93,3 +93,13 @@ Unity 밖에서는 C++로 1인 게임 Project Arimu를 만들고 있습니다. C
 ## 어려운 문제를 해결한 경험
 
 ## 입사 후 포부
+
+## 예상 질문
+
+<details 미완>
+<summary>Q. 반다이남코 스튜디오 혹은 게임업계에 취업하고 싶은 이유와 그것을 실현하기 위해 한 일은 무엇입니까?</summary>
+</details>
+
+<details 미완>
+<summary>Q. 반다이남코에 입사해서 무엇을 하고 싶으신가요?</summary>
+</details>
