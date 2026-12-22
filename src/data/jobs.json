@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:07:18.258Z",
+  "updatedAt": "2026-12-22T03:12:25.478Z",
   "jobs": [
     {
       "id": "hrmos:colorfulpalette:BB-14-03a",
@@ -63,10 +63,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-12-18T01:20:13.231Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Python"
       }
     },
     {
@@ -80,10 +80,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-12-18T01:20:13.231Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C#, MVVM"
+        "reason": "툴·엔진 · 기술 일치: C#, MVVM, Git, Python"
       }
     },
     {
@@ -97,10 +97,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-12-18T01:20:13.231Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Git, Python"
       }
     },
     {
@@ -132,9 +132,9 @@
       "firstSeenAt": "2026-12-18T01:20:13.231Z",
       "fit": {
         "level": "low",
-        "score": -3,
+        "score": -1,
         "family": "programmer",
-        "reason": "프로그래머 · 시니어·리드 직급이라 경력이 필요해요"
+        "reason": "프로그래머 · 시니어·리드 직급이라 경력이 필요해요 · 기술 일치: Git, Python"
       }
     },
     {
@@ -148,10 +148,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-12-18T01:20:13.231Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 6,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: C++, C#"
+        "reason": "프로그래머 · 기술 일치: C++, C#, Git, Python"
       }
     },
     {
@@ -166,9 +166,9 @@
       "firstSeenAt": "2026-12-18T01:20:13.231Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "techart",
-        "reason": "테크니컬 아티스트 · 기술 일치: Unity"
+        "reason": "테크니컬 아티스트 · 기술 일치: Unity, Python"
       }
     },
     {
@@ -353,9 +353,9 @@
       "firstSeenAt": "2026-12-02T17:21:25.735Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C#, Unity, UniTask"
+        "reason": "툴·엔진 · 기술 일치: C#, Unity, UniTask, Python"
       }
     },
     {
@@ -369,10 +369,10 @@
       "companyKey": "hrmos:sumzap",
       "firstSeenAt": "2026-12-02T17:21:25.735Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: C#, Unity"
+        "reason": "프로그래머 · 기술 일치: C#, Unity, Python"
       }
     },
     {
@@ -404,9 +404,9 @@
       "firstSeenAt": "2026-12-02T17:21:25.735Z",
       "fit": {
         "level": "low",
-        "score": -1,
+        "score": 0,
         "family": "art",
-        "reason": "직군이 달라요 (아트) · 기술 일치: Unity"
+        "reason": "직군이 달라요 (아트) · 기술 일치: Unity, Git"
       }
     },
     {
@@ -455,10 +455,10 @@
       "companyKey": "greenhouse:sonyinteractiveentertainmentglobal",
       "firstSeenAt": "2026-11-28T03:48:37.659Z",
       "fit": {
-        "level": "low",
-        "score": 1,
+        "level": "maybe",
+        "score": 3,
         "family": "server",
-        "reason": "서버·인프라"
+        "reason": "서버·인프라 · 기술 일치: Git, Python"
       }
     },
     {
@@ -676,10 +676,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Python"
       }
     },
     {
@@ -761,10 +761,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Git, Python"
       }
     },
     {
@@ -778,10 +778,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Git"
       }
     },
     {
@@ -795,10 +795,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Git"
       }
     },
     {
@@ -812,10 +812,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Python"
       }
     },
     {
@@ -829,10 +829,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C#, MVVM"
+        "reason": "툴·엔진 · 기술 일치: C#, MVVM, Git, Python"
       }
     },
     {
@@ -898,9 +898,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "techart",
-        "reason": "테크니컬 아티스트 · 기술 일치: Unity"
+        "reason": "테크니컬 아티스트 · 기술 일치: Unity, Python"
       }
     },
     {
@@ -966,9 +966,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "low",
-        "score": -3,
+        "score": -1,
         "family": "programmer",
-        "reason": "프로그래머 · 시니어·리드 직급이라 경력이 필요해요"
+        "reason": "프로그래머 · 시니어·리드 직급이라 경력이 필요해요 · 기술 일치: Git, Python"
       }
     },
     {
@@ -982,10 +982,10 @@
       "companyKey": "hrmos:bandainamcostudios",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 6,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: C++, C#"
+        "reason": "프로그래머 · 기술 일치: C++, C#, Git, Python"
       }
     },
     {
@@ -1255,9 +1255,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "server",
-        "reason": "서버·인프라 · 신입·인턴 대상"
+        "reason": "서버·인프라 · 신입·인턴 대상 · 기술 일치: Git"
       }
     },
     {
@@ -1272,9 +1272,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "good",
-        "score": 7,
+        "score": 8,
         "family": "client",
-        "reason": "희망 직무 (클라이언트·게임플레이) · 신입·인턴 대상 · 기술 일치: Unity"
+        "reason": "희망 직무 (클라이언트·게임플레이) · 신입·인턴 대상 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -1289,9 +1289,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "server",
-        "reason": "서버·인프라 · 신입·인턴 대상"
+        "reason": "서버·인프라 · 신입·인턴 대상 · 기술 일치: Git"
       }
     },
     {
@@ -1306,9 +1306,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "good",
-        "score": 7,
+        "score": 8,
         "family": "client",
-        "reason": "희망 직무 (클라이언트·게임플레이) · 신입·인턴 대상 · 기술 일치: Unity"
+        "reason": "희망 직무 (클라이언트·게임플레이) · 신입·인턴 대상 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -1323,9 +1323,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 신입·인턴 대상 · 기술 일치: Unity"
+        "reason": "툴·엔진 · 신입·인턴 대상 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -1356,10 +1356,10 @@
       "companyKey": "hrmos:colorfulpalette",
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
-        "level": "low",
-        "score": 1,
+        "level": "maybe",
+        "score": 2,
         "family": "server",
-        "reason": "서버·인프라"
+        "reason": "서버·인프라 · 기술 일치: Python"
       }
     },
     {
@@ -1680,9 +1680,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "techart",
-        "reason": "테크니컬 아티스트 · 기술 일치: C#, Unity"
+        "reason": "테크니컬 아티스트 · 기술 일치: C#, Unity, Python"
       }
     },
     {
@@ -1952,9 +1952,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: Unity"
+        "reason": "프로그래머 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -1969,9 +1969,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: Unity"
+        "reason": "프로그래머 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -2105,9 +2105,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2122,9 +2122,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2139,9 +2139,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2156,9 +2156,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2173,9 +2173,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "low",
-        "score": -2,
+        "score": -1,
         "family": "art",
-        "reason": "직군이 달라요 (아트)"
+        "reason": "직군이 달라요 (아트) · 기술 일치: Python"
       }
     },
     {
@@ -2190,9 +2190,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2207,9 +2207,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2224,9 +2224,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2241,9 +2241,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2411,9 +2411,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2717,9 +2717,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: Unity"
+        "reason": "프로그래머 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -2734,9 +2734,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: Unity"
+        "reason": "프로그래머 · 기술 일치: Unity, Git"
       }
     },
     {
@@ -2853,9 +2853,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2870,9 +2870,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2887,9 +2887,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2904,9 +2904,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2921,9 +2921,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "low",
-        "score": -2,
+        "score": -1,
         "family": "art",
-        "reason": "직군이 달라요 (아트)"
+        "reason": "직군이 달라요 (아트) · 기술 일치: Python"
       }
     },
     {
@@ -2938,9 +2938,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2955,9 +2955,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -2972,9 +2972,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -2989,9 +2989,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 2,
+        "score": 3,
         "family": "tools",
-        "reason": "툴·엔진"
+        "reason": "툴·엔진 · 기술 일치: Python"
       }
     },
     {
@@ -3057,9 +3057,9 @@
       "firstSeenAt": "2026-11-24T11:21:25.166Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++"
+        "reason": "툴·엔진 · 기술 일치: C++, Python"
       }
     },
     {
@@ -3501,9 +3501,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "low",
-        "score": 0,
+        "score": 1,
         "family": "art",
-        "reason": "직군이 달라요 (아트) · 기술 일치: C#, Unity"
+        "reason": "직군이 달라요 (아트) · 기술 일치: C#, Unity, Python"
       }
     },
     {
@@ -3519,9 +3519,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "maybe",
-        "score": 3,
+        "score": 4,
         "family": "techart",
-        "reason": "테크니컬 아티스트 · 기술 일치: C#, Unity"
+        "reason": "테크니컬 아티스트 · 기술 일치: C#, Unity, Python"
       }
     },
     {
@@ -3537,9 +3537,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#, Unity"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3591,9 +3591,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#, Unity"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3609,9 +3609,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "tools",
-        "reason": "툴·엔진 · 기술 일치: C++, C#, Unity"
+        "reason": "툴·엔진 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3627,9 +3627,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 7,
+        "score": 8,
         "family": "client",
-        "reason": "희망 직무 (클라이언트·게임플레이) · 기술 일치: C++, C#, Unity"
+        "reason": "희망 직무 (클라이언트·게임플레이) · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3645,9 +3645,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 7,
+        "score": 8,
         "family": "client",
-        "reason": "희망 직무 (클라이언트·게임플레이) · 기술 일치: C++, C#, Unity"
+        "reason": "희망 직무 (클라이언트·게임플레이) · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3662,10 +3662,10 @@
       "companyKey": "greenhouse:scopely",
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
-        "level": "low",
-        "score": 1,
+        "level": "maybe",
+        "score": 2,
         "family": "server",
-        "reason": "서버·인프라"
+        "reason": "서버·인프라 · 기술 일치: Python"
       }
     },
     {
@@ -3698,10 +3698,10 @@
       "companyKey": "smartrecruiters:KeywordsStudios",
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "server",
-        "reason": "서버·인프라 · 기술 일치: C++, C#, Unity"
+        "reason": "서버·인프라 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3716,10 +3716,10 @@
       "companyKey": "smartrecruiters:KeywordsStudios",
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
-        "level": "maybe",
-        "score": 4,
+        "level": "good",
+        "score": 5,
         "family": "server",
-        "reason": "서버·인프라 · 기술 일치: C++, C#, Unity"
+        "reason": "서버·인프라 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3735,9 +3735,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: C++, C#, Unity"
+        "reason": "프로그래머 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3753,9 +3753,9 @@
       "firstSeenAt": "2026-11-24T07:43:31.827Z",
       "fit": {
         "level": "good",
-        "score": 5,
+        "score": 6,
         "family": "programmer",
-        "reason": "프로그래머 · 기술 일치: C++, C#, Unity"
+        "reason": "프로그래머 · 기술 일치: C++, C#, Unity, Git"
       }
     },
     {
@@ -3778,126 +3778,182 @@
     }
   ],
   "recommendations": {
-    "generatedAt": "2026-12-19T01:07:18.258Z",
+    "generatedAt": "2026-12-22T03:12:25.478Z",
     "model": "claude-opus-5-5",
-    "inputHash": "05ae6aa3eb5546b4c55aecd4fc27f2d3cbcad55d",
+    "inputHash": "9c3fa3d25ce6982ce38ef5724894c6cd8971774e",
     "picks": [
       {
         "type": "match",
         "jobId": "hrmos:colorfulpalette:AI-02-2026",
-        "reason": "신입 대상 인턴이라 경력 요건이 없고, Unity 신규 타이틀의 기능 개발과 Editor 확장 툴 제작을 맡는 자리입니다. UNTAMED·project.exe에서 R3·UniTask·VContainer로 씬 구조와 MVVM을 직접 설계한 기록이 신규 개발 클라이언트 업무와 바로 이어집니다. 다른 직군과 소통하는 업무라 2인 팀에서 기획자와 맞춰 온 경험과 N1 일본어도 쓸 수 있습니다.",
+        "reason": "신규 타이틀 클라이언트 기능 개발과 Editor 확장 툴 제작을 맡는 신졸 인턴입니다. 신입이라 경력 요건 부담이 없습니다. project.exe의 씬 단위 FSM·VContainer 프레임워크와 STARSHIP의 SO 기반 스킬 시스템은 '다른 사람이 올려 쓰는 기반'을 만든 경험이라 업무와 바로 이어집니다.",
         "gaps": [
-          "Unity Editor 확장(커스텀 인스펙터·툴) 결과물이 기록에 없음",
-          "3D 프로젝트 경험이 로우폴리 디펜스(UNTAMED) 하나뿐"
+          "3D 게임 개발 경험이 기록에 없음 (UNTAMED 로우폴리 외)",
+          "Unity Editor 확장(커스텀 인스펙터·윈도우) 제작 사례가 없음"
         ],
-        "tip": "UNTAMED에서 새 적을 그래픽 교체와 34~42줄 ViewModel 상속만으로 추가한 확장성 설계를 수치와 함께 강조하세요."
+        "tip": "SO·추상화 설계 덕분에 후임이 새 적·강화를 직접 추가한 Deadlands 사례로 '기획·후임이 쓰기 쉬운 구조'를 강조하세요."
       },
       {
         "type": "reach",
         "jobId": "hrmos:colorfulpalette:BB-09-01a",
-        "reason": "경력직 계약사원 공고라 상업 게임 실무 경험이 필수입니다. 다만 Deadlands를 Google Play에 출시해 3개월 운영했고 후임 인수인계까지 해서 운영 타이틀 경험에 가깝습니다. Unity·C# 코어 시스템과 UI 설계, N1 요건은 충족하고, 우대 항목인 툴로 업무 효율화하기도 SO 기반 설계로 일부 보여줄 수 있습니다.",
+        "reason": "신규 개발 클라이언트 경력직으로, 코어 시스템·UI 시스템·리소스 관리 설계가 업무입니다. 회사 실무 경력은 없지만 N1 요건은 충족합니다. Deadlands를 Google Play에 출시해 3개월 운영했고, 리소스 정리까지 포함한 Unity 프레임워크를 설계한 기록이 있어 도전해 볼 만합니다.",
         "gaps": [
-          "회사 소속 상업 개발 실무 경력이 없음(학부연구생 출시 경험뿐)",
-          "CI/CD와 iOS/Android 플러그인 개발 경험이 기록에 없음",
-          "3D 게임 개발 경험이 적음"
+          "스마트폰·콘솔 게임 '실무 경력' 요건 미충족 (연구실·팀 프로젝트뿐)",
+          "UI 시스템 설계 사례를 따로 정리할 필요",
+          "CI/CD 경험 없음"
         ],
-        "tip": "Deadlands 출시·운영과 '코드를 다 몰라도 후임이 업데이트 2건을 진행한 구조'를 실무 경험에 준하는 성과로 앞세우세요."
+        "tip": "출시·운영 경험(Deadlands, 퐁퐁샷, Exterminator)과 씬이 내려가면 UI·에셋 캐시가 자동 정리되는 구조 설계를 실무에 준하는 근거로 내세우세요."
       },
       {
         "type": "interest",
         "jobId": "hrmos:colorfulpalette:AG-02-2026",
-        "reason": "관심 기업 Colorful Palette의 신입 인턴으로, 리듬 & 어드벤처 게임 프로세카의 클라이언트 운영 개발을 체험하는 자리입니다. 리듬 액션 게임 Project Arimu에서 리듬 판정 틀, 스토리 연출 시스템, 가챠·호감도 아웃게임 루프를 직접 설계한 경험이 프로세카 구조와 많이 겹칩니다.",
+        "reason": "관심 기업 Colorful Palette의 프로세카 클라이언트 신졸 인턴입니다. 리듬 게임 운영 개발에 참여하는 자리입니다. Project Arimu에서 리듬 전투, 비트에 맞춘 루프 전환, 리듬 기반 미니게임 통일을 직접 설계해 도메인 이해를 보여 줄 수 있습니다.",
         "gaps": [
-          "Project Arimu가 C++/Siv3D라 Unity 리듬게임 구현 사례는 따로 없음",
-          "대규모 운영 타이틀 경험 부족"
+          "Arimu는 C++/Siv3D라서 Unity 리듬 구현 사례가 없음",
+          "대규모 운영 타이틀 경험 없음"
         ],
-        "tip": "Project Arimu에서 미니게임까지 하나의 리듬 판정 틀로 묶고 스토리 연출을 시스템화한 경험을 프로세카 운영과 연결해 쓰세요."
+        "tip": "루프가 끝나는 샘플에 맞춰 비트를 시작하도록 한 박자 단위 설계를 리듬 게임 감각의 근거로 보여 주세요."
       }
     ],
     "ratings": {
       "hrmos:sumzap:09_01_01_01": {
         "level": "maybe",
-        "reason": "Unity·UniTask 환경은 맞지만 테크리드 포지션이라 신입에겐 부담"
+        "reason": "Unity·C#·UniTask 일치. 다만 테크리드 경력직 모집"
       },
       "smartrecruiters:KeywordsStudios:744000146667289": {
         "level": "low",
-        "reason": "UE 수년 실무와 콘솔 출시 경험 필수, UE 경험 없음"
+        "reason": "UE 실무 수년·콘솔 출시 요구, UE 경험 없음"
       },
       "smartrecruiters:KeywordsStudios:744000146664081": {
         "level": "low",
-        "reason": "UE 수년 실무와 콘솔 출시 경험 필수, UE 경험 없음"
-      },
-      "hrmos:bandainamcostudios:0000017": {
-        "level": "low",
-        "reason": "Maya·DCC 파이프라인 중심 TA직, 관련 경험 없음"
-      },
-      "hrmos:bandainamcostudios:050_0060_ta020_0500_0020": {
-        "level": "low",
-        "reason": "Maya·DCC 파이프라인 중심 TA직, 관련 경험 없음"
-      },
-      "hrmos:cygames:0000021": {
-        "level": "maybe",
-        "reason": "Svelte·TS·Tailwind 경험은 있으나 희망 직무와 다름"
-      },
-      "hrmos:cygames:1984149015409414197": {
-        "level": "low",
-        "reason": "업무위탁 프리랜서 계약이라 신입 졸업예정자에 부적합"
+        "reason": "UE 실무 수년·콘솔 출시 요구, UE 경험 없음"
       },
       "hrmos:colorfulpalette:AG-02-2026": {
         "level": "good",
-        "reason": "신입 인턴, 리듬게임 Arimu 설계 경험이 프로세카와 직결"
+        "reason": "신졸 인턴, Unity 클라이언트에 리듬게임 제작 경험 부합"
       },
       "hrmos:colorfulpalette:AI-02-2026": {
         "level": "good",
-        "reason": "신입 인턴, Unity 구조 설계와 툴 개발 업무가 기록과 일치"
-      },
-      "hrmos:bandainamcostudios:0000038": {
-        "level": "low",
-        "reason": "온라인 게임 통신 개발 경험 필수, 네트워크 기록 없음"
-      },
-      "hrmos:bandainamcostudios:050_0040_en010_0500_0030": {
-        "level": "low",
-        "reason": "온라인 게임 통신 개발 경험 필수, 네트워크 기록 없음"
-      },
-      "hrmos:colorfulpalette:BB-09-01a": {
-        "level": "maybe",
-        "reason": "Unity·N1 충족하나 상업 실무 경험 필수라 상향 지원"
+        "reason": "신졸 인턴, Unity 기능·툴 개발이 프레임워크 경험과 일치"
       },
       "smartrecruiters:KeywordsStudios:744000158458299": {
         "level": "low",
-        "reason": "렌더링·셰이더 수년 경력과 콘솔 출시 필수"
+        "reason": "렌더링·셰이더 실무와 콘솔 출시 요구, 관련 기록 없음"
       },
       "smartrecruiters:KeywordsStudios:744000146665815": {
         "level": "low",
-        "reason": "커스텀 엔진 수년 실무와 콘솔 출시 경험 필수"
+        "reason": "커스텀 엔진 실무 수년·콘솔 출시 요구"
       },
       "smartrecruiters:KeywordsStudios:744000146666791": {
         "level": "low",
-        "reason": "커스텀 엔진 수년 실무와 콘솔 출시 경험 필수"
+        "reason": "커스텀 엔진 실무 수년·콘솔 출시 요구"
+      },
+      "hrmos:bandainamcostudios:0000017": {
+        "level": "low",
+        "reason": "Maya 등 DCC 툴·아트 파이프라인 경험 없음"
+      },
+      "hrmos:bandainamcostudios:050_0060_ta020_0500_0020": {
+        "level": "low",
+        "reason": "Maya 등 DCC 툴·아트 파이프라인 경험 없음"
       },
       "smartrecruiters:KeywordsStudios:744000138021279": {
-        "level": "low",
-        "reason": "C++·C#은 맞지만 수년 실무 경력 요구"
+        "level": "maybe",
+        "reason": "C++·C# 둘 다 맞지만 수년 실무 경력 요구"
       },
       "smartrecruiters:KeywordsStudios:744000138021024": {
+        "level": "maybe",
+        "reason": "C++·C# 일치, 영어 가능. 다만 수년 실무 요구"
+      },
+      "hrmos:bandainamcostudios:0000009": {
+        "level": "maybe",
+        "reason": "C#·MVVM은 맞으나 WPF 경험과 실무 경력 없음"
+      },
+      "hrmos:bandainamcostudios:0000010": {
         "level": "low",
-        "reason": "C++·C#은 맞지만 수년 실무 경력 요구"
+        "reason": "테스트 설계·구현 3년 이상과 CI/CD 실무 요구"
+      },
+      "hrmos:bandainamcostudios:0000014": {
+        "level": "low",
+        "reason": "Jenkins 등 CI/CD·QA 자동화 실무 기록 없음"
       },
       "hrmos:sumzap:09_01_01_02": {
         "level": "low",
-        "reason": "URP·HLSL·DCC 그래픽스 업무, 관련 기록 없음"
+        "reason": "URP·HLSL·DCC 툴 경험 없음"
       },
-      "hrmos:colorfulpalette:BB-09-04a": {
+      "hrmos:bandainamcostudios:050_0050_sa010_0500_0080": {
         "level": "low",
-        "reason": "셰이더·SRP 그래픽스 경력직, 관련 경험 없음"
+        "reason": "테스트 실무 3년 이상과 CI/CD 요구"
+      },
+      "hrmos:bandainamcostudios:050_0050_sa010_0500_0090": {
+        "level": "maybe",
+        "reason": "C#·MVVM·Python은 맞으나 WPF·실무 경력 없음"
+      },
+      "hrmos:bandainamcostudios:050_0080_qa010_0500_0010": {
+        "level": "low",
+        "reason": "QA 자동화·CI/CD 실무 기록 없음"
+      },
+      "hrmos:cygames:0000021": {
+        "level": "maybe",
+        "reason": "TS·Svelte·Tailwind 경험 있으나 희망 직무와 다름"
+      },
+      "hrmos:cygames:1984149015409414197": {
+        "level": "low",
+        "reason": "업무위탁 프리랜서 형태라 신입 해외 지원자에 부적합"
       },
       "smartrecruiters:KeywordsStudios:744000138021559": {
         "level": "low",
-        "reason": "실시간 네트워킹 수년 경력 필수, 서버 경험 없음"
+        "reason": "실시간 네트워킹 실무 수년 요구, 기록 없음"
       },
       "smartrecruiters:KeywordsStudios:744000138021509": {
         "level": "low",
-        "reason": "실시간 네트워킹 수년 경력 필수, 서버 경험 없음"
+        "reason": "실시간 네트워킹 실무 수년 요구, 기록 없음"
+      },
+      "hrmos:bandainamcostudios:0000038": {
+        "level": "low",
+        "reason": "온라인 게임 통신 개발 경험 필수, 기록 없음"
+      },
+      "hrmos:bandainamcostudios:050_0040_en010_0500_0030": {
+        "level": "low",
+        "reason": "온라인 게임 통신 개발 경험 필수, 기록 없음"
+      },
+      "hrmos:colorfulpalette:AJ-02-2026": {
+        "level": "low",
+        "reason": "신졸 인턴이지만 3D 그래픽스·셰이더 기록 없음"
+      },
+      "hrmos:colorfulpalette:BB-09-01a": {
+        "level": "maybe",
+        "reason": "Unity·N1은 충족, 모바일·콘솔 실무 경력 요건 미달"
+      },
+      "hrmos:bandainamcostudios:0000008": {
+        "level": "low",
+        "reason": "WPF·UE 확장 개발 경험 필수, 기록 없음"
+      },
+      "hrmos:sumzap:09_01_01_04": {
+        "level": "low",
+        "reason": "AI·ML 실무 경험 필수, 기록 없음"
+      },
+      "hrmos:bandainamcostudios:050_0050_sa010_0500_0020": {
+        "level": "low",
+        "reason": "WPF·UE 확장 개발 경험 필수, 기록 없음"
+      },
+      "hrmos:bandainamcostudios:050_0050_sa010_0500_0081": {
+        "level": "low",
+        "reason": "테스트 계획·관리 실무와 개발 현장 경력 요구"
+      },
+      "hrmos:bandainamcostudios:050_0050_sa010_0500_0082": {
+        "level": "low",
+        "reason": "대규모 CI/CD·클라우드 운영 경력 요구"
+      },
+      "hrmos:bandainamcostudios:050_0050_sa010_0500_0083": {
+        "level": "low",
+        "reason": "상류 설계·CS 전문성 등 경력직 요건"
+      },
+      "hrmos:colorfulpalette:BB-09-04a": {
+        "level": "low",
+        "reason": "SRP·HLSL 그래픽스 경력직, 관련 기록 없음"
+      },
+      "greenhouse:scopely:5467729008": {
+        "level": "low",
+        "reason": "테크니컬 아티스트 직무, 아트·셰이더 기록 없음"
       },
       "hrmos:bandainamcostudios:0000002": {
         "level": "low",
@@ -3905,115 +3961,59 @@
       },
       "hrmos:bandainamcostudios:0000003": {
         "level": "low",
-        "reason": "상용 3D 그래픽스와 콘솔 개발 경험 필수"
+        "reason": "상용 3D 그래픽스·콘솔 개발 경력 필수"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0100_0010": {
         "level": "low",
-        "reason": "C++ 게임 개발 3년 이상 필수, 신입에겐 무리"
+        "reason": "C++ 게임 개발 3년 이상 필수, 실무 아님"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0020": {
         "level": "low",
-        "reason": "상용 3D 그래픽스와 콘솔 개발 경험 필수"
+        "reason": "상용 3D 그래픽스·콘솔 개발 경력 필수"
       },
       "hrmos:bandainamcostudios:050_0040_en010_0500_0040": {
         "level": "low",
         "reason": "C++ 콘솔·PC 게임 개발 5년 이상 필수"
       },
-      "hrmos:colorfulpalette:AJ-02-2026": {
+      "hrmos:colorfulpalette:BB-13-06a": {
         "level": "low",
-        "reason": "신입 인턴이지만 셰이더·3D 그래픽스 기록이 없음"
-      },
-      "hrmos:bandainamcostudios:0000008": {
-        "level": "low",
-        "reason": "WPF와 UE·DCC 확장 실무 필수, 관련 기록 없음"
-      },
-      "hrmos:bandainamcostudios:0000009": {
-        "level": "maybe",
-        "reason": "C#·MVVM은 맞으나 WPF와 소프트웨어 실무 경험 요구"
-      },
-      "hrmos:bandainamcostudios:0000010": {
-        "level": "low",
-        "reason": "테스트 설계 3년 이상과 CI/CD 실무 필수"
-      },
-      "hrmos:bandainamcostudios:0000014": {
-        "level": "low",
-        "reason": "Jenkins 등 CI/CD·QA 자동화 실무 중심, 경험 없음"
+        "reason": "TA·리거 실무와 Maya 툴 경력 필수"
       },
       "hrmos:bandainamcostudios:0000037": {
         "level": "low",
-        "reason": "DX12·Vulkan, PBR, 콘솔 실무 필수"
-      },
-      "hrmos:sumzap:09_01_01_04": {
-        "level": "low",
-        "reason": "AI·ML 전문지식과 실무 필수, Python 경험 없음"
+        "reason": "DX12·Vulkan·PBR·콘솔 개발 경력 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0010": {
         "level": "low",
-        "reason": "C++ 실무와 콘솔 개발 경험 필수"
-      },
-      "hrmos:bandainamcostudios:050_0050_sa010_0500_0020": {
-        "level": "low",
-        "reason": "WPF와 UE·DCC 확장 실무 필수, 관련 기록 없음"
+        "reason": "C++ 실무와 콘솔 개발 경력 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0030": {
         "level": "low",
-        "reason": "DX12·Vulkan, PBR, 콘솔 실무 필수"
+        "reason": "DX12·Vulkan·PBR·콘솔 개발 경력 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0050": {
         "level": "low",
-        "reason": "C# 에디터 개발과 로컬라이즈 경험 필수, 기록 없음"
+        "reason": "C# 에디터·로컬라이즈 시스템 개발 경험 필수"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_0060": {
         "level": "low",
-        "reason": "사운드 개발 실무 필수, 오디오 시스템 경험 얕음"
-      },
-      "hrmos:bandainamcostudios:050_0050_sa010_0500_0080": {
-        "level": "low",
-        "reason": "테스트 설계 3년 이상과 CI/CD 실무 필수"
-      },
-      "hrmos:bandainamcostudios:050_0050_sa010_0500_0081": {
-        "level": "low",
-        "reason": "테스트 계획·관리 실무 필수, QA 경험 없음"
-      },
-      "hrmos:bandainamcostudios:050_0050_sa010_0500_0082": {
-        "level": "low",
-        "reason": "대규모 CI/CD 구축·운영 경험 필수"
-      },
-      "hrmos:bandainamcostudios:050_0050_sa010_0500_0083": {
-        "level": "low",
-        "reason": "상류 설계 실무, CS 전반 전문성과 Python 요구"
-      },
-      "hrmos:bandainamcostudios:050_0050_sa010_0500_0090": {
-        "level": "maybe",
-        "reason": "C#·MVVM은 맞으나 WPF와 소프트웨어 실무 경험 요구"
+        "reason": "사운드 개발 업무 경력 필수, 리듬 연출 경험뿐"
       },
       "hrmos:bandainamcostudios:050_0050_sa010_0500_1000": {
         "level": "low",
-        "reason": "C++ 실무와 콘솔 개발 경험 필수"
+        "reason": "C++ 실무와 콘솔 개발 경력 필수"
       },
-      "hrmos:bandainamcostudios:050_0080_qa010_0500_0010": {
+      "hrmos:cygames:0000029": {
         "level": "low",
-        "reason": "Jenkins 등 CI/CD·QA 자동화 실무 중심, 경험 없음"
+        "reason": "Swift·iOS 네이티브 경험 없음"
       },
-      "hrmos:colorfulpalette:BB-13-06a": {
+      "hrmos:cygames:0000030": {
         "level": "low",
-        "reason": "TA·리거 실무 필수, 아트 파이프라인 경험 없음"
+        "reason": "Kotlin·Android 네이티브 경험 없음"
       },
-      "hrmos:cygames:0000019": {
-        "level": "maybe",
-        "reason": "Unity 모바일 출시·운영 경험은 맞으나 경력 정규직 공고"
-      },
-      "hrmos:cygames:0000020": {
-        "level": "maybe",
-        "reason": "게임 진행·연출 시스템 경험은 맞으나 경력·3D 부족"
-      },
-      "hrmos:cygames:0000082": {
-        "level": "maybe",
-        "reason": "오사카 근무 가능, 게임 시스템 구현은 맞으나 경력 부족"
-      },
-      "hrmos:cygames:1984149015409414195": {
+      "hrmos:cygames:0000143": {
         "level": "low",
-        "reason": "업무위탁 프리랜서 계약이라 신입에 부적합"
+        "reason": "메모리·스레드 등 저레이어 엔진 경력직 요구"
       }
     }
   }
