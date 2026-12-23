@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:12:25.478Z",
+  "updatedAt": "2026-12-23T02:03:38.530Z",
   "jobs": [
     {
       "id": "hrmos:colorfulpalette:BB-14-03a",
@@ -390,23 +390,6 @@
         "score": 0,
         "family": "other",
         "reason": "직군이 달라요 (비개발 직군) · 신입·인턴 대상 · 기술 일치: Unity"
-      }
-    },
-    {
-      "id": "hrmos:sumzap:09_02_02_04",
-      "title": "【業務委託／派遣】UIデザイナー / 大ヒットIPから完全新規開発プロジェクトまで！ご経験を活かせるプロジェクトへアサインします！",
-      "location": "東京都渋谷区宇田川町40番1号 Abema Towers",
-      "url": "https://hrmos.co/pages/sumzap/jobs/09_02_02_04",
-      "department": "クリエイター",
-      "source": "hrmos",
-      "company": "Sumzap",
-      "companyKey": "hrmos:sumzap",
-      "firstSeenAt": "2026-12-02T17:21:25.735Z",
-      "fit": {
-        "level": "low",
-        "score": 0,
-        "family": "art",
-        "reason": "직군이 달라요 (아트) · 기술 일치: Unity, Git"
       }
     },
     {
