@@ -53,4 +53,14 @@ const letterNotes = defineCollection({
   }),
 });
 
-export const collections = { diary, projects, letters, letterNotes };
+/** 기술 독서 감상문 — src/content/reading/*.md. 글 하나에 한 파일. 파일이 있으면 그 글은 읽은 글이 된다 */
+const reading = defineCollection({
+  loader: glob({ base: './src/content/reading', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(), // 글 제목
+    url: z.url({ protocol: /^https?$/ }), // 글 주소 — 추천한 글과 이 주소로 짝을 맞춘다
+    date: z.coerce.date(), // 읽은 날
+  }),
+});
+
+export const collections = { diary, projects, letters, letterNotes, reading };

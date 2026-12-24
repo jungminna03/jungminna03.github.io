@@ -107,6 +107,27 @@ export const SPRITES = {
       '................',
     ],
   },
+  book: {
+    palette: { o: INK, p: '#fbf3dc', s: '#d6c39c', l: '#8a7a63', b: '#3f5873', r: '#c0392b' },
+    rows: [
+      '................',
+      '................',
+      '..oooooo.ooooo..',
+      '.oppppppoppppro.',
+      'obplllppsppprrbo',
+      'obppppppsppprrbo',
+      'obplllppspllprbo',
+      'obppppppspppppbo',
+      'obplllppspllppbo',
+      'obppppppspppppbo',
+      'obplllppspllppbo',
+      'obppppppspppppbo',
+      'obssssssosssssbo',
+      'obbbbbbbobbbbbbo',
+      '.oooooooooooooo.',
+      '................',
+    ],
+  },
   bulb: {
     palette: { o: INK, y: '#f5cf5f', w: '#fff6d2', g: '#a9a39a', d: '#7d766c' },
     rows: [

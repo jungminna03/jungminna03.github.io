@@ -1,6 +1,6 @@
 # KEN's Atelier
 
-나무 책상 위에 종이 다섯 장을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
+나무 책상 위에 종이 여섯 장을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
 
 | 종이 | 하는 일 | 데이터 |
 | --- | --- | --- |
@@ -10,6 +10,7 @@
 | 채용 추천 | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
 | 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (매일, AI 분석은 3일마다) |
 | 트렌드 분석 › 기술 트렌드 (`/tech/`) | 오늘의 GitHub 트렌딩 저장소와 AI 논문 카드 | `src/data/technews.json` (매일) |
+| 기술 독서 (`/reading/`) | 하루에 하나, 안 읽은 게임 회사 기술 글을 AI 가 골라 요약 + 내 감상문 | 추천은 `src/data/reading.json` (매일), 감상문은 `src/content/reading/*.md` |
 
 여기에 `npm run export` 로 **포트폴리오·자소서(한국어 / 일본어 ES / 영어 커버레터)** 를 Markdown 으로 뽑는다.
 
@@ -26,7 +27,7 @@ npm run dev        # http://localhost:4321
 ## 배포 · 자동화
 
 - `main` 에 push 하면 [`deploy.yml`](.github/workflows/deploy.yml) 이 GitHub Pages 에 배포한다 (Settings → Pages → Source: GitHub Actions).
-- [`daily.yml`](.github/workflows/daily.yml) 이 매일 07:00 (KST) 에 `npm run jobs` → `npm run trends` 를 돌리고, 바뀐 데이터를 커밋한 뒤 배포한다.
+- [`daily.yml`](.github/workflows/daily.yml) 이 매일 07:00 (KST) 에 `npm run jobs` → `npm run trends` → `npm run technews` → `npm run reading` 을 돌리고, 바뀐 데이터를 커밋한 뒤 배포한다.
 - 한 단계가 실패해도 다른 단계는 계속 돌고, 워크플로는 실패로 표시돼서 GitHub 가 메일로 알려준다.
 
 **Settings → Secrets and variables → Actions** (전부 선택. 없으면 그 기능만 빠지고 나머지는 돈다)
@@ -137,6 +138,27 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 - GitHub 트렌딩 저장소 · 오늘의 논문 · 주목받는 논문을 날짜별로 보여주고, 카드를 누르면 상세 종이가 올라온다.
 - 원본 서버가 꺼져 있으면 어제 데이터를 그대로 둔다. 받아 둔 파일로 만들기: `npm run technews -- --from <폴더>`.
 
+## 기술 독서
+
+설정: [`config/reading.mjs`](config/reading.mjs) — 출처, 모델, 안 읽은 추천을 남겨 둘 날 수(기본 14일).
+
+- 매일 아침 `npm run reading` 이 [QualiArts](https://technote.qualiarts.jp/) · [Bandai Namco Studios 개발 비화](https://www.bandainamcostudios.com/behind-the-game) · [Cygames](https://tech.cygames.co.jp/) 의 새 글을 목록(`articles`)에 더하고, **안 읽었고 추천한 적도 없는 글** 하나를 골라 본문을 읽고 요약한다. 다 떨어지면 추천했지만 안 읽은 글을 오래된 것부터 다시 추천한다.
+- **감상문이 있으면 읽은 글이다.** 종이의 `감상문 쓰기` 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 본문만 쓰고 커밋하면 배포되고 `읽음` 도장이 찍힌다.
+- 추천받지 않은 글도 같은 형식으로 쓰면 지난 글에 들어가고 추천에서 빠진다.
+
+```markdown
+---
+title: "글 제목"
+url: https://tech.cygames.co.jp/archives/3417/
+date: 2026-12-24   # 읽은 날
+---
+
+감상문
+```
+
+- 하나 더 추천받기: Actions → Daily update → Run workflow 의 `reading_only`. 로컬: `npm run reading -- --again` (`.env` 에 키가 없으면 요약 없이 최신 글).
+- 출처 추가: `scripts/reading/sources.mjs` 에 목록·본문 어댑터를 만들고 `config/reading.mjs` 의 `sources` 에 넣는다.
+
 ## 비용 (Claude API)
 
 기본 모델 `claude-opus-5-5` ($4 / $20 per 1M tokens) 기준 대략적인 예상치:
@@ -144,6 +166,7 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 - 공고 추천·적합도: 후보·프로필·일기가 바뀐 날만 호출 — 한 번에 $0.1~0.3
 - 트렌드 분석: 3일에 한 번 — 원인 조사(웹 검색 최대 20회 + 검색 결과 읽기)와 분석을 합쳐 한 번에 약 $4. 첫 실행(2026-12-03)은 원인 조사 입력 약 77만 · 출력 1.4만 토큰, 분석 입력 3.1만 · 출력 1만 토큰이었다. 실제 토큰은 Actions 로그의 `[AI] … 입력 / 출력 토큰` 줄
 - 대작 출시·평가 조사: 3일에 한 번, Sonnet 5.5 ($2 / $10) — 웹 검색 최대 15회($10 / 1,000회) + 검색 결과 읽기(입력 약 30만 토큰), 한 번에 약 $0.7~1
+- 기술 독서: 매일, Sonnet 5.5 — 글 고르기(제목 약 250개)와 요약 두 번 호출. 실제 토큰은 Actions 로그에서 확인
 - `npm run export` 1회: 일기 양에 따라 $0.2~1
 
 실제 사용량은 Actions 로그의 `[AI] … 입력 / 출력 토큰` 줄에서 확인할 수 있다.
@@ -167,6 +190,7 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 | `npm test` | 스크립트 테스트 |
 | `npm run jobs` | 공고 수집 + 적합도 + AI 추천 |
 | `npm run trends` | 스팀 트렌드 분석 |
+| `npm run reading` | 오늘 읽을 기술 글 추천 + 요약 |
 | `npm run projects` | 기술 노트 → 프로젝트 포폴 (AI) |
 | `npm run export` | 포트폴리오 · 자소서 |
 
@@ -177,17 +201,21 @@ config/                  ← 직접 고치는 설정
   profile.mjs              나에 대한 정보 (적합도·추천·자소서 기준)
   jobs.mjs                 채용 공고 소스 · 필터 · 직접 추가한 공고
   trends.mjs               트렌드 분석 기간 · 장르 · 계수
+  reading.mjs              기술 독서 출처 · 모델
 src/
   content/diary/           기술 일기 (.md)
   content/projects/        프로젝트 포폴 (AI 가 만듦, 손으로 쓰지 않음)
+  content/reading/         기술 독서 감상문 (.md)
   data/jobs.json           공고 + 적합도 + 추천 (매일 생성)
   data/trends.json         트렌드 리포트 (매일 생성)
-  components/PaperStack    종이 네 장 + 좌우 넘기기
+  data/reading.json        기술 독서 추천 기록 + 글 목록 (매일 생성)
+  components/PaperStack    종이 여섯 장 + 좌우 넘기기
   components/papers/       기술 일기 · 포트폴리오 · 채용 추천 · 게임 트렌드
   layouts/Desk.astro       나무 책상 (명패 · 소품)
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천
   trends/                  스팀·SteamSpy·Apple·YouTube 수집 · 분석 · AI 인사이트
+  reading/                 기술 블로그 글 목록 · 추천 · 요약
   projects/                기술 노트 → 프로젝트 포폴 (AI)
   export/                  포트폴리오 · 자소서
   lib/                     Claude 호출, 일기 읽기, RSS, 유틸

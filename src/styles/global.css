@@ -428,6 +428,9 @@ code {
 .paper-letter {
   background-color: #fdfaf0;
 }
+.paper-reading {
+  background-color: #fbf5e4;
+}
 /* 자소서는 쓴 줄바꿈 그대로 보인다 (자소서 입력칸처럼) */
 .letter-body p {
   white-space: pre-line;
@@ -1579,6 +1582,26 @@ html:has(.sheet[open]) {
   :root:not([data-motion='on']) .tech-card {
     transition: none;
   }
+}
+
+/* ───────── 기술 독서 ───────── */
+.reading-today {
+  margin-bottom: 48px;
+}
+.reading-today .post-head h4 {
+  margin: 6px 0 12px;
+  font-size: 26px;
+}
+.reading-why {
+  margin-top: 26px;
+}
+.reading-links {
+  gap: 18px;
+}
+.reading-review {
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 3px dashed var(--line);
 }
 
 /* ───────── 종이 한 장 (일기 본문 · 404) ───────── */

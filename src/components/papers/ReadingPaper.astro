@@ -1,0 +1,77 @@
+---
+// 기술 독서 — 매일 추천하는 게임 회사 기술 글과 내 감상문.
+// 추천: scripts/reading (매일) · 감상문: src/content/reading/*.md (있으면 읽은 글)
+import ReadingEntry from '../ReadingEntry.astro';
+import Sprite from '../Sprite.astro';
+import { getReading } from '../../lib/readingEntries';
+import { formatDate } from '../../lib/site';
+import { articleKey } from '../../lib/reading.mjs';
+
+const { today, past } = await getReading();
+const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? e.review)!.url)}`;
+---
+
+<header class="paper-head">
+  <Sprite name="book" scale={3} />
+  <div>
+    <h2>기술 독서</h2>
+  </div>
+</header>
+
+{
+  today ? (
+    <section class="reading-today">
+      <h3 class="sec-title">오늘의 글</h3>
+      <ReadingEntry {...today} heading="h4" />
+    </section>
+  ) : (
+    past.length === 0 && (
+      <div class="empty-note">
+        <p class="empty-title">아직 추천한 글이 없어요</p>
+      </div>
+    )
+  )
+}
+
+{
+  past.length > 0 && (
+    <section>
+      <h3 class="sec-title">
+        지난 글 <span class="count">{past.length}</span>
+      </h3>
+      <ol class="notebook">
+        {past.map((e) => (
+          <li>
+            <time datetime={e.date}>{formatDate(e.date).slice(5)}</time>
+            <div>
+              <a class="entry-title" href={(e.pick ?? e.review)!.url} target="_blank" rel="noopener" data-sheet={sheetKey(e)}>
+                {e.pick?.titleKo ?? e.review?.title}
+              </a>
+              {e.review ? <span class="stamp good">읽음</span> : <span class="stamp maybe">안 읽음</span>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+{
+  past.map((e) => (
+    <template data-sheet-body={sheetKey(e)}>
+      <ReadingEntry {...e} />
+    </template>
+  ))
+}
+
+<script>
+  // 감상문의 date 는 추천한 날이 아니라 쓰는 날로. 올라오는 종이의 버튼도 받으려고 문서 전체에서 듣는다
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-new-review]');
+    if (!link) return;
+    const url = new URL(link.href);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    url.searchParams.set('value', url.searchParams.get('value')!.replace(/^date: .*$/m, `date: ${today}`));
+    link.href = url.href.replaceAll('+', '%20');
+  });
+</script>

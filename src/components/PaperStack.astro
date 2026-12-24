@@ -1,11 +1,12 @@
 ---
-// 책상 위 종이 다섯 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다.
+// 책상 위 종이 여섯 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다.
 // 자바스크립트가 없어도 탭·화살표가 각 종이 주소로 가는 링크라서 그대로 동작한다.
 import Sprite from './Sprite.astro';
 import DiaryPaper from './papers/DiaryPaper.astro';
 import JobsPaper from './papers/JobsPaper.astro';
 import LetterPaper from './papers/LetterPaper.astro';
 import PortfolioPaper from './papers/PortfolioPaper.astro';
+import ReadingPaper from './papers/ReadingPaper.astro';
 import TechPaper from './papers/TechPaper.astro';
 import TrendsPaper from './papers/TrendsPaper.astro';
 import profile from '../../config/profile.mjs';
@@ -79,6 +80,9 @@ const next = at(1);
         <div data-view-pane="tech" hidden={view !== 'tech'}>
           <TechPaper />
         </div>
+      </section>
+      <section class="paper paper-reading" data-paper="reading" aria-label="기술 독서" hidden={active !== 'reading'}>
+        <ReadingPaper />
       </section>
     </div>
 
