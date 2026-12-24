@@ -82,9 +82,6 @@ title: 반다이남코 스튜디오
 <details>
 <summary>ご自身の創作物など公開できるものがありましたら、そのアップロード先URL（webサイト、Youtube等）を記載してください。</summary>
 
-■ ポートフォリオサイト
-https://jungminna03.github.io/portfolio/
-
 ■ リリースしたゲーム
 ・EXTERMINATOR（Steam）
 https://store.steampowered.com/app/2197840/EXTERMINATOR/
@@ -97,8 +94,6 @@ https://apps.apple.com/kr/app/id6762454343
 ■ ソースコード（GitHub）
 ・exe-unity-framework：Unity用の軽量ゲームフレームワーク
 https://github.com/jungminna03/exe-unity-framework
-・R3Cpp：R3 + UniTaskのC++版ライブラリ
-https://github.com/jungminna03/R3Cpp
 
 </details>
 
@@ -139,10 +134,6 @@ TypeScript, Next.js, React, Tailwind CSS, InstantDB, Electron, Docker, 외부 LL
 2. 게임 에셋 이미지 생성 도구 (1인 개발, 연구실 내부 시험 중)
 
 연구실 GPU 서버의 ComfyUI를 Tailscale Funnel로 공개해 브라우저만으로 쓸 수 있게 했습니다. 첫 접속이 느린 문제는 파일 병렬 전송과 Caddy 압축으로 초기 다운로드를 29MB에서 7MB로 줄여, 5초 안팎으로 개선했습니다.
-
-3. 개인 포트폴리오 사이트 (공개 중)
-
-Astro로 만들어 GitHub Pages에 공개했습니다. GitHub Actions가 매일 데이터를 수집·갱신하고, 기술 일기를 쓰면 AI API로 포트폴리오를 다시 만들어 배포합니다.
 
 </details>
 
