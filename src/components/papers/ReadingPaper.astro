@@ -1,7 +1,8 @@
 ---
-// 기술 독서 — 매일 추천하는 게임 회사 기술 글과 내 감상문.
-// 추천: scripts/reading (매일) · 감상문: src/content/reading/*.md (있으면 읽은 글)
+// 기술 독서 — 오늘의 글에 이해됐는지 답하면 다음 글이 나온다. 그리고 내 감상문.
+// 추천: scripts/reading (답할 때마다, reading.yml) · 감상문: src/content/reading/*.md (있으면 읽은 글)
 import ReadingEntry from '../ReadingEntry.astro';
+import ReadingStamps from '../ReadingStamps.astro';
 import Sprite from '../Sprite.astro';
 import { getReading } from '../../lib/readingEntries';
 import { formatDate } from '../../lib/site';
@@ -20,7 +21,7 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
 
 {
   today ? (
-    <section class="reading-today">
+    <section class="reading-today" data-today={today.pick?.url}>
       <h3 class="sec-title">오늘의 글</h3>
       <ReadingEntry {...today} heading="h4" />
     </section>
@@ -47,7 +48,7 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
               <a class="entry-title" href={(e.pick ?? e.review)!.url} target="_blank" rel="noopener" data-sheet={sheetKey(e)}>
                 {e.pick?.titleKo ?? e.review?.title}
               </a>
-              {e.review ? <span class="stamp good">읽음</span> : <span class="stamp maybe">안 읽음</span>}
+              <ReadingStamps pick={e.pick} review={e.review} />
             </div>
           </li>
         ))}
@@ -73,5 +74,30 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     url.searchParams.set('value', url.searchParams.get('value')!.replace(/^date: .*$/m, `date: ${today}`));
     link.href = url.href.replaceAll('+', '%20');
+  });
+
+  // 오늘의 글에 답하면 다음 글이 배포될 때까지(보통 2~3분) 지켜보다가 종이를 새 내용으로 바꾼다
+  let watching = false;
+  document.addEventListener('click', async (event) => {
+    const link = (event.target as Element | null)?.closest('.reading-today a[data-answer]');
+    const paper = link?.closest('[data-paper]');
+    if (!link || !paper || watching) return;
+    watching = true;
+    const todayOf = (root: ParentNode) => root.querySelector<HTMLElement>('[data-today]')?.dataset.today;
+    const page = document.querySelector<HTMLAnchorElement>('[data-tab="reading"]')!.href;
+    for (let i = 0; i < 40; i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 15_000));
+      try {
+        const response = await fetch(`${page}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) continue;
+        const next = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('[data-paper="reading"]');
+        if (!next || !todayOf(next) || todayOf(next) === todayOf(paper)) continue;
+        paper.replaceChildren(...Array.from(next.childNodes, (node) => document.importNode(node, true)));
+        break;
+      } catch {
+        // 잠깐 끊긴 것 — 다음 차례에 다시
+      }
+    }
+    watching = false;
   });
 </script>

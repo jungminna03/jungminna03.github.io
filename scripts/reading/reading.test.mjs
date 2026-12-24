@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { articleKey, buildReading, newReviewUrl, reviewFile } from '../../src/lib/reading.mjs';
-import { buildChoicePrompt, candidatesOf, chosenArticles } from './recommend.mjs';
+import { answerUrl, articleKey, buildReading, newReviewUrl, parseAnswer, reviewFile } from '../../src/lib/reading.mjs';
+import { buildChoicePrompt, candidatesOf, chosenArticles, retryOf } from './recommend.mjs';
 import { dropLineNumbers, fetchNewArticles, parseBandaiNamco, parseCygames, parseQualiarts } from './sources.mjs';
 
 const QA = 'https://technote.qualiarts.jp/article/';
@@ -64,6 +64,9 @@ test('candidatesOf: 읽은 글·추천한 글은 빼고, 다 떨어지면 가장
   const readKeys = new Set([articleKey(`${QA}1`)]);
   assert.deepEqual(candidatesOf({ articles, picks: [article(2)], readKeys }).map((a) => a.title), ['글 3']);
   assert.deepEqual(candidatesOf({ articles, picks: [article(3), article(2), article(1)], readKeys }).map((a) => a.title), ['글 2']);
+  // 이해된 글은 다시 나오지 않고, 이해 안 된 글은 감상문이 있어도 나온다
+  const answered = [{ ...article(3), understood: false }, { ...article(2), understood: true }, article(1)];
+  assert.deepEqual(candidatesOf({ articles, picks: answered, readKeys: new Set([articleKey(`${QA}1`), articleKey(`${QA}3`)]) }).map((a) => a.title), ['글 3']);
   const all = new Set(articles.map((a) => articleKey(a.url)));
   assert.deepEqual(candidatesOf({ articles, picks: articles, readKeys: all }), []);
 });
@@ -91,14 +94,31 @@ test('newReviewUrl: 파일 이름과 frontmatter 를 채운 GitHub 주소', () =
   assert.equal(url.searchParams.get('value'), `---\ntitle: "제목: \\"따옴표\\""\nurl: ${QA}113\ndate: 2026-12-24\n---\n\n`);
 });
 
-test('buildReading: 맨 앞이 오늘, 오래된 안 읽은 추천은 숨기고 읽은 글은 남긴다', () => {
+test('retryOf: 다른 글을 after 편 본 뒤 가장 오래된 이해 안 된 글', () => {
+  const picks = [article(5, { understood: true }), article(4, { understood: false }), article(3, { understood: false }), article(2, { understood: true })];
+  assert.equal(retryOf(picks, 1).title, '글 3');
+  assert.equal(retryOf(picks, 2).title, '글 3');
+  assert.equal(retryOf(picks, 3), undefined);
+});
+
+test('answerUrl → parseAnswer: 버튼이 연 이슈에서 답을 읽는다', () => {
+  for (const understood of [true, false]) {
+    const { searchParams } = new URL(answerUrl('https://github.com/me/site', article(113), understood));
+    assert.deepEqual(parseAnswer(searchParams.get('title'), searchParams.get('body')), { url: `${QA}113`, understood });
+  }
+  assert.equal(parseAnswer('[기술 독서] 다른 말', `${QA}113`), undefined);
+  assert.equal(parseAnswer('[기술 독서] 이해됐어요', '주소 없음'), undefined);
+  assert.equal(parseAnswer(undefined, undefined), undefined);
+});
+
+test('buildReading: 맨 앞이 오늘의 글, 나머지와 직접 찾아 읽은 글은 지난 글', () => {
   const pick = (n, date) => article(n, { date });
-  const picks = [pick(5, '2026-12-24'), pick(4, '2026-12-20'), pick(3, '2026-12-01'), pick(2, '2026-11-30')];
+  const picks = [pick(5, '2026-12-24'), pick(4, '2026-12-20'), pick(2, '2026-11-30')];
   const reviews = [
     { url: `${QA}2/`, date: '2026-12-02' },
     { url: `${QA}99`, date: '2026-12-22' }, // 추천받지 않은 글
   ];
-  const { today, past } = buildReading(picks, reviews, 14);
+  const { today, past } = buildReading(picks, reviews);
   assert.equal(today.pick.title, '글 5');
   assert.equal(today.review, undefined);
   assert.deepEqual(past.map((e) => [e.date, e.pick?.title, Boolean(e.review)]), [
@@ -106,5 +126,5 @@ test('buildReading: 맨 앞이 오늘, 오래된 안 읽은 추천은 숨기고 
     ['2026-12-20', '글 4', false],
     ['2026-11-30', '글 2', true],
   ]);
-  assert.deepEqual(buildReading([], [], 14), { today: undefined, past: [] });
+  assert.deepEqual(buildReading([], []), { today: undefined, past: [] });
 });

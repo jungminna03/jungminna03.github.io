@@ -19,17 +19,19 @@ const SummarySchema = z.object({
   why: z.string().describe('이 사람이 읽으면 좋은 이유 한국어 한 문장. 가진 기술과 글의 내용을 잇는다'),
 });
 
+/** 다시 볼 글: 이해 안 됐다고 답한 뒤 다른 글을 after 편 이상 본 것 가운데 가장 오래된 것 */
+export const retryOf = (picks, after) => picks.findLast((p, i) => i >= after && p.understood === false);
+
 /**
- * 추천할 수 있는 글: 안 읽었고 추천한 적도 없는 글.
- * 다 떨어지면 추천했지만 아직 안 읽은 글 가운데 가장 오래전에 추천한 것.
+ * 새로 추천할 수 있는 글: 감상문도 없고 추천한 적도 없는 글.
+ * 다 떨어지면 추천했지만 이해됐다고 답하지 않은 글 가운데 가장 오래전에 추천한 것.
  */
 export function candidatesOf({ articles, picks, readKeys }) {
   const picked = new Set(picks.map((p) => articleKey(p.url)));
-  const unread = articles.filter((a) => !readKeys.has(articleKey(a.url)));
-  const fresh = unread.filter((a) => !picked.has(articleKey(a.url)));
+  const fresh = articles.filter((a) => !readKeys.has(articleKey(a.url)) && !picked.has(articleKey(a.url)));
   if (fresh.length) return fresh;
-  const oldest = picks.findLast((p) => !readKeys.has(articleKey(p.url)));
-  return oldest ? unread.filter((a) => articleKey(a.url) === articleKey(oldest.url)) : [];
+  const oldest = picks.findLast((p) => p.understood === false || (p.understood === undefined && !readKeys.has(articleKey(p.url))));
+  return oldest ? articles.filter((a) => articleKey(a.url) === articleKey(oldest.url)) : [];
 }
 
 export function buildChoicePrompt({ profile, skills, candidates, recent, sourceNames }) {

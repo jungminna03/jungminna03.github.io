@@ -13,6 +13,8 @@ export interface ReadingPick {
   summary: string;
   points: string[];
   why: string;
+  understood?: boolean; // 버튼으로 답한 것. 없으면 아직 답하지 않음
+  answered?: string; // 답한 날
 }
 
 export interface ReadingReview {
@@ -22,7 +24,7 @@ export interface ReadingReview {
   entry: CollectionEntry<'reading'>;
 }
 
-/** 추천은 scripts/reading/run.mjs 가 매일, 감상문은 src/content/reading/*.md 에 손으로 */
+/** 추천은 scripts/reading/run.mjs 가 오늘의 글에 답할 때마다, 감상문은 src/content/reading/*.md 에 손으로 */
 export async function getReading() {
   const reviews: ReadingReview[] = (await getCollection('reading')).map((entry) => ({
     url: entry.data.url,
@@ -30,7 +32,7 @@ export async function getReading() {
     title: entry.data.title,
     entry,
   }));
-  return buildReading(raw.picks as ReadingPick[], reviews, config.unreadDays);
+  return buildReading(raw.picks as ReadingPick[], reviews);
 }
 
 export const sourceName = (key: string) => config.sources.find((s) => s.key === key)?.name ?? key;

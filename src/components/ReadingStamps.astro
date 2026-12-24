@@ -1,0 +1,15 @@
+---
+// 기술 독서 글에 찍는 도장 — 버튼으로 답한 것과 감상문이 있는지
+import type { ReadingPick, ReadingReview } from '../lib/readingEntries';
+
+interface Props {
+  pick?: ReadingPick;
+  review?: ReadingReview;
+}
+
+const { pick, review } = Astro.props;
+---
+
+{pick?.understood === true && <span class="stamp good">이해됨</span>}
+{pick?.understood === false && <span class="stamp maybe">다시 보기</span>}
+{review && <span class="stamp good">읽음</span>}

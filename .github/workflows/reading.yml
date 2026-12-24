@@ -1,0 +1,68 @@
+name: Reading
+
+# 기술 독서의 '이해됐어요 · 이해 안 됐어요' 버튼이 여는 이슈 → 답을 적고 다음 글을 골라 요약 → 커밋 → 배포
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch: # 지금 글에 답했는데 다음 글을 못 골랐을 때 다시
+
+permissions:
+  contents: write # 추천 기록 커밋
+  actions: write # 배포 워크플로 실행
+  issues: write # 처리한 이슈 닫기
+
+concurrency:
+  group: reading
+  cancel-in-progress: false
+
+jobs:
+  next:
+    # 공개 저장소라 누구나 이슈를 열 수 있다. 주인이 연 것만 받는다
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[기술 독서]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # 다시 돌려도 최신 기록에서 시작한다
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: 답 적고 다음 글 고르기
+        id: reading
+        continue-on-error: true # 다음 글을 못 골라도 답은 커밋한다
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # 없으면 요약 없이 최신 글
+          ANSWER_TITLE: ${{ github.event.issue.title }}
+          ANSWER_BODY: ${{ github.event.issue.body }}
+        run: npm run reading
+
+      - name: 바뀐 기록 커밋 후 배포
+        run: |
+          git add src/data/reading.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 배포하지 않음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 기술 독서 다음 글"
+          git pull --rebase
+          git push
+          # GITHUB_TOKEN 으로 한 push 는 다른 워크플로를 실행하지 않으니 배포를 직접 실행한다
+          gh workflow run deploy.yml --ref main
+
+      - name: 이슈 닫기
+        if: steps.reading.outcome == 'success' && github.event_name == 'issues'
+        run: gh issue close ${{ github.event.issue.number }}
+
+      - name: 실패 알림
+        if: steps.reading.outcome == 'failure'
+        run: |
+          echo "::error::다음 글을 고르지 못했어요. 이 실행을 다시 돌리면(Re-run) 이어서 고릅니다."
+          exit 1

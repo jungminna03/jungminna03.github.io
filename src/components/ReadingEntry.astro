@@ -2,8 +2,9 @@
 // 기술 독서 글 하나 — 요약 · 원문 링크 · 감상문. '오늘의 글' 과 올라오는 종이가 함께 쓴다.
 import { render } from 'astro:content';
 import config from '../../config/reading.mjs';
+import ReadingStamps from './ReadingStamps.astro';
 import { sourceName, type ReadingPick, type ReadingReview } from '../lib/readingEntries';
-import { newReviewUrl } from '../lib/reading.mjs';
+import { ANSWERS, answerUrl, newReviewUrl } from '../lib/reading.mjs';
 import { formatDate } from '../lib/site';
 
 interface Props {
@@ -22,7 +23,7 @@ const Body = review && (await render(review.entry)).Content;
 <header class="post-head">
   <p class="meta">
     {pick && `${sourceName(pick.source)} · ${formatDate(pick.published)}`}
-    {review && <span class="stamp good">읽음</span>}
+    <ReadingStamps {pick} {review} />
   </p>
   <Heading>{pick?.titleKo ?? review?.title}</Heading>
   {pick && pick.titleKo !== pick.title && <p class="post-summary" lang="ja">{pick.title}</p>}
@@ -45,6 +46,19 @@ const Body = review && (await render(review.entry)).Content;
       <strong>추천 이유</strong>
       <p>{pick.why}</p>
     </aside>
+  )
+}
+{
+  pick && (
+    <p class="tech-links reading-links">
+      {[true, false]
+        .filter((understood) => understood !== pick.understood)
+        .map((understood) => (
+          <a class="px-btn" href={answerUrl(config.repo, pick, understood)} target="_blank" rel="noopener" data-answer>
+            {understood ? ANSWERS.yes : ANSWERS.no}
+          </a>
+        ))}
+    </p>
   )
 }
 <p class="tech-links reading-links">
