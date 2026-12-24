@@ -1,5 +1,7 @@
 ---
 // 책상 위 종이 여섯 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다.
+// 주소마다 자기 종이만 HTML 에 담는다 (여섯 장을 다 담으면 AI·검색 엔진이 앞부분만 읽고 잘린다).
+// 나머지 종이는 빈 채로 두고, 화면이 뜬 뒤 그 종이의 주소에서 가져와 채운다.
 // 자바스크립트가 없어도 탭·화살표가 각 종이 주소로 가는 링크라서 그대로 동작한다.
 import Sprite from './Sprite.astro';
 import DiaryPaper from './papers/DiaryPaper.astro';
@@ -53,36 +55,40 @@ const next = at(1);
 
     <div class="papers" data-papers>
       <section class="paper paper-diary" data-paper="diary" aria-label="기술 일기" hidden={active !== 'diary'}>
-        <DiaryPaper />
+        {active === 'diary' && <DiaryPaper />}
       </section>
       <section class="paper paper-portfolio" data-paper="portfolio" aria-label="포트폴리오" hidden={active !== 'portfolio'}>
-        <PortfolioPaper />
+        {active === 'portfolio' && <PortfolioPaper />}
       </section>
       <section class="paper paper-letter" data-paper="letter" aria-label="자소서" hidden={active !== 'letter'}>
-        <LetterPaper />
+        {active === 'letter' && <LetterPaper />}
       </section>
       <section class="paper paper-jobs" data-paper="jobs" aria-label="채용 추천" data-nosnippet hidden={active !== 'jobs'}>
-        <JobsPaper />
+        {active === 'jobs' && <JobsPaper />}
       </section>
       <section class="paper paper-trends" data-paper="trends" aria-label="트렌드 분석" hidden={active !== 'trends'}>
-        <nav class="subtabs" aria-label="트렌드 고르기">
-          {
-            views.map((v) => (
-              <a class="tab" href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === view ? 'page' : undefined}>
-                {v.label}
-              </a>
-            ))
-          }
-        </nav>
-        <div data-view-pane="game" hidden={view !== 'game'}>
-          <TrendsPaper />
-        </div>
-        <div data-view-pane="tech" hidden={view !== 'tech'}>
-          <TechPaper />
-        </div>
+        {
+          active === 'trends' && (
+            <>
+              <nav class="subtabs" aria-label="트렌드 고르기">
+                {views.map((v) => (
+                  <a class="tab" href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === view ? 'page' : undefined}>
+                    {v.label}
+                  </a>
+                ))}
+              </nav>
+              <div data-view-pane="game" hidden={view !== 'game'}>
+                {view === 'game' && <TrendsPaper />}
+              </div>
+              <div data-view-pane="tech" hidden={view !== 'tech'}>
+                {view === 'tech' && <TechPaper />}
+              </div>
+            </>
+          )
+        }
       </section>
       <section class="paper paper-reading" data-paper="reading" aria-label="기술 독서" hidden={active !== 'reading'}>
-        <ReadingPaper />
+        {active === 'reading' && <ReadingPaper />}
       </section>
     </div>
 
@@ -123,8 +129,41 @@ const next = at(1);
       nextLink.setAttribute('aria-label', `다음 종이: ${next.label}`);
     };
 
-    const show = (key: string, direction: 1 | -1) => {
+    // 비어 있는 종이(또는 트렌드 칸)를 그 주소의 페이지에서 가져와 채운다
+    const loading = new Map<HTMLElement, Promise<void>>();
+    const fill = (target: HTMLElement, href: string, selector: string) => {
+      if (target.childElementCount > 0) return Promise.resolve();
+      const pending = loading.get(target);
+      if (pending) return pending;
+      const job = (async () => {
+        const response = await fetch(href);
+        if (!response.ok) throw new Error(`${response.status} ${href}`);
+        const source = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector(selector);
+        if (!source?.childElementCount) throw new Error(`내용 없음: ${href}`);
+        target.replaceChildren(...Array.from(source.childNodes, (node) => document.importNode(node, true)));
+        // 가져온 <script> 는 저절로 돌지 않아서 새로 만들어 끼운다
+        for (const old of target.querySelectorAll('script')) {
+          const script = document.createElement('script');
+          for (const { name, value } of old.attributes) script.setAttribute(name, value);
+          script.textContent = old.textContent;
+          old.replaceWith(script);
+        }
+      })().finally(() => loading.delete(target));
+      loading.set(target, job);
+      return job;
+    };
+    const fillPaper = (key: string) => fill(papers.get(key)!, sections[indexOf(key)].href, `[data-paper="${key}"]`);
+
+    const show = async (key: string, direction: 1 | -1) => {
       if (busy || key === current) return;
+      busy = true;
+      try {
+        await fillPaper(key);
+      } catch {
+        location.href = sections[indexOf(key)].href; // 못 가져오면 그 주소로 바로 간다
+        return;
+      }
+      busy = false;
       const from = papers.get(current)!;
       const to = papers.get(key)!;
       current = key;
@@ -158,28 +197,39 @@ const next = at(1);
     const go = (offset: 1 | -1) => show(at(offset).key, offset);
 
     // 트렌드 분석 종이 안의 칸 (게임 트렌드 · 기술 트렌드)
-    const viewLinks = Array.from(stack.querySelectorAll<HTMLAnchorElement>('[data-view]'));
-    const panes = Array.from(stack.querySelectorAll<HTMLElement>('[data-view-pane]'));
-    for (const link of viewLinks) {
-      link.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        const key = link.dataset.view!;
-        for (const other of viewLinks) {
-          if (other === link) other.setAttribute('aria-current', 'page');
-          else other.removeAttribute('aria-current');
-        }
-        for (const pane of panes) pane.hidden = pane.dataset.viewPane !== key;
-        const section = sections[indexOf('trends')];
-        section.href = link.href;
-        section.title = link.dataset.title!;
-        if (current === 'trends') {
-          history.replaceState(null, '', section.href);
-          document.title = section.title;
-        }
-        sync();
-      });
-    }
+    // 종이가 나중에 채워지므로 종이에서 위임으로 받는다
+    const trends = papers.get('trends')!;
+    trends.addEventListener('click', async (event) => {
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('[data-view]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const key = link.dataset.view!;
+      const panes = Array.from(trends.querySelectorAll<HTMLElement>('[data-view-pane]'));
+      try {
+        await fill(panes.find((pane) => pane.dataset.viewPane === key)!, link.href, `[data-view-pane="${key}"]`);
+      } catch {
+        location.href = link.href;
+        return;
+      }
+      for (const other of trends.querySelectorAll('[data-view]')) {
+        if (other === link) other.setAttribute('aria-current', 'page');
+        else other.removeAttribute('aria-current');
+      }
+      for (const pane of panes) pane.hidden = pane.dataset.viewPane !== key;
+      const section = sections[indexOf('trends')];
+      section.href = link.href;
+      section.title = link.dataset.title!;
+      if (current === 'trends') {
+        history.replaceState(null, '', section.href);
+        document.title = section.title;
+      }
+      sync();
+    });
+
+    // 넘길 때 기다리지 않게 나머지 종이를 미리 채워 둔다
+    const fillRest = () => sections.forEach((s) => fillPaper(s.key).catch(() => {}));
+    if (document.readyState === 'complete') fillRest();
+    else addEventListener('load', fillRest, { once: true });
 
     prevLink.addEventListener('click', (event) => {
       event.preventDefault();

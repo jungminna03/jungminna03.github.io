@@ -28,6 +28,8 @@ const pageTitle = title ? `${title} · ${profile.siteTitle}` : profile.siteTitle
     <meta name="theme-color" content="#5e3d24" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={url('/llms.txt')} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <meta name="generator" content={Astro.generator} />
     <script is:inline>

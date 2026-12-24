@@ -448,6 +448,7 @@ code {
   padding: 10px 16px 8px;
   color: var(--ink);
   line-height: 1.65;
+  overflow-wrap: anywhere; /* 띄어쓰기 없는 일본어 문항 */
   cursor: pointer;
   list-style: none;
 }
@@ -509,6 +510,34 @@ code {
   .letter-body details[open] > :not(summary) {
     animation: none;
   }
+}
+
+/* 회사마다 접어 둔다. 회사 이름을 누르면 문항들이 펼쳐진다 */
+.letter-company > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.letter-company > summary::-webkit-details-marker {
+  display: none;
+}
+.letter-company > summary > .sec-title {
+  margin: 0;
+}
+.letter-company > summary::after {
+  content: '▼';
+  margin-left: auto;
+  margin-right: 16px;
+  color: var(--accent-text);
+  font-family: var(--pixel);
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+.letter-company[open] > summary::after {
+  transform: rotate(180deg);
 }
 
 /* 트렌드 분석 종이 안의 칸 고르기 (게임 트렌드 · 기술 트렌드) */

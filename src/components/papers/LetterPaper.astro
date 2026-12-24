@@ -30,12 +30,14 @@ const notes = await Promise.all(
     </div>
   ) : (
     letters.map(({ letter, Body }) => (
-      <article class="letter">
-        <h3 class="sec-title">{letter.data.title}</h3>
+      <details class="letter letter-company">
+        <summary>
+          <h3 class="sec-title">{letter.data.title}</h3>
+        </summary>
         <div class="prose letter-body">
           <Body />
         </div>
-      </article>
+      </details>
     ))
   )
 }
