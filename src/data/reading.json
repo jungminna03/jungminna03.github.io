@@ -1,5 +1,23 @@
 {
-  "picks": [],
+  "picks": [
+    {
+      "date": "2026-12-24",
+      "source": "cygames",
+      "title": "UniTask v2 – Unityのためのゼロアロケーションasync/awaitと非同期LINQ",
+      "url": "https://tech.cygames.co.jp/archives/3417/",
+      "published": "2020-06-04",
+      "titleKo": "UniTask v2 – Unity를 위한 제로 얼로케이션 async/await와 비동기 LINQ",
+      "summary": "Cygames의 Cy#가 UniTask를 전면 재작성한 v2를 소개하는 글이다. 표준 Task의 얼로케이션이 어디서 생기는지 AsyncStateMachine 구조로 분해하고, 커스텀 AsyncMethodBuilder와 오브젝트 풀로 이를 없앤 방법을 설명한다. PlayerLoop 기반 코루틴 대체, 비동기 LINQ, 외부 에셋 await 지원도 다룬다.",
+      "points": [
+        "표준 Task의 async/await는 최악의 경우 Task, 스테이트 머신 박싱, Runner, MoveNext 델리게이트까지 4가지 얼로케이션이 생기며, UniTask v2는 값 타입 UniTask와 전용 AsyncMethodBuilder, 오브젝트 풀로 이를 제거했다.",
+        "풀에 자동 반환되기 때문에 UniTask는 두 번 await할 수 없고, 이는 ValueTask와 같은 제약이다.",
+        "SynchronizationContext를 쓰지 않고 PlayerLoop의 14곳 중 복귀 위치를 직접 고르는 방식이며, 코루틴은 UniTask로 대체할 수 있고 수명 관리는 GetCancellationTokenOnDestroy와 CancellationToken으로 한다.",
+        "UniTaskAsyncEnumerable은 UniRx와 비슷하지만 Pull형 비동기 스트림이며, Channel, AsyncReactiveProperty도 제공하고 별도 어셈블리 UniTask.Linq로 분리했다.",
+        "AsyncOperation 계열의 await 지원을 await, WithCancellation, ToUniTask 3가지로 정리했고, DOTween과 Addressable도 기본 지원하며 UniTaskTracker로 사용 상태를 감시할 수 있다."
+      ],
+      "why": "Unity와 C#, UniTask, R3, MVVM으로 비동기 코드를 써 본 사람이라면 await 한 줄 뒤에서 스테이트 머신과 PlayerLoop가 어떻게 움직이는지 이 글로 확인할 수 있다."
+    }
+  ],
   "articles": [
     {
       "source": "qualiarts",
