@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { articleKey, buildReading, newReviewUrl, reviewFile } from '../../src/lib/reading.mjs';
 import { buildChoicePrompt, candidatesOf, chosenArticles } from './recommend.mjs';
-import { fetchNewArticles, parseBandaiNamco, parseCygames, parseQualiarts } from './sources.mjs';
+import { dropLineNumbers, fetchNewArticles, parseBandaiNamco, parseCygames, parseQualiarts } from './sources.mjs';
 
 const QA = 'https://technote.qualiarts.jp/article/';
 const article = (n, extra = {}) => ({ source: 'qualiarts', title: `글 ${n}`, url: `${QA}${n}`, date: '2026-01-01', ...extra });
@@ -35,6 +35,10 @@ test('parseCygames: 기술 글만, 번호로 주소를 만든다', () => {
   assert.deepEqual(parseCygames({ list }), [
     { title: 'UniTask v2', url: 'https://tech.cygames.co.jp/archives/3417/', date: '2020-06-04', chars: 2 },
   ]);
+});
+
+test('dropLineNumbers: 이어지는 줄 번호만 빼고 본문의 숫자는 둔다', () => {
+  assert.equal(dropLineNumbers('앞\n1\n2\n3\nvar x = 1;\n2020\n뒤 10\n'), '앞\nvar x = 1;\n2020\n뒤 10\n');
 });
 
 test('fetchNewArticles: 아는 글만 있는 페이지에서 멈추고 새 글만 돌려준다', async () => {

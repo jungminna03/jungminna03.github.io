@@ -81,9 +81,12 @@ export async function fetchNewArticles(key, known, loadPage = ADAPTERS[key].page
   return found;
 }
 
+/** 코드 블록 옆의 줄 번호(숫자만 있는 줄이 이어지는 곳)를 뺀다 */
+export const dropLineNumbers = (text) => text.replace(/^(?:\d+\n){2,}/gm, '');
+
 /** 글 본문을 평문으로 */
 export async function fetchBody({ source, url }) {
-  const text = htmlToText(ADAPTERS[source].body(await fetchText(url)));
+  const text = dropLineNumbers(htmlToText(ADAPTERS[source].body(await fetchText(url))));
   if (text.length < 200) throw new Error(`본문을 찾지 못했습니다 — ${url}`);
   return text;
 }
