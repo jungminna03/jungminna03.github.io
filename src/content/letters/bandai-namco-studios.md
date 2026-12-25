@@ -107,7 +107,7 @@ N:1 환경에서 프로그래머가 사양서대로만 수동적으로 구현하
 
 </details>
 
-<details 미완>
+<details>
 <summary>ご自身の創作物など公開できるものがありましたら、そのアップロード先URL（webサイト、Youtube等）を記載してください。</summary>
 
 ■ リリースしたゲーム
@@ -115,7 +115,7 @@ N:1 환경에서 프로그래머가 사양서대로만 수동적으로 구현하
 https://store.steampowered.com/app/2197840/EXTERMINATOR/
 ・Deadlands : idle defense（App Store）
 https://apps.apple.com/kr/app/deadlands-idle-defense/id6479624100
-・퐁퐁샷（Google Play / App Store）
+・ポンポンショット（퐁퐁샷 / Google Play・App Store）
 https://play.google.com/store/apps/details?id=com.firstorder.game
 https://apps.apple.com/kr/app/id6762454343
 
@@ -129,14 +129,14 @@ https://github.com/jungminna03/exe-unity-framework
 
 </details>
 
-<details 미완>
+<details>
 <summary>今まで学んだプログラミング言語のうち、得意とする言語を最大３つまで記載してください。</summary>
 
 C#, C++
 
 </details>
 
-<details 미완>
+<details>
 <summary>クラウドサービスやレンタルサーバー、PC等を用いて、ネットワークサービスやウェブアプリケーション等を作成または公開したことがありますか?</summary>
 
 はい
@@ -160,19 +160,31 @@ C#, C++
 TypeScript, Next.js, React, Tailwind CSS, InstantDB, Electron, Docker, 외부 LLM API(공지 요약), Discord 연동
 
 [고생한 점]
-① 운영 중인 DB의 이전: 처음에는 InstantDB의 클라우드를 썼지만 [이전한 이유] 때문에 연구실 서버로 옮겼습니다. HTTPS로 공개된 웹에서는 HTTP 서버로 통신할 수 없어 서버에도 HTTPS가 필요했습니다. 학교 방화벽을 고려해 별도 포트를 열지 않고, 기존 443 포트에 경로를 추가해 공개했습니다. 공지 40건은 ID를 유지한 채 옮겨 모든 필드가 일치하는지 대조했고, 접속 주소를 환경 변수로 분리해 문제가 생기면 기존 클라우드로 되돌릴 수 있게 했습니다.
+① 운영 중인 DB의 이전: 처음에는 InstantDB의 클라우드를 썼지만, 1월 1일부로 클라우드 서비스가 종료된다는 공지가 올라와 운영 중인 서비스를 유지하기 위해 연구실 서버로 옮겼습니다. HTTPS로 공개된 웹에서는 HTTP 서버로 통신할 수 없어 서버에도 HTTPS가 필요했습니다. 학교 방화벽을 고려해 별도 포트를 열지 않고, 기존 443 포트에 경로를 추가해 공개했습니다. 공지 40건은 ID를 유지한 채 옮겨 모든 필드가 일치하는지 대조했고, 접속 주소를 환경 변수로 분리해 문제가 생기면 기존 클라우드로 되돌릴 수 있게 했습니다.
 ② 켜져 있는 위젯의 업데이트: 새 버전을 배포해도 이미 켜져 있는 위젯은 옛 코드로 계속 동작했습니다. 위젯이 한 시간마다 서버의 버전을 확인하고, 자신과 다를 때만 새로고침하게 해 해결했습니다.
 
 2. 게임 에셋 이미지 생성 도구 (1인 개발, 연구실 내부 시험 중)
 
-연구실 GPU 서버의 ComfyUI를 Tailscale Funnel로 공개해 브라우저만으로 쓸 수 있게 했습니다. 첫 접속이 느린 문제는 파일 병렬 전송과 Caddy 압축으로 초기 다운로드를 29MB에서 7MB로 줄여, 5초 안팎으로 개선했습니다.
+[용도]
+학과 학생들에게 공개하는 것을 목표로, 연구실 GPU 서버의 ComfyUI를 브라우저만으로 사용해 게임 에셋 이미지를 생성할 수 있게 만든 웹 도구입니다.
+
+[구축 장소·구성]
+・생성 서버: 연구실 GPU 서버에 ComfyUI를 구축하고, Tailscale Funnel을 통해 외부에서 별도 클라이언트 설치 없이 브라우저로 접속할 수 있게 공개
+・프론트·프록시: 동시 사용 시 간섭을 막기 위해 오픈소스 프론트(OrangeUI)를 포크·한글화해 올리고, 앞단에 Caddy 프록시 서버를 배치. 후속 대화형 생성기는 Chainlit 화면과 SQLite 기록 저장으로 구성
+
+[사용 기술]
+Python, ComfyUI, OrangeUI, Chainlit, Caddy, Tailscale Funnel, SQLite, 외부 LLM API
+
+[고생한 점]
+① 초기 접속 지연 개선: 외부 공개 직후 첫 접속 시 ComfyUI 클라이언트 전체가 전송되어 로딩이 크게 지연되었습니다. 프록시 모드로 파일을 병렬 전송하고 앞단에 Caddy 압축을 적용해, 초기 다운로드를 29MB에서 7MB로 줄이고 첫 접속을 5초 안팎으로 개선했습니다.
+② 동시 사용 간섭 방지 및 터널 선정: ComfyUI 기본 화면을 그대로 열면 여러 사용자가 서로의 워크플로우를 건드려 저장이 충돌했습니다. 동시 작업을 지원하는 OrangeUI를 포크해 화풍·포맷별 워크플로우를 입력 폼으로 분리했고, 터널 역시 Tailscale Funnel·Cloudflare Tunnel·zrok을 비교해 접속자 측 별도 설치가 필요 없는 Funnel을 채택했습니다.
 
 </details>
 
-<details 미완>
+<details>
 <summary>語学について、母国語以外に得意な語学・資格がありましたら記載ください。（語学レベルは：ネイティブ、上級(ビジネス)、中級(日常会話)、初級(読み書き)といった形で記載ください)</summary>
 
-일본어 : 비지네스 N1
-영어 : 일상회화 외국인 인솔 및 안내 경험(알바, 통역병)
+일본어 : 상급(비즈니스) — JLPT N1
+영어 : 중급(일상회화) — 통역병 1년 7개월 근무, 국제행사 통번역 및 외국인 인솔·안내 아르바이트 경험
 
 </details>
