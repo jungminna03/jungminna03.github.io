@@ -152,7 +152,7 @@ C#, C++
 학생들이 공지를 잘 읽지 않는 문제를 풀기 위해, 복도 디스플레이와 실습실 PC 위젯에 공지를 실시간으로 띄우는 서비스를 만들었습니다. 관리자 페이지에서 공지를 올리면 새로고침 없이 모든 화면에 반영됩니다.
 
 [구축 장소·구성]
-・웹(디스플레이·위젯 화면·관리자 페이지): Vercel
+・웹(디스플레이·위젯 화면·관리자 페이지): Next.js로 만들어 Vercel로 배포·공개
 ・DB·실시간 동기화: 연구실 Ubuntu 서버에 Docker Compose로 InstantDB(PostgreSQL 포함)를 구축하고, Tailscale Funnel을 통해 HTTPS/WebSocket으로 공개
 ・PC 위젯: 웹 화면을 불러오는 Electron 앱. GitHub Actions로 빌드하고 GitHub Releases로 배포·자동 업데이트
 
