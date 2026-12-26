@@ -1,6 +1,23 @@
 {
   "picks": [
     {
+      "source": "qualiarts",
+      "title": "UnityにおけるC#のGC Allocation（ヒープメモリ確保）パターンの紹介",
+      "url": "https://technote.qualiarts.jp/article/22",
+      "published": "2021-07-01",
+      "titleKo": "Unity에서 C#의 GC Allocation(힙 메모리 할당) 패턴 소개",
+      "summary": "Unity 2020.3.4f1 환경에서 C# 코드가 GC Allocation을 일으키는 패턴을 Profiler로 확인하며 설명한 글이다. List 용량, 인터페이스 캐스트, 컴파일러 전개, Unity 고유 프로퍼티까지 다룬다.",
+      "points": [
+        "List<T>는 내부 배열이 부족하면 길이를 두 배로 늘려 다시 할당하므로, 생성자에서 용량을 지정하면 할당 양과 횟수를 줄일 수 있다.",
+        "List<T>를 IList로 캐스트해 foreach하면 구조체 열거자가 박싱되어 할당이 생기고, 배열은 for문 전개 최적화가 빠져 열거자 클래스가 생성된다.",
+        "로컬 변수를 쓰지 않는 람다는 인스턴스를 재사용하지만, 클로저는 사용할 때마다 인스턴스가 생성되어 할당이 일어난다.",
+        "yield return이나 await를 쓰는 메서드는 컴파일러가 상태를 가진 클래스로 바꾸기 때문에 호출할 때마다 할당이 생긴다.",
+        "UnityEngine.Object.name처럼 네이티브 코드에서 값을 가져오는 프로퍼티는 무해해 보여도 매번 할당이 일어난다."
+      ],
+      "why": "Unity와 C#으로 개발하며 UniTask나 R3 같은 비동기·리액티브 코드를 쓰는 사람이라면, 람다·await가 내부에서 어떤 할당을 만드는지 이해하는 데 이 글이 도움이 된다.",
+      "date": "2026-12-26"
+    },
+    {
       "date": "2026-12-24",
       "source": "cygames",
       "title": "UniTask v2 – Unityのためのゼロアロケーションasync/awaitと非同期LINQ",
@@ -15,10 +32,18 @@
         "UniTaskAsyncEnumerable은 UniRx와 비슷하지만 Pull형 비동기 스트림이며, Channel, AsyncReactiveProperty도 제공하고 별도 어셈블리 UniTask.Linq로 분리했다.",
         "AsyncOperation 계열의 await 지원을 await, WithCancellation, ToUniTask 3가지로 정리했고, DOTween과 Addressable도 기본 지원하며 UniTaskTracker로 사용 상태를 감시할 수 있다."
       ],
-      "why": "Unity와 C#, UniTask, R3, MVVM으로 비동기 코드를 써 본 사람이라면 await 한 줄 뒤에서 스테이트 머신과 PlayerLoop가 어떻게 움직이는지 이 글로 확인할 수 있다."
+      "why": "Unity와 C#, UniTask, R3, MVVM으로 비동기 코드를 써 본 사람이라면 await 한 줄 뒤에서 스테이트 머신과 PlayerLoop가 어떻게 움직이는지 이 글로 확인할 수 있다.",
+      "understood": false,
+      "answered": "2026-12-26"
     }
   ],
   "articles": [
+    {
+      "source": "qualiarts",
+      "title": "AI時代、変わらない「ものづくりの楽しさ」",
+      "url": "https://technote.qualiarts.jp/article/114",
+      "date": "2026-12-25"
+    },
     {
       "source": "qualiarts",
       "title": "全世界同時リリースを支えた『hololive Dreams（ホロライブドリームス）』のインフラ構成と負荷対策",
