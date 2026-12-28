@@ -1,4 +1,653 @@
 {
-  "picks": [],
-  "articles": []
+  "picks": [
+    {
+      "source": "gamemakers",
+      "title": "『アストロボット』のレベルデザイン「30の秘訣」！テンポのいいサブパス探索設計から丁度いい秘密の隠し方まで【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_08_22_114068/",
+      "published": "2025-08-22",
+      "titleKo": "『아스트로 봇』 레벨 디자인 \"30가지 비결\"! 템포 좋은 서브패스 탐색 설계부터 적당한 비밀 숨기기까지",
+      "summary": "CEDEC2025에서 Team ASOBI의 리드 디자이너 야토쿠 히로아키 씨가 『아스트로 봇』의 \"템포 좋게 즐기는 3D 레벨 디자인\"을 7개 블록 30개 항목으로 해설한 강연의 리포트다. 메인패스를 알기 쉽게 하는 지형과 배치, 튜토리얼과 카메라 조정, 비밀과 보상을 숨기는 법, 개발 방식에 대한 반성까지 실제 사례와 함께 다룬다.",
+      "points": [
+        "지형은 한눈에 알 수 있게 만든다. 점프가 필요한 높이를 분명히 하고 불필요한 장식을 줄이며, 같은 크기의 발판을 이어 놓거나 입구와 출구의 폭을 맞춰 깊이를 가늠하기 쉽게 한다.",
+        "이동 경로와 컨트롤러 조작을 상정해 배치한다. 적 사이 간격을 조작의 리듬에 맞추고, 중요한 오브젝트는 중앙에 둔다.",
+        "튜토리얼은 설명 없이 시행착오로 배우게 한다. 막힌 사람에게는 시간이 지나면 게임을 멈추지 않고 영상을 보여 주며, 조작할 수 없는 시간도 줄인다.",
+        "비밀에는 힌트를 붙이고 난이도에 강약을 준다. 서브패스는 메인패스보다 눈에 덜 띄게 하되 돌아오는 길도 즐겁게 만든다.",
+        "카메라는 조작 없이도 플레이하기 쉽도록 지형과 자동 설정으로 보완하고, 개발에서는 양보다 질을 중시하며 2주 단위로 만들고 리뷰를 반복한다."
+      ],
+      "why": "카메라 자동 조정이나 이동 경로에 맞춘 배치처럼 프로그래머가 구현하는 부분이 레벨 디자이너와 어떻게 맞물리는지 알 수 있어, 기획자와 협업할 때나 자기 게임의 조작감을 다듬을 때 기준이 된다.",
+      "date": "2026-12-29"
+    }
+  ],
+  "articles": [
+    {
+      "source": "gamemakers",
+      "title": "常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】",
+      "url": "https://gamemakers.jp/article/2026_12_25_153060/",
+      "date": "2026-12-25"
+    },
+    {
+      "source": "gamemakers",
+      "title": "NHKの科学番組「彗星大衝突 “地球最期の日”は来るのか」番組と共に進行するARGの意図と期待をスタッフにインタビュー",
+      "url": "https://gamemakers.jp/article/2026_12_25_155140/",
+      "date": "2026-12-25"
+    },
+    {
+      "source": "gamemakers",
+      "title": "オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】",
+      "url": "https://gamemakers.jp/article/2026_12_02_152567/",
+      "date": "2026-12-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「第四境界」総監督・元『ドラクエ』ディレクターの藤澤氏が語る、未開拓ジャンルの切り開き方。名前のない概念を自ら定義して世に送り出す【CEDEC+KYUSHU 2026】",
+      "url": "https://gamemakers.jp/article/2026_11_26_151530/",
+      "date": "2026-11-26"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】",
+      "url": "https://gamemakers.jp/article/2026_11_20_151270/",
+      "date": "2026-11-20"
+    },
+    {
+      "source": "gamemakers",
+      "title": "LINEの中と外での出来事が火星と少女を救う体験になる、ARG『#リリア謎』の開発・運用事例。プレイヤーの行動を想定した設計と各種機能を活用した実装を解説【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_11_10_148940/",
+      "date": "2026-11-10"
+    },
+    {
+      "source": "gamemakers",
+      "title": "MegaLights時代にライティングは何を考えるべき？膨大な動的ライトの有効活用TIPS【Unreal Fest Tokyo 2026】",
+      "url": "https://gamemakers.jp/article/2026_11_06_149634/",
+      "date": "2026-11-06"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『エアライダー』を60fpsに導いた最適化。バンダイナムコスタジオ内製エンジン「SOL-AVES」設計の裏側【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_11_06_149755/",
+      "date": "2026-11-06"
+    },
+    {
+      "source": "gamemakers",
+      "title": "エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法【Unreal Fest Tokyo 2026】",
+      "url": "https://gamemakers.jp/article/2026_11_05_149525/",
+      "date": "2026-11-05"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【インタビュー】モバイルグラフィックス最新事情2026──24時間ライティングからHLSL単体テストまで、サイバーエージェントに聞く“画作りの限界”の越え方",
+      "url": "https://gamemakers.jp/article/2026_11_02_148754/",
+      "date": "2026-11-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "AIによるPBRマテリアル付きメッシュ生成を実用水準へ。パーツごとの材質も正しく割り当てる新パイプラインをシリコンスタジオが提唱【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_10_30_149010/",
+      "date": "2026-10-30"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ダメージリアクションの極意を『鉄拳』モーションデザイナーが語る。重心の崩れやよろめき、姿勢を立て直す動きをバイオメカニクスの視点から分析【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_10_26_146064/",
+      "date": "2026-10-26"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『プラグマタ』テンプレな可愛さから「生きた感情」へ。モーションキャプチャーを駆使したフェイシャル制作とストランドヘアの実装【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_09_30_146106/",
+      "date": "2026-09-30"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ピクシブのお手軽3Dモデル制作ツールがゲームにも使えるって知ってる？開発チームに聞く「VRoid」の設計思想やゲーム導入事例【ゲームメーカーズ スクランブル2026】",
+      "url": "https://gamemakers.jp/article/2026_08_27_143702/",
+      "date": "2026-08-27"
+    },
+    {
+      "source": "gamemakers",
+      "title": "Live2Dってゲームでどう役立つ？サムザップ直伝の表現テクニックも明かされる講演の見どころをLive2D公式に聞いてみた【ゲームメーカーズ スクランブル2026】",
+      "url": "https://gamemakers.jp/article/2026_08_19_142623/",
+      "date": "2026-08-19"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「シャドバらしさ」と「革新性」が融合。『Shadowverse: Worlds Beyond』UIデザイン・アニメーション演出の設計思想【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_08_05_142673/",
+      "date": "2026-08-05"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ドンキーコング バナンザ』は、どこを壊しても美しい。破片の飛び方や断面の描写まで制御できた秘密とは【CEDEC2026】",
+      "url": "https://gamemakers.jp/article/2026_07_31_142312/",
+      "date": "2026-07-31"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『NINJA GAIDEN４』刺激的なゲーム背景をローコストで仕上げる技法。リソース管理の極意と内製ツール活用事例【GCC 2026】",
+      "url": "https://gamemakers.jp/article/2026_07_10_135240/",
+      "date": "2026-07-10"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『デススト2』精巧なフォトリアル世界をいかに実現したか。コジプロのアート・技術チーム責任者が明かす、理想の絵作りを達成したアプローチ【GCC 2026】",
+      "url": "https://gamemakers.jp/article/2026_06_05_137538/",
+      "date": "2026-06-05"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「どんなゲームか説明できない」、それでもいい。クリエイターの哲学が生んだ意欲作『Dreams of Another』のコンセプトを紐解く【簗瀬×神山のゲームデザインインタビュー #2】",
+      "url": "https://gamemakers.jp/article/2026_04_09_132883/",
+      "date": "2026-04-09"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【西川善司が語る“ゲームの仕組み” Vol.6】人型の3Dキャラクターを人間らしく動かすためには？近年のゲームで採用される“内骨格的な手法”を解説",
+      "url": "https://gamemakers.jp/article/2026_04_01_133251/",
+      "date": "2026-04-01"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『Monster Hunter Now』ゲームディレクターに聞く、機能「探索拠点」に込めた思いとは。モンハンらしさと位置情報ゲームならではの新たな魅力を両立させる",
+      "url": "https://gamemakers.jp/article/2026_03_06_132624/",
+      "date": "2026-03-06"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『鳴潮』UE4環境でLumen軸のレイトレーシングを実用化。描画負荷削減と開発基盤の安定化を兼ね備えた実装技法【Unreal Fest Tokyo 2025】",
+      "url": "https://gamemakers.jp/article/2026_01_26_129127/",
+      "date": "2026-01-26"
+    },
+    {
+      "source": "gamemakers",
+      "title": "3DCGライティングの基本原理を徹底解説。理想の明暗と色彩を描き出すノウハウや環境設定TIPSを、バンダイナムコスタジオTA陣が大公開【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_12_25_127044/",
+      "date": "2025-12-25"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『学園アイドルマスター』内製ツールで作った高品質3DCGアニメーション＆Unityの映像再生システム実装事例【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_11_07_119247/",
+      "date": "2025-11-07"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ソニー・ホンダによるUE活用の運転支援システムなど、自動車業界のUE採用事例を解説。エピック ゲームズ ジャパン主催「Build: Tokyo‘25 for Automotive」レポート",
+      "url": "https://gamemakers.jp/article/2025_10_20_115612/",
+      "date": "2025-10-20"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「ELDEN RING」シリーズの背景は直感に頼らずロジカルにレイアウト。制作の思考・修正過程を徹底解説！【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_09_02_116013/",
+      "date": "2025-09-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『アストロボット』のレベルデザイン「30の秘訣」！テンポのいいサブパス探索設計から丁度いい秘密の隠し方まで【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_08_22_114068/",
+      "date": "2025-08-22"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『まどマギ』原作アニメをセルルック調3DCGで完全再現。キャラクターの魅力を最大限引き出す『まどドラ』の必殺技演出【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_08_05_113664/",
+      "date": "2025-08-05"
+    },
+    {
+      "source": "gamemakers",
+      "title": "紙のカード本来の魅力とデジタル特有の表現を両立させる。『Pokémon TCG Pocket（ポケポケ）』カード表現の制作手法【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_08_04_113058/",
+      "date": "2025-08-04"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『モンスターハンター』シリーズ21年の歴史にシリーズ拡大の“仕掛け”あり。アクションやグローバル展開の転換点【CEDEC2025】",
+      "url": "https://gamemakers.jp/article/2025_08_04_113876/",
+      "date": "2025-08-04"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ヴァンサバ開発元poncleが即オファーした“キーボードアクション”『Berserk or Die』を徹底解剖！【Unity簗瀬×神山のゲームデザイン深堀りインタビュー】",
+      "url": "https://gamemakers.jp/article/2025_07_16_111093/",
+      "date": "2025-07-16"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ゲームづくりに天才的な発想は要らない。『ぷよぷよ』『はぁって言うゲーム』の米光氏に訊く“小さな思いつき”をヒット作に昇華する思考術",
+      "url": "https://gamemakers.jp/article/2025_07_15_110753/",
+      "date": "2025-07-15"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『アストロボット』の創造的なギミックのプロトタイプ制作は、ブレストから実装レビューまで2週間。チーム全員が“ゲームプレイに携わる”仕組みとは【GDC2025】",
+      "url": "https://gamemakers.jp/article/2025_05_23_104031/",
+      "date": "2025-05-23"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『VALORANT』のFPSにおけるアニメーションの極意。快適なプレイもクールな演出も、わずか数名のチームで作り上げる！【GDC2025】",
+      "url": "https://gamemakers.jp/article/2025_04_30_101205/",
+      "date": "2025-04-30"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『呪術廻戦 ファンパレ』Unityで高品質2Dアニメーションを実装。アニメライクなカットイン演出や、ADVに適したリアルタイム映像表現の制作フロー【サムザップテックナイトvol9】",
+      "url": "https://gamemakers.jp/article/2025_04_25_96303/",
+      "date": "2025-04-25"
+    },
+    {
+      "source": "gamemakers",
+      "title": "作画崩壊を防ぐには“違和感”を減らすべし。アニメ監督直伝「リアルで綺麗な映像作り」が学べる講演をレポート【サムザップテックナイトvol9】",
+      "url": "https://gamemakers.jp/article/2025_04_25_96345/",
+      "date": "2025-04-25"
+    },
+    {
+      "source": "gamemakers",
+      "title": "初音ミクと『Fit Boxing』がコラボ。公式イメージを守りつつ「スポーツするミク」を3Dで表現するためのモーキャプや衣装の工夫をレポート【GCC2025】",
+      "url": "https://gamemakers.jp/article/2025_04_23_99605/",
+      "date": "2025-04-23"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「雨が降り続ける街」をディテール豊かにアートに反映する秘訣。『超探偵事件簿 レインコード』の独自の世界観の作り方【GCC 2025】",
+      "url": "https://gamemakers.jp/article/2025_04_23_99909/",
+      "date": "2025-04-23"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「デビル メイ クライ」シリーズの神谷英樹氏・伊津野英昭氏による「シン・ディレクター対談」レポート。ディレクターが開発中に考えていること【GCC2025】",
+      "url": "https://gamemakers.jp/article/2025_04_18_99090/",
+      "date": "2025-04-18"
+    },
+    {
+      "source": "gamemakers",
+      "title": "レベルデザインでゲームを盛り上げる “体験”を作る。『#コンパス 戦闘摂理解析システム』を題材としたステージ制作ワークショップから見えた引き算の美学",
+      "url": "https://gamemakers.jp/article/2025_04_11_96941/",
+      "date": "2025-04-11"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【制作期間3年半】『Skyrim』『Fallout』開発者が教える、個人開発でオープンワールドゲーム『The Axis Unseen』を作る方法【GDC2025】",
+      "url": "https://gamemakers.jp/article/2025_04_09_97671/",
+      "date": "2025-04-09"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『鉄拳8』ド派手なライティング連発でも負荷は1フレーム以内。ハイクオリティ＆低負荷の両立を実現した秘策を、バンダイナムコスタジオが解説【UNREAL FEST 2024 TOKYO】",
+      "url": "https://gamemakers.jp/article/2025_04_02_86939/",
+      "date": "2025-04-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "Unity 6製の協力型強盗FPS『Den of Wolves』試遊レポート。『PAYDAY』生みの親ウルフ・アンダーソン氏にインタビューも実施",
+      "url": "https://gamemakers.jp/article/2025_04_02_96776/",
+      "date": "2025-04-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ゲーム業界でも注目を集める「USD」。ゲームアセットフローでの活用と、ハマりがちなポイントをバンダイナムコスタジオが解説【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2025_02_05_82481/",
+      "date": "2025-02-05"
+    },
+    {
+      "source": "gamemakers",
+      "title": "怪異蠢く街「九龍」をフォトリアルに描く『野狗子』カットシーン制作術。UEとMayaの連携を駆使したワークフロー【UNREAL FEST 2024 TOKYO】",
+      "url": "https://gamemakers.jp/article/2025_02_01_91557/",
+      "date": "2025-02-01"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2025_01_29_90729/",
+      "date": "2025-01-29"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ゼルダの伝説　ティアーズ オブ ザ キングダム』のスクラビルドは開発時に12万通りをチェック。「ムリでは？」の空気を分解する仕事術【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2025_01_08_89445/",
+      "date": "2025-01-08"
+    },
+    {
+      "source": "gamemakers",
+      "title": "UEでモーショングラフィックスを作成！「Motion Design」の導入から使い方、UE5.5の新機能までエピック ゲームズ ジャパン 向井 秀哉氏が解説した講演をレポート【UNREAL FEST 2024 TOKYO】",
+      "url": "https://gamemakers.jp/article/2024_12_18_87281/",
+      "date": "2024-12-18"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「風来のシレン」シリーズには2007年にゲーム実況用の機能が存在した。高難易度でも心が折れないコミュニティ機能の進化【CEDEC+KYUSHU 2024】",
+      "url": "https://gamemakers.jp/article/2024_12_12_86921/",
+      "date": "2024-12-12"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『Sky 星を紡ぐ子どもたち』他人に優しくなれるゲームデザインの作り方。プレイヤーの行動はどう決まるのか、代表 ジェノヴァ・チェン氏にメールインタビュー",
+      "url": "https://gamemakers.jp/article/2024_11_12_79307/",
+      "date": "2024-11-12"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【西川善司が語る“ゲームの仕組み” Vol.5】ポリゴンでモデリングされた3Dキャラクターを動かすための技術",
+      "url": "https://gamemakers.jp/article/2024_10_29_71613/",
+      "date": "2024-10-29"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『鉄拳8』全キャラクターの髪型から衣装、靴まで自由にカスタマイズ！量産のカギは“体格に合わせた変形”をランタイム側で行う独自の多重リグシステム【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_10_24_82421/",
+      "date": "2024-10-24"
+    },
+    {
+      "source": "gamemakers",
+      "title": "よく使うレベルデザイン用語を押さえて英語圏の情報もキャッチ！Intensity Graph、Blockout、POIsなど13用語を現役ゲームデザイナーが解説【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_10_18_82212/",
+      "date": "2024-10-18"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ストリートファイター6』CPUが人間のように戦う。プレイ状況によって失敗もする、各キャラらしい戦術で動くAIの作り方【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_09_25_78341/",
+      "date": "2024-09-25"
+    },
+    {
+      "source": "gamemakers",
+      "title": "恐る恐る設定をいじらずに済む、CG制作のための「カメラ講座」。フィルター効果や陥りやすい錯視など、アーティスト向けに光学現象からバンダイナムコスタジオが解説【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_09_22_77925/",
+      "date": "2024-09-22"
+    },
+    {
+      "source": "gamemakers",
+      "title": "内製エンジン製『GRANBLUE FANTASY: Relink』のシネマティクスでUnityを活用。没入感を支える技術と映像美のこだわりを反映できるワークフロー【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_09_09_78593/",
+      "date": "2024-09-09"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ゼルダの伝説 ティアーズ オブ ザ キングダム』地上から地底、空へ拡張された広大なハイラル世界を“途切れなくシームレス”に移動させるための技術【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_09_04_78145/",
+      "date": "2024-09-04"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ゼルダの伝説 ティアーズ オブ ザ キングダム』のトーレルーフ開発秘話。各セクションの独立した取り組みが重なり合い、新たな遊びが作られる任天堂流の開発プロセスに迫る【CEDEC2024】",
+      "url": "https://gamemakers.jp/article/2024_09_02_77641/",
+      "date": "2024-09-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『Sky 星を紡ぐ子どもたち』世界的ヒットとなった、言葉を介さず感情体験を重視したゲームのデザイン方法【thatgamecompany開発者インタビュー】",
+      "url": "https://gamemakers.jp/article/2024_08_08_73414/",
+      "date": "2024-08-08"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『呪術廻戦 ファンパレ』シナリオパート制作に迫る開発者インタビュー。Live2Dキャラクターの実在感を高める3Dライティングと作品愛あふれるワークフロー【CAGC2024】",
+      "url": "https://gamemakers.jp/article/2024_07_03_66497/",
+      "date": "2024-07-03"
+    },
+    {
+      "source": "gamemakers",
+      "title": "Epic Gamesが開発中のプログラミング言語「Verse」って知ってる？編集部員が感じる2つの特徴「ロールバック」「非同期処理」などを解説",
+      "url": "https://gamemakers.jp/article/2024_06_12_70508/",
+      "date": "2024-06-12"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『プロセカ』3周年で行った200画面以上のUIリニューアルを振り返る開発者インタビュー。運営との並行作業、見えない工数、そして発足した“UIの夢を追う会”【CAGC2024】",
+      "url": "https://gamemakers.jp/article/2024_05_09_65192/",
+      "date": "2024-05-09"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【自作ゲームのPV制作 お悩み相談会】編集部員が作ったPVに対してプロが実践フィードバック！動画編集のコツが分かる座談会の様子をお届け（Mr.GAMEHIT監修）",
+      "url": "https://gamemakers.jp/article/2024_04_24_66125/",
+      "date": "2024-04-24"
+    },
+    {
+      "source": "gamemakers",
+      "title": "AIはイテレーションを回すために活用すべし！中割りの生成やリアルなエフェクトのアニメ調変換など、エフェクト制作へのAI活用を模索したR&Dの苦労と展望をインタビュー【CAGC2024】",
+      "url": "https://gamemakers.jp/article/2024_04_16_64921/",
+      "date": "2024-04-16"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ゲームづくりに役立つ無料&商用利用可能な素材サイトまとめ。3Dモデルやサウンド、フォントなどを一気に揃えよう",
+      "url": "https://gamemakers.jp/article/2024_01_26_59516/",
+      "date": "2024-01-26"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ARMORED CORE VI』は何をコアと見据えてリブートしたのか。ポジショニングから見る、ゲーム開発とマーケティングの密接な関係【CEDEC+KYUSHU 2023】",
+      "url": "https://gamemakers.jp/article/2023_12_26_57699/",
+      "date": "2023-12-26"
+    },
+    {
+      "source": "gamemakers",
+      "title": "CC2が語る“魅力的なゲームエフェクトの作り方”ーー新入社員の研修をベースにしたエフェクト制作の基礎を解説【CEDEC+KYUSHU 2023】",
+      "url": "https://gamemakers.jp/article/2023_12_19_57404/",
+      "date": "2023-12-19"
+    },
+    {
+      "source": "gamemakers",
+      "title": "会話に想像や矛盾を埋め込むゲームデザインとは。じゃんきち氏が語る、個人に向けたマーダーミステリー作りのススメ【CEDEC+KYUSHU 2023】",
+      "url": "https://gamemakers.jp/article/2023_12_14_56810/",
+      "date": "2023-12-15"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『FINAL FANTASY XVI』キャラクターリグのワークフローを大公開！人間と召喚獣で同じフェイシャルリグを共有する手法から、揺れもの調整に使われた3つのアプローチまで【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_12_12_57060/",
+      "date": "2023-12-12"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ノーヒントで推理を行う『Scene Investigators』はなぜゲームとして成立するのか？実際に編集長がプレイ＆推理してみた",
+      "url": "https://gamemakers.jp/article/2023_12_11_56340/",
+      "date": "2023-12-11"
+    },
+    {
+      "source": "gamemakers",
+      "title": "物語進行のないトゥルークライムファン向け「捜査ゲーム」は、隠された背景がナラティブに繋がる――事件解決後も楽しめる『Scene Investigators』開発者インタビュー",
+      "url": "https://gamemakers.jp/article/2023_12_11_56369/",
+      "date": "2023-12-11"
+    },
+    {
+      "source": "gamemakers",
+      "title": "バンダイナムコスタジオが主催する「GYAAR Studioインディーゲームコンテスト」はクリエイターの目にどう映るか。支援総額1億円だけではない、開発者コミュニティとしての魅力を紐解く",
+      "url": "https://gamemakers.jp/article/2023_11_24_55542/",
+      "date": "2023-11-24"
+    },
+    {
+      "source": "gamemakers",
+      "title": "どこでも“その場で”即バトル。『ストリートファイター6』ワールドツアーで実現した、自由探索型3Dマップから2D格ゲーへシームレスに移行するシステム&レベルデザイン【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_10_19_50216/",
+      "date": "2023-10-19"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ファイナルファンタジーXVI』のキャラクターモデル制作手法を解説。PS5上で快適に動く軽量さを保ちつつ、カットシーンで映えるディテールをどう生み出すか【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_10_17_52272/",
+      "date": "2023-10-17"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【西川善司が語る“ゲームの仕組み” Vol.4】実際のゲームの「当たり判定」はカプセル剤で出来ていた！？",
+      "url": "https://gamemakers.jp/article/2023_10_16_47881/",
+      "date": "2023-10-16"
+    },
+    {
+      "source": "gamemakers",
+      "title": "バトルの難易度を自分好みにカスタマイズ。ライト層もヘビー層も楽しめる『FINAL FANTASY XVI』戦闘アクション開発手法をバトルディレクターが解説【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_10_11_48669/",
+      "date": "2023-10-11"
+    },
+    {
+      "source": "gamemakers",
+      "title": "盛り上がるゲーム＝プレイヤーの“声”が出るゲーム！最大8名の協力型アクションパズル『PICO PARK』が白熱する19個の理由【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_09_15_49949/",
+      "date": "2023-09-15"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「乾坤一擲ジャストパリィ！」大会のような熱量と格闘ゲームの面白さを伝える『ストリートファイター6』自動実況システムの作り方【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_09_13_48788/",
+      "date": "2023-09-13"
+    },
+    {
+      "source": "gamemakers",
+      "title": "AEの操作感でUIアニメーションが作れるUnity用ツールを独自開発。UIデザイナーとエンジニアのコミュニケーションコストを減らす内製ツールに求められた5つの要件とは【CEDEC2023】",
+      "url": "https://gamemakers.jp/article/2023_09_06_48727/",
+      "date": "2023-09-06"
+    },
+    {
+      "source": "gamemakers",
+      "title": "協力型シューター『グリッチバスターズ：スタックオンユー』の要は「連携の可視化」。2つの連携アクションを生み出した意図をディレクターに聞く",
+      "url": "https://gamemakers.jp/article/2023_08_18_47287/",
+      "date": "2023-08-30"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「ななしいんく」らしさを表現するライブステージの作り方。「NANASHI Sing up vol.1-Sparkle-」のコンセプトワークやライティング手法など“バーチャルライブ制作の裏側”を徹底解剖！",
+      "url": "https://gamemakers.jp/article/2023_08_03_46691/",
+      "date": "2023-08-03"
+    },
+    {
+      "source": "gamemakers",
+      "title": "3Dキャラクターのルックを向上させる！ななしいんくのバーチャルライブにも使われた「VRM4U」開発者が語る、UEで映えるキャラクターセットアップ手法",
+      "url": "https://gamemakers.jp/article/2023_07_28_46167/",
+      "date": "2023-07-28"
+    },
+    {
+      "source": "gamemakers",
+      "title": "空想企画会議――漫画家・真島ヒロ先生編。俺の考えた最強のゲームが“企画書”になる！",
+      "url": "https://gamemakers.jp/article/2023_07_13_42114/",
+      "date": "2023-07-13"
+    },
+    {
+      "source": "gamemakers",
+      "title": "分かりやすいから“裏切れる”。『ライブアライブ』時田貴司氏が語る、チームの熱量を高めるディレクション・プロデュース術",
+      "url": "https://gamemakers.jp/article/2023_05_09_38092/",
+      "date": "2023-05-10"
+    },
+    {
+      "source": "gamemakers",
+      "title": "小学生からゲーム制作、6回目のぷちコン参加で『UE5ぷちコン 映像編4th』最優秀賞！UE歴2年の大学1年生が描く「勝負」の世界",
+      "url": "https://gamemakers.jp/article/2023_03_02_32737/",
+      "date": "2023-03-02"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「MMOエンドコンテンツの死闘をもう一度楽しみたい！」――48時間でプロトタイプを開発した『TrinityS』ブラッシュアップの歴史と今後のロードマップ",
+      "url": "https://gamemakers.jp/article/2022_12_12_25014/",
+      "date": "2022-12-12"
+    },
+    {
+      "source": "gamemakers",
+      "title": "モデラーとしてコンセプトアートと徹底的に向き合う『ELDEN RING』におけるキャラクターモデルへのアプローチ【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_11_30_24330/",
+      "date": "2022-11-30"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『ヘブンバーンズレッド』のゲームデザイン――ADV、フィールド、バトルパートの全てにおいて「切なさ」を演出【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_11_09_22569/",
+      "date": "2022-11-09"
+    },
+    {
+      "source": "gamemakers",
+      "title": "「インタラクションによって奇跡が起こる確率を高める」。米光一成氏が語る”ゲームの面白さ”の判断基準と、今日から試せる発想の転換法【米光氏インタビュー後編】",
+      "url": "https://gamemakers.jp/article/2022_10_28_22101/",
+      "date": "2022-10-28"
+    },
+    {
+      "source": "gamemakers",
+      "title": "デジタルもアナログも、遊びのコアは変わらない――「ぷよぷよ」や「バロック」を生み出した米光一成氏がボードゲームを作る理由【米光氏インタビュー前編】",
+      "url": "https://gamemakers.jp/article/2022_10_27_22090/",
+      "date": "2022-10-27"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ゲームプランナーに必要なスキルセットを可視化する――トイロジックのプランナー研修から見る”ゲームデザイン”の教え方【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_10_20_17929/",
+      "date": "2022-10-20"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ダークファンタジーの空気感を描く、『ELDEN RING』の大気表現【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_10_04_20087/",
+      "date": "2022-10-14"
+    },
+    {
+      "source": "gamemakers",
+      "title": "UE4におけるUI最適化のコツが盛りだくさん。UIアーティストからテクニカルアーティストへの転身奮闘記【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_09_30_15738/",
+      "date": "2022-09-30"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『Ghostwire: Tokyo』のリアルなアニメーション表現を生み出す4つのプロシージャルアニメーション手法【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_09_06_16709/",
+      "date": "2022-09-06"
+    },
+    {
+      "source": "gamemakers",
+      "title": "『レッツプレイ！オインクゲームズ』のUIを徹底解剖。アナログゲームのデジタル化で失われた心理的要素と解決策、そして辿り着いた”デジタルならでは”の面白さ【CEDEC2022】",
+      "url": "https://gamemakers.jp/article/2022_08_26_15496/",
+      "date": "2022-08-26"
+    },
+    {
+      "source": "gamemakers",
+      "title": "描いた絵が惑星を歩き回る！AIをフル活用した賑やかな箱庭型シミュレーション『TOY FORMING』の裏側に潜む高度な技術力【BitSummit X-Roads】",
+      "url": "https://gamemakers.jp/article/2022_08_07_13909/",
+      "date": "2022-08-07"
+    },
+    {
+      "source": "gamemakers",
+      "title": "ゲームを面白くするために必要なゲームデザインはどう学ぶ？ゲームを形作る”部品”の実例とその効果をGameDesignLab 濱村 崇氏が語る",
+      "url": "https://gamemakers.jp/article/2022_07_13_11507/",
+      "date": "2022-07-14"
+    },
+    {
+      "source": "gamemakers",
+      "title": "制作期間1ヶ月で第17回UE4ぷちコン最優秀賞を獲得した『妖刀コントロール』制作の舞台裏ー購入アセットをフル活用して作り出したカジュアルゲームの「気持ちよさ」",
+      "url": "https://gamemakers.jp/article/2022_07_12_8359/",
+      "date": "2022-07-12"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【6月の無料アセット紹介】工事現場の環境アセット「[SCANS] Construction Site: Loader」紹介とUnreal Engine 5への導入方法を解説",
+      "url": "https://gamemakers.jp/article/2022_06_28_7850/",
+      "date": "2022-06-28"
+    },
+    {
+      "source": "gamemakers",
+      "title": "【西川善司が語る“ゲームの仕組み” Vol.1】3Dゲームグラフィックスの基礎となる”カメラの概念”をイラスト付きで解説",
+      "url": "https://gamemakers.jp/article/2022_06_27_7437/",
+      "date": "2022-06-27"
+    },
+    {
+      "source": "gamemakers",
+      "title": "目黒将司氏渾身の『Guns Undarkness』制作工程を紐解く――音楽もシナリオも3DCGも、全て一人で行う目黒氏流クリエイティブの思考プロセス【後編】",
+      "url": "https://gamemakers.jp/article/2022_05_18_2833/",
+      "date": "2022-05-18"
+    },
+    {
+      "source": "gamemakers",
+      "title": "目黒将司氏渾身の『Guns Undarkness』ゲーム内容と企画意図について聞く――“ハンドシグナル”がつなぐフィールドとバトル、研ぎ澄まされたただ1つのコンセプトとは【前編】",
+      "url": "https://gamemakers.jp/article/2022_05_17_2062/",
+      "date": "2022-05-17"
+    },
+    {
+      "source": "gamemakers",
+      "title": "奇跡の大ヒットを記録した「天穂のサクナヒメ」バトルアクションの設計思想とコンセプトをなる氏本人に聞く【後編】",
+      "url": "https://gamemakers.jp/article/2022_05_11_2382/",
+      "date": "2022-05-11"
+    },
+    {
+      "source": "gamemakers",
+      "title": "えーでるわいすが生み出す珠玉のアクションのルーツを探る――なる氏が語る3D格闘ゲームとSTGの文脈を色濃く受け継いだフリージア、そしてサクナヒメに至るまで【前編】",
+      "url": "https://gamemakers.jp/article/2022_05_10_1883/",
+      "date": "2022-05-10"
+    }
+  ]
 }
