@@ -11,6 +11,7 @@
 | 취업 › 포트폴리오 (`/portfolio/`) | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
 | 취업 › 자소서 (`/cover-letter/`) | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
 | 취업 › 채용 추천 (`/jobs/`) | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
+| 취업 › 이력서 (`/resume/`) | 워드 · PDF 양식을 놓으면 AI 가 빈칸을 찾아 채운다. 고쳐서 같은 양식 그대로 내려받기 | 프로필 · 포폴 · 자소서 + 브라우저에만 저장하는 내 정보 |
 | 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (`새로 분석하기` 돋보기를 누를 때) |
 | 트렌드 분석 › 기술 트렌드 (`/tech/`) | 오늘의 GitHub 트렌딩 저장소와 AI 논문 카드 | `src/data/technews.json` (매일) |
 
@@ -128,6 +129,17 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
   회사 추가: 채용 페이지 주소의 ID 를 `companies` 에 넣는다 (`boards.greenhouse.io/<id>` 등).
 - 필터: `locations` (기본은 일본 지명), `roles` (개발·기술직 + 인턴/신졸), `exclude`. 해외 전체를 보려면 `locations: []`.
 
+## 이력서
+
+1. **내 정보** 를 펼쳐 생년월일 · 주소 · 증명사진 같은 값과 Claude API 키를 한 번 적는다. 공개 저장소에 둘 수 없는 값이라 이 브라우저(localStorage)에만 남는다. 다른 컴퓨터에서는 다시 적는다.
+2. **양식 넣기** (끌어다 놓아도 된다) → 잉크병 **채우기** → 칸마다 `채움` · `초안` · `비어 있음` 도장을 보고 고친다 → 봉투 **내려받기**.
+
+- API 키는 [Console](https://platform.claude.com/) 에서 이력서용으로 따로 만들고 한도를 걸어 둔다. 이 페이지에서 `api.anthropic.com` 으로 바로 보내는 데만 쓴다.
+- AI 에 보내는 것: 양식의 글(PDF 는 쪽 그림도), 이미 공개된 프로필 · 포폴 · 자소서 (`/resume-facts.json`), 파일 이름. 내 정보는 보내지 않는다. AI 는 `{birth.y}年` 같은 자리표시만 쓰고 실제 값은 브라우저에서 넣는다 (`src/lib/resume/mine.mjs`). 양식에 이미 적혀 있던 글은 그대로 가니 빈 양식을 넣는다.
+- 자료에 없는 것(취미, 좋아하는 게임 등)은 지어내지 않고 비워 둔다. 새로 쓴 글에는 `초안` 도장이 찍힌다.
+- 워드는 칸의 글만 바꾸고 글꼴 · 표는 그대로 둔다. 입력칸이 있는 PDF 는 거기에 적고, 없으면 그려진 표와 밑줄을 찾아 글을 얹는다. 얹은 글은 미리보기에서 잡아끌어 옮긴다. 칸이나 밑줄이 없는 자리(`年 月 日現在` 등)는 채우지 못한다.
+- `.doc` · `.hwp` 는 `.docx` 나 PDF 로 저장해서 넣는다.
+
 ## 게임 트렌드
 
 설정: [`config/trends.mjs`](config/trends.mjs) — 기간(기본 30일), 분석할 장르 태그, 추정 매출 계수, AI 모델 (`claude-opus-5-6`).
@@ -194,6 +206,7 @@ shelf: design      # 기획/그래픽 독서일 때만
   - 대작 출시·평가 조사: 약 $5.4 (웹 검색 최대 15회 + 빈칸 채우기, 입력 약 121만 · 출력 2.9만 토큰). 웹 검색은 $10 / 1,000회
   - 개선사항이 원하는 그래프: 약 $1 (웹 검색 최대 6회). 그래프를 원하지 않으면 거의 0
 - 기술 독서 · 기획/그래픽 독서: 답할 때마다(다시 보는 글은 0), Sonnet 5.5 — 글 고르기(제목 약 250개)와 요약 두 번 호출, 한 번에 약 $0.07. 첫 실행(2026-12-24)은 입력 3.2만 · 출력 0.1만 토큰이었다
+- 이력서 채우기: 한 번에 약 $0.2~0.4, Opus 5.6 ($4 / $20) — 입력 약 3만 토큰으로 어림한 값이고 내 API 키로 나간다
 - `npm run export` 1회: 일기 양에 따라 $0.2~1
 
 실제 사용량은 Actions 로그의 `[AI] … 입력 / 출력 토큰` 줄에서 확인할 수 있다.
@@ -204,8 +217,9 @@ shelf: design      # 기획/그래픽 독서일 때만
 
 - 제목·이름표: [Galmuri11](https://github.com/quiple/galmuri) (픽셀 폰트, SIL OFL — `src/assets/fonts/Galmuri-OFL.md`), 본문: 마비노기 클래식체
 - 나무 책상 · 벽 · 종이 결 · 목장갑 커서: `src/assets/desk/*.png`. 선반의 물건과 도구는 `src/lib/sprites.ts` 의 글자 그림
+- 이력서 PDF 에 적는 글꼴: [IBM Plex Sans JP · KR](https://github.com/IBM/plex) (SIL OFL — `public/fonts/IBMPlexSans-OFL.txt`). 쓴 글자만 PDF 에 담는다
 - 소품·아이콘: [`src/lib/sprites.ts`](src/lib/sprites.ts) 에 글자 격자로 그린 픽셀 아트 (`Sprite.astro` 가 SVG 로 그림)
-- 종이 넘기기: 6프레임으로 끊어지는 레트로 애니메이션 (OS 의 '동작 줄이기' 설정이면 꺼짐)
+- 움직임: `src/lib/bench.ts` (OS 의 '동작 줄이기' 설정이면 꺼짐)
 
 ## 명령어
 
@@ -238,8 +252,9 @@ src/
   data/reading*.json       독서 추천 기록 · 답 + 글 목록 (답할 때마다 생성). -design 이 기획/그래픽
   components/PaperStack    선반 + 종이 뭉치 네 개 + 견출지로 고르는 칸
   lib/bench.ts · hand.ts   종이의 움직임(떨어뜨리기 · 넘기기 · 뽑기) · 손(끌기 · 잉크 · 도장)
+  lib/resume/              이력서: 워드(docx) · PDF(pdf · layout) 칸 찾기와 채우기, AI 에게 묻기(ask), 내 정보(mine), 화면(desk)
   styles/bench.css         선반 · 뭉치 · 서류철 · 도구 (종이에 적힌 내용은 global.css)
-  components/papers/       게시판(블로그 · 알고리즘) · 독서 · 포트폴리오 · 자소서 · 채용 추천 · 게임 트렌드 · 기술 트렌드
+  components/papers/       게시판(블로그 · 알고리즘) · 독서 · 포트폴리오 · 자소서 · 채용 추천 · 이력서 · 게임 트렌드 · 기술 트렌드
   layouts/Desk.astro       공방 (벽 · 명패 · 소품)
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천
@@ -247,6 +262,7 @@ scripts/
   reading/                 기술 블로그 글 목록 · 추천 · 요약
   projects/                기술 노트 → 프로젝트 포폴 (AI)
   export/                  포트폴리오 · 자소서
+  resume/                  이력서 테스트
   lib/                     Claude 호출, 일기 읽기, RSS, 유틸
 .github/workflows/
   deploy.yml               push 하면 배포

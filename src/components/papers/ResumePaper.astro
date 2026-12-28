@@ -1,0 +1,76 @@
+---
+// 이력서 — 워드 · PDF 양식을 놓으면 칸을 찾아 채운다. 모두 브라우저에서 하고, 파일은 어디에도 올리지 않는다.
+// AI 에는 양식의 글(PDF 는 쪽 그림도)과 공개된 자료만 보내고, 내 정보는 자리표시로만 오간다 (lib/resume)
+import Sprite from '../Sprite.astro';
+import { MINE } from '../../lib/resume/mine.mjs';
+import { url } from '../../lib/site';
+---
+
+<div class="resume" data-resume data-facts={url('/resume-facts.json')} data-pdfjs={url('/pdfjs/')} data-fonts={url('/fonts/')}>
+  <header class="paper-head">
+    <Sprite name="quill" scale={3} />
+    <div>
+      <h2>이력서</h2>
+    </div>
+  </header>
+
+  <div class="tools">
+    <div class="tool-rail">
+      <label class="tool">
+        <input class="sr-only" type="file" accept=".docx,.pdf" data-form-file />
+        <span class="tool-thing"><Sprite name="page" scale={5} /></span>
+        <span class="tool-name">양식 넣기</span>
+      </label>
+      <button class="tool tool-ink" type="button" data-fill hidden>
+        <span class="tool-thing">
+          <Sprite name="quill" scale={5} class="tool-quill" />
+          <Sprite name="ink" scale={5} />
+        </span>
+        <span class="tool-name" data-fill-label>채우기</span>
+      </button>
+      <button class="tool" type="button" data-save hidden>
+        <span class="tool-thing"><Sprite name="letter" scale={5} /></span>
+        <span class="tool-name">내려받기</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="form-bed" data-bed><span data-form-name>워드 · PDF</span></p>
+  <p class="form-trouble" role="alert" data-trouble hidden></p>
+
+  <details class="letter-company mine" data-mine>
+    <summary>
+      <h3 class="sec-title">내 정보</h3>
+      <span class="meta">이 브라우저에만 저장</span>
+    </summary>
+    <div class="letter-body mine-fields">
+      {
+        MINE.map((field) =>
+          field.type === 'photo' ? (
+            <label class="mine-photo">
+              {field.label}
+              <input class="sr-only" type="file" accept="image/*" data-photo />
+              <span class="mine-frame" data-photo-frame />
+            </label>
+          ) : (
+            <label class:list={[field.type === 'lines' && 'mine-wide']}>
+              {field.label}
+              {field.type === 'lines' ? <textarea rows="1" data-my={field.key} /> : <input type={field.type ?? 'text'} autocomplete="off" data-my={field.key} />}
+            </label>
+          ),
+        )
+      }
+      <label class="mine-wide">
+        Claude API 키
+        <input type="password" autocomplete="off" spellcheck="false" data-key />
+      </label>
+    </div>
+  </details>
+
+  <ol class="blanks" data-blanks></ol>
+  <div class="form-pages" data-pages></div>
+</div>
+
+<script>
+  import '../../lib/resume/desk';
+</script>

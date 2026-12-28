@@ -10,6 +10,7 @@ import JobsPaper from './papers/JobsPaper.astro';
 import LetterPaper from './papers/LetterPaper.astro';
 import PortfolioPaper from './papers/PortfolioPaper.astro';
 import ReadingPaper from './papers/ReadingPaper.astro';
+import ResumePaper from './papers/ResumePaper.astro';
 import TechPaper from './papers/TechPaper.astro';
 import TrendsPaper from './papers/TrendsPaper.astro';
 import profile from '../../config/profile.mjs';
@@ -87,6 +88,7 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
                       {v.key === 'portfolio' && <PortfolioPaper />}
                       {v.key === 'letter' && <LetterPaper />}
                       {v.key === 'jobs' && <JobsPaper />}
+                      {v.key === 'resume' && <ResumePaper />}
                       {v.key === 'game' && <TrendsPaper />}
                       {v.key === 'tech' && <TechPaper />}
                     </>

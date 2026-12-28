@@ -985,6 +985,170 @@ button {
   rotate: -2deg;
   box-shadow: 0 0 0 2px var(--ink), 0 6px 0 0 #e6d3a6, 0 8px 0 0 var(--rim), 4px 14px 0 2px rgb(59 36 24 / 0.18);
 }
+/* 이력서: 양식을 놓는 자리. 놓기 전에는 연필로 그은 자국만 있다 */
+.form-bed {
+  display: grid;
+  place-items: center;
+  min-height: 132px;
+  margin: 0 0 30px;
+  padding: 18px;
+  color: var(--faint);
+  font-family: var(--pixel);
+  background:
+    repeating-linear-gradient(90deg, var(--faint) 0 12px, transparent 12px 20px) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--faint) 0 12px, transparent 12px 20px) 0 100% / 100% 2px no-repeat,
+    repeating-linear-gradient(0deg, var(--faint) 0 12px, transparent 12px 20px) 0 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--faint) 0 12px, transparent 12px 20px) 100% 0 / 2px 100% no-repeat;
+  cursor: var(--hand);
+}
+.form-bed.is-over {
+  background-color: var(--paper-2);
+}
+.form-bed.is-laid > span {
+  position: relative;
+  max-width: 100%;
+  padding: 30px 26px 24px;
+  background: #fffaf0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  rotate: -1.2deg;
+  box-shadow: 0 0 0 2px var(--rim), 5px 7px 0 1px rgb(59 36 24 / 0.2);
+}
+.form-bed.is-laid > span::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 20px;
+  background: linear-gradient(#5b5b6b 0 6px, #2b2b36 6px);
+  box-shadow: 0 0 0 2px #17171f;
+}
+.form-trouble {
+  margin: -8px 0 26px;
+  color: var(--bad);
+  font-family: var(--pixel);
+}
+.mine > summary > .meta {
+  margin: 0 auto 0 14px;
+}
+.mine-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 26px;
+}
+.mine-fields label {
+  color: var(--faint);
+  font-size: 14px;
+}
+.mine-wide {
+  grid-column: 1 / -1;
+}
+/* 줄 위에 손으로 적는 칸 */
+.mine-fields :is(input:not(.sr-only), textarea),
+.blanks textarea {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(transparent 0 30px, #cbb488 30px 32px) local;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 32px;
+  resize: none;
+  field-sizing: content;
+}
+.mine-fields :is(input, textarea):focus-visible,
+.blanks textarea:focus-visible {
+  outline: 0;
+  background-color: #fdf0c4;
+}
+.blanks textarea::placeholder {
+  color: var(--bad);
+  opacity: 0.8;
+}
+.mine-frame {
+  display: block;
+  width: 72px;
+  height: 96px;
+  margin-top: 6px;
+  background: var(--paper-2) center / cover no-repeat;
+  box-shadow: 0 0 0 2px var(--rim), 0 0 0 7px #fffaf0, 0 0 0 9px var(--rim);
+  margin: 12px 9px 9px;
+}
+.mine-photo {
+  grid-row: span 2;
+  justify-self: start;
+  cursor: var(--hand);
+}
+.mine-photo:has(:focus-visible) .mine-frame,
+.tool:has(:focus-visible) .tool-name {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.blanks {
+  display: grid;
+  gap: 16px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blanks:empty,
+.form-pages:empty {
+  display: none;
+}
+.blanks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 14px 18px 16px;
+  background: #fffaf0;
+  box-shadow: 0 0 0 2px var(--rim), 4px 6px 0 1px rgb(59 36 24 / 0.14);
+}
+.blanks label {
+  font-family: var(--pixel);
+  color: var(--ink);
+}
+.blanks :is(textarea, .mine-frame) {
+  grid-column: 1 / -1;
+}
+/* 채운 PDF. 글을 잡아끌어 자리를 옮긴다 */
+.form-pages {
+  display: grid;
+  gap: 26px;
+  margin: 40px 0 0;
+}
+.form-page {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--rim), 5px 8px 0 1px rgb(59 36 24 / 0.2);
+}
+.form-page img {
+  display: block;
+  width: 100%;
+}
+.form-slot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: var(--hand);
+  touch-action: none;
+}
+.form-slot:is(:hover, :focus-visible) {
+  background: rgb(243 215 138 / 0.32);
+  outline: 2px solid var(--brass-dark);
+}
+.form-slot:active {
+  cursor: var(--fist);
+}
+/* 쓰는 동안 깃펜이 쉬지 않는다 */
+.tool-ink:disabled .tool-quill {
+  animation: dip 0.5s ease-in-out infinite;
+}
 /* 개선사항을 적는 메모지 */
 .memo {
   position: relative;
@@ -1027,6 +1191,11 @@ button {
 @media (max-width: 1179px) {
   .sheet:has(.tools) .hang-tag::after {
     height: 30px;
+  }
+}
+@media (max-width: 560px) {
+  .mine-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 979px) {

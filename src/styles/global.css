@@ -161,7 +161,7 @@ code {
 }
 .desk-footer {
   position: relative;
-  z-index: 2;
+  z-index: 1; /* 좁은 화면의 공구 선반이 위를 덮는다 */
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
