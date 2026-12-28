@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T01:59:49.434Z",
+  "generatedAt": "2026-12-28T18:37:04.705Z",
   "window": {
     "days": 30,
-    "from": "2026-11-28",
-    "to": "2026-12-28",
+    "from": "2026-11-29",
+    "to": "2026-12-29",
     "complete": true
   },
   "method": {
@@ -11,22 +11,22 @@
     "priceRealization": 0.7,
     "tractionReviews": 10
   },
-  "total": 4437,
+  "total": 4518,
   "indie": {
-    "releases": 1467,
-    "paid": 1359,
-    "free": 108,
-    "withTraction": 241,
+    "releases": 1498,
+    "paid": 1388,
+    "free": 110,
+    "withTraction": 245,
     "genres": [
       {
         "id": 599,
         "name": "시뮬레이션",
         "en": "Simulation",
-        "releases": 429,
-        "traction": 102,
-        "revenue": 2534332,
-        "median": 86,
-        "perRelease": 5908,
+        "releases": 433,
+        "traction": 103,
+        "revenue": 2561251,
+        "median": 105,
+        "perRelease": 5915,
         "positive": 85,
         "youtube": 0,
         "top": {
@@ -40,12 +40,12 @@
         "id": 9,
         "name": "전략",
         "en": "Strategy",
-        "releases": 367,
+        "releases": 376,
         "traction": 35,
-        "revenue": 641526,
+        "revenue": 649730,
         "median": 0,
-        "perRelease": 1748,
-        "positive": 86,
+        "perRelease": 1728,
+        "positive": 85,
         "youtube": 0,
         "top": {
           "appid": 5484940,
@@ -58,36 +58,36 @@
         "id": 1664,
         "name": "퍼즐",
         "en": "Puzzle",
-        "releases": 282,
+        "releases": 292,
         "traction": 39,
-        "revenue": 343002,
+        "revenue": 359862,
         "median": 0,
-        "perRelease": 1216,
-        "positive": 90,
+        "perRelease": 1232,
+        "positive": 89,
         "youtube": 0,
         "top": {
           "appid": 4922070,
           "name": "No Such Person",
           "url": "https://store.steampowered.com/app/4922070/",
-          "revenue": 167487
+          "revenue": 183488
         }
       },
       {
         "id": 1773,
         "name": "아케이드",
         "en": "Arcade",
-        "releases": 204,
-        "traction": 18,
-        "revenue": 91391,
+        "releases": 208,
+        "traction": 19,
+        "revenue": 93197,
         "median": 0,
         "perRelease": 448,
-        "positive": 92,
+        "positive": 93,
         "youtube": 0,
         "top": {
           "appid": 5337420,
           "name": "Hardpack Rally",
           "url": "https://store.steampowered.com/app/5337420/",
-          "revenue": 39359
+          "revenue": 40934
         }
       },
       {
@@ -95,10 +95,10 @@
         "name": "아늑함",
         "en": "Cozy",
         "releases": 169,
-        "traction": 31,
-        "revenue": 485104,
-        "median": 0,
-        "perRelease": 2870,
+        "traction": 34,
+        "revenue": 489886,
+        "median": 21,
+        "perRelease": 2899,
         "positive": 85,
         "youtube": 0,
         "top": {
@@ -112,11 +112,11 @@
         "id": 615955,
         "name": "아이들러",
         "en": "Idler",
-        "releases": 146,
+        "releases": 149,
         "traction": 33,
-        "revenue": 248857,
+        "revenue": 253657,
         "median": 84,
-        "perRelease": 1705,
+        "perRelease": 1702,
         "positive": 79,
         "youtube": 0,
         "top": {
@@ -130,30 +130,30 @@
         "id": 3959,
         "name": "로그라이트",
         "en": "Roguelite",
-        "releases": 142,
-        "traction": 19,
-        "revenue": 6444501,
+        "releases": 143,
+        "traction": 20,
+        "revenue": 6520562,
         "median": 0,
-        "perRelease": 45384,
-        "positive": 88,
+        "perRelease": 45598,
+        "positive": 84,
         "youtube": 0,
         "top": {
           "appid": 4150720,
           "name": "Drunken Goddess Reflux",
           "url": "https://store.steampowered.com/app/4150720/",
-          "revenue": 6204092
+          "revenue": 6277655
         }
       },
       {
         "id": 122,
         "name": "RPG",
         "en": "RPG",
-        "releases": 132,
+        "releases": 134,
         "traction": 34,
-        "revenue": 943453,
-        "median": 126,
-        "perRelease": 7147,
-        "positive": 80,
+        "revenue": 770143,
+        "median": 105,
+        "perRelease": 5747,
+        "positive": 78,
         "youtube": 0,
         "top": {
           "appid": 1647220,
@@ -166,11 +166,11 @@
         "id": 12472,
         "name": "경영",
         "en": "Management",
-        "releases": 123,
+        "releases": 125,
         "traction": 24,
-        "revenue": 440351,
-        "median": 52,
-        "perRelease": 3580,
+        "revenue": 442849,
+        "median": 84,
+        "perRelease": 3543,
         "positive": 86,
         "youtube": 0,
         "top": {
@@ -184,11 +184,11 @@
         "id": 3968,
         "name": "물리",
         "en": "Physics",
-        "releases": 117,
+        "releases": 116,
         "traction": 29,
-        "revenue": 1246089,
+        "revenue": 1250201,
         "median": 105,
-        "perRelease": 10650,
+        "perRelease": 10778,
         "positive": 80,
         "youtube": 0,
         "top": {
@@ -202,29 +202,47 @@
         "id": 1716,
         "name": "로그라이크",
         "en": "Roguelike",
-        "releases": 104,
-        "traction": 13,
-        "revenue": 295484,
+        "releases": 106,
+        "traction": 14,
+        "revenue": 297686,
         "median": 0,
-        "perRelease": 2841,
-        "positive": 89,
+        "perRelease": 2808,
+        "positive": 90,
         "youtube": 0,
         "top": {
           "appid": 3891160,
           "name": "CRYMELIGHT",
           "url": "https://store.steampowered.com/app/3891160/",
-          "revenue": 150285
+          "revenue": 151544
+        }
+      },
+      {
+        "id": 1698,
+        "name": "포인트 앤드 클릭",
+        "en": "Point & Click",
+        "releases": 104,
+        "traction": 22,
+        "revenue": 271524,
+        "median": 0,
+        "perRelease": 2611,
+        "positive": 86,
+        "youtube": 0,
+        "top": {
+          "appid": 4922070,
+          "name": "No Such Person",
+          "url": "https://store.steampowered.com/app/4922070/",
+          "revenue": 183488
         }
       },
       {
         "id": 1667,
         "name": "공포",
         "en": "Horror",
-        "releases": 95,
+        "releases": 94,
         "traction": 22,
-        "revenue": 200281,
+        "revenue": 202924,
         "median": 125,
-        "perRelease": 2108,
+        "perRelease": 2159,
         "positive": 80,
         "youtube": 0,
         "top": {
@@ -235,32 +253,14 @@
         }
       },
       {
-        "id": 1698,
-        "name": "포인트 앤드 클릭",
-        "en": "Point & Click",
-        "releases": 92,
-        "traction": 22,
-        "revenue": 253175,
-        "median": 52,
-        "perRelease": 2752,
-        "positive": 86,
-        "youtube": 0,
-        "top": {
-          "appid": 4922070,
-          "name": "No Such Person",
-          "url": "https://store.steampowered.com/app/4922070/",
-          "revenue": 167487
-        }
-      },
-      {
         "id": 3843,
         "name": "온라인 협동",
         "en": "Online Co-Op",
-        "releases": 84,
+        "releases": 85,
         "traction": 28,
-        "revenue": 658630,
-        "median": 212,
-        "perRelease": 7841,
+        "revenue": 666180,
+        "median": 210,
+        "perRelease": 7837,
         "positive": 80,
         "youtube": 0,
         "top": {
@@ -274,12 +274,12 @@
         "id": 3810,
         "name": "샌드박스",
         "en": "Sandbox",
-        "releases": 82,
-        "traction": 18,
-        "revenue": 884054,
-        "median": 63,
-        "perRelease": 10781,
-        "positive": 83,
+        "releases": 83,
+        "traction": 20,
+        "revenue": 888756,
+        "median": 105,
+        "perRelease": 10708,
+        "positive": 82,
         "youtube": 0,
         "top": {
           "appid": 4314170,
@@ -293,11 +293,11 @@
         "name": "카드 게임",
         "en": "Card Game",
         "releases": 82,
-        "traction": 7,
-        "revenue": 36277,
+        "traction": 6,
+        "revenue": 34220,
         "median": 0,
-        "perRelease": 442,
-        "positive": 86,
+        "perRelease": 417,
+        "positive": 83,
         "youtube": 0,
         "top": {
           "appid": 5219010,
@@ -310,29 +310,29 @@
         "id": 42804,
         "name": "액션 로그라이크",
         "en": "Action Roguelike",
-        "releases": 79,
-        "traction": 6,
-        "revenue": 240392,
+        "releases": 81,
+        "traction": 8,
+        "revenue": 243707,
         "median": 0,
-        "perRelease": 3043,
-        "positive": 89,
+        "perRelease": 3009,
+        "positive": 81,
         "youtube": 0,
         "top": {
           "appid": 3891160,
           "name": "CRYMELIGHT",
           "url": "https://store.steampowered.com/app/3891160/",
-          "revenue": 150285
+          "revenue": 151544
         }
       },
       {
         "id": 7178,
         "name": "파티 게임",
         "en": "Party Game",
-        "releases": 76,
+        "releases": 81,
         "traction": 3,
-        "revenue": 51697,
+        "revenue": 52120,
         "median": 0,
-        "perRelease": 680,
+        "perRelease": 643,
         "positive": 90,
         "youtube": 0,
         "top": {
@@ -346,84 +346,30 @@
         "id": 1741,
         "name": "턴제 전략",
         "en": "Turn-Based Strategy",
-        "releases": 71,
+        "releases": 76,
         "traction": 4,
-        "revenue": 27533,
+        "revenue": 30576,
         "median": 0,
-        "perRelease": 388,
-        "positive": 86,
+        "perRelease": 402,
+        "positive": 87,
         "youtube": 0,
         "top": {
           "appid": 5274480,
           "name": "Ballpark Champions — Japanese Baseball Club Manager",
           "url": "https://store.steampowered.com/app/5274480/",
-          "revenue": 12844
-        }
-      },
-      {
-        "id": 1721,
-        "name": "심리적 공포",
-        "en": "Psychological Horror",
-        "releases": 69,
-        "traction": 19,
-        "revenue": 6497678,
-        "median": 126,
-        "perRelease": 94169,
-        "positive": 83,
-        "youtube": 0,
-        "top": {
-          "appid": 4150720,
-          "name": "Drunken Goddess Reflux",
-          "url": "https://store.steampowered.com/app/4150720/",
-          "revenue": 6204092
-        }
-      },
-      {
-        "id": 1774,
-        "name": "슈팅",
-        "en": "Shooter",
-        "releases": 69,
-        "traction": 11,
-        "revenue": 144351,
-        "median": 0,
-        "perRelease": 2092,
-        "positive": 80,
-        "youtube": 0,
-        "top": {
-          "appid": 5208540,
-          "name": "How to Hunt",
-          "url": "https://store.steampowered.com/app/5208540/",
-          "revenue": 106716
-        }
-      },
-      {
-        "id": 5716,
-        "name": "미스터리",
-        "en": "Mystery",
-        "releases": 67,
-        "traction": 15,
-        "revenue": 425288,
-        "median": 63,
-        "perRelease": 6348,
-        "positive": 76,
-        "youtube": 0,
-        "top": {
-          "appid": 4922070,
-          "name": "No Such Person",
-          "url": "https://store.steampowered.com/app/4922070/",
-          "revenue": 167487
+          "revenue": 14985
         }
       },
       {
         "id": 1738,
         "name": "숨은 그림 및 물체",
         "en": "Hidden Object",
-        "releases": 65,
-        "traction": 21,
-        "revenue": 329861,
-        "median": 168,
-        "perRelease": 5075,
-        "positive": 89,
+        "releases": 72,
+        "traction": 22,
+        "revenue": 334963,
+        "median": 115,
+        "perRelease": 4652,
+        "positive": 88,
         "youtube": 0,
         "top": {
           "appid": 3216520,
@@ -433,21 +379,75 @@
         }
       },
       {
+        "id": 1774,
+        "name": "슈팅",
+        "en": "Shooter",
+        "releases": 70,
+        "traction": 12,
+        "revenue": 144247,
+        "median": 0,
+        "perRelease": 2061,
+        "positive": 82,
+        "youtube": 0,
+        "top": {
+          "appid": 5208540,
+          "name": "How to Hunt",
+          "url": "https://store.steampowered.com/app/5208540/",
+          "revenue": 106716
+        }
+      },
+      {
+        "id": 1721,
+        "name": "심리적 공포",
+        "en": "Psychological Horror",
+        "releases": 69,
+        "traction": 19,
+        "revenue": 6573697,
+        "median": 125,
+        "perRelease": 95271,
+        "positive": 83,
+        "youtube": 0,
+        "top": {
+          "appid": 4150720,
+          "name": "Drunken Goddess Reflux",
+          "url": "https://store.steampowered.com/app/4150720/",
+          "revenue": 6277655
+        }
+      },
+      {
+        "id": 5716,
+        "name": "미스터리",
+        "en": "Mystery",
+        "releases": 69,
+        "traction": 15,
+        "revenue": 442192,
+        "median": 0,
+        "perRelease": 6409,
+        "positive": 77,
+        "youtube": 0,
+        "top": {
+          "appid": 4922070,
+          "name": "No Such Person",
+          "url": "https://store.steampowered.com/app/4922070/",
+          "revenue": 183488
+        }
+      },
+      {
         "id": 255534,
         "name": "자동화",
         "en": "Automation",
-        "releases": 61,
+        "releases": 64,
         "traction": 19,
-        "revenue": 550892,
+        "revenue": 559849,
         "median": 84,
-        "perRelease": 9031,
-        "positive": 77,
+        "perRelease": 8748,
+        "positive": 78,
         "youtube": 0,
         "top": {
           "appid": 5427110,
           "name": "Lost Bitcoin",
           "url": "https://store.steampowered.com/app/5427110/",
-          "revenue": 406052
+          "revenue": 410918
         }
       },
       {
@@ -456,34 +456,34 @@
         "en": "Platformer",
         "releases": 58,
         "traction": 5,
-        "revenue": 120725,
+        "revenue": 121376,
         "median": 0,
-        "perRelease": 2081,
+        "perRelease": 2093,
         "positive": 87,
         "youtube": 0,
         "top": {
           "appid": 2547010,
           "name": "Mik",
           "url": "https://store.steampowered.com/app/2547010/",
-          "revenue": 101329
+          "revenue": 102168
         }
       },
       {
         "id": 1645,
         "name": "타워 디펜스",
         "en": "Tower Defense",
-        "releases": 54,
+        "releases": 56,
         "traction": 6,
-        "revenue": 65931,
+        "revenue": 71136,
         "median": 0,
-        "perRelease": 1221,
+        "perRelease": 1270,
         "positive": 96,
         "youtube": 0,
         "top": {
           "appid": 5660000,
           "name": "KYIV 2027",
           "url": "https://store.steampowered.com/app/5660000/",
-          "revenue": 28126
+          "revenue": 32744
         }
       },
       {
@@ -492,10 +492,10 @@
         "en": "Sports",
         "releases": 51,
         "traction": 10,
-        "revenue": 1003845,
+        "revenue": 1008443,
         "median": 32,
-        "perRelease": 19683,
-        "positive": 92,
+        "perRelease": 19773,
+        "positive": 93,
         "youtube": 0,
         "top": {
           "appid": 4314170,
@@ -508,30 +508,30 @@
         "id": 10235,
         "name": "생활 시뮬레이션",
         "en": "Life Sim",
-        "releases": 51,
-        "traction": 7,
-        "revenue": 114488,
-        "median": 0,
-        "perRelease": 2245,
-        "positive": 88,
+        "releases": 49,
+        "traction": 8,
+        "revenue": 118199,
+        "median": 42,
+        "perRelease": 2412,
+        "positive": 89,
         "youtube": 0,
         "top": {
           "appid": 4632780,
           "name": "Red Life",
           "url": "https://store.steampowered.com/app/4632780/",
-          "revenue": 92354
+          "revenue": 95292
         }
       },
       {
         "id": 1084988,
         "name": "오토 배틀러",
         "en": "Auto Battler",
-        "releases": 46,
-        "traction": 9,
-        "revenue": 80759,
+        "releases": 47,
+        "traction": 10,
+        "revenue": 85476,
         "median": 42,
-        "perRelease": 1756,
-        "positive": 80,
+        "perRelease": 1819,
+        "positive": 82,
         "youtube": 0,
         "top": {
           "appid": 4855890,
@@ -544,11 +544,11 @@
         "id": 3799,
         "name": "비주얼 노벨",
         "en": "Visual Novel",
-        "releases": 44,
+        "releases": 46,
         "traction": 11,
-        "revenue": 156295,
+        "revenue": 157197,
         "median": 126,
-        "perRelease": 3552,
+        "perRelease": 3417,
         "positive": 94,
         "youtube": 0,
         "top": {
@@ -566,34 +566,34 @@
         "en": "Psychological Horror",
         "releases": 69,
         "traction": 19,
-        "revenue": 6497678,
-        "median": 126,
-        "perRelease": 94169,
+        "revenue": 6573697,
+        "median": 125,
+        "perRelease": 95271,
         "positive": 83,
         "youtube": 0,
         "top": {
           "appid": 4150720,
           "name": "Drunken Goddess Reflux",
           "url": "https://store.steampowered.com/app/4150720/",
-          "revenue": 6204092
+          "revenue": 6277655
         }
       },
       {
         "id": 3959,
         "name": "로그라이트",
         "en": "Roguelite",
-        "releases": 142,
-        "traction": 19,
-        "revenue": 6444501,
+        "releases": 143,
+        "traction": 20,
+        "revenue": 6520562,
         "median": 0,
-        "perRelease": 45384,
-        "positive": 88,
+        "perRelease": 45598,
+        "positive": 84,
         "youtube": 0,
         "top": {
           "appid": 4150720,
           "name": "Drunken Goddess Reflux",
           "url": "https://store.steampowered.com/app/4150720/",
-          "revenue": 6204092
+          "revenue": 6277655
         }
       },
       {
@@ -602,10 +602,10 @@
         "en": "Sports",
         "releases": 51,
         "traction": 10,
-        "revenue": 1003845,
+        "revenue": 1008443,
         "median": 32,
-        "perRelease": 19683,
-        "positive": 92,
+        "perRelease": 19773,
+        "positive": 93,
         "youtube": 0,
         "top": {
           "appid": 4314170,
@@ -615,32 +615,14 @@
         }
       },
       {
-        "id": 9551,
-        "name": "연애 시뮬레이션",
-        "en": "Dating Sim",
-        "releases": 14,
-        "traction": 4,
-        "revenue": 207437,
-        "median": 420,
-        "perRelease": 14817,
-        "positive": 88,
-        "youtube": 0,
-        "top": {
-          "appid": 5052710,
-          "name": "lucky me",
-          "url": "https://store.steampowered.com/app/5052710/",
-          "revenue": 179769
-        }
-      },
-      {
         "id": 4328,
         "name": "도시 건설",
         "en": "City Builder",
         "releases": 18,
         "traction": 3,
-        "revenue": 197490,
-        "median": 220,
-        "perRelease": 10972,
+        "revenue": 197847,
+        "median": 346,
+        "perRelease": 10992,
         "positive": 76,
         "youtube": 0,
         "top": {
@@ -648,6 +630,24 @@
           "name": "Sandcastle",
           "url": "https://store.steampowered.com/app/3216520/",
           "revenue": 189440
+        }
+      },
+      {
+        "id": 3968,
+        "name": "물리",
+        "en": "Physics",
+        "releases": 116,
+        "traction": 29,
+        "revenue": 1250201,
+        "median": 105,
+        "perRelease": 10778,
+        "positive": 80,
+        "youtube": 0,
+        "top": {
+          "appid": 4314170,
+          "name": "Jibbers",
+          "url": "https://store.steampowered.com/app/4314170/",
+          "revenue": 527414
         }
       }
     ],
@@ -659,7 +659,7 @@
         "released": "2026-12-08",
         "free": false,
         "price": 4.99,
-        "reviews": 59205,
+        "reviews": 59907,
         "positive": 95,
         "developer": "Alliance Arts",
         "earlyAccess": false,
@@ -669,7 +669,7 @@
           "악령",
           "복수 결말"
         ],
-        "revenue": 6204092
+        "revenue": 6277655
       },
       {
         "appid": 1647220,
@@ -717,7 +717,7 @@
         "released": "2026-12-04",
         "free": false,
         "price": 7.99,
-        "reviews": 2420,
+        "reviews": 2449,
         "positive": 87,
         "developer": "Velto Games",
         "earlyAccess": false,
@@ -727,7 +727,7 @@
           "인크리멘탈",
           "자동화"
         ],
-        "revenue": 406052
+        "revenue": 410918
       },
       {
         "appid": 5484940,
@@ -768,33 +768,14 @@
         "revenue": 189440
       },
       {
-        "appid": 5052710,
-        "name": "lucky me",
-        "url": "https://store.steampowered.com/app/5052710/",
-        "released": "2026-11-28",
-        "free": false,
-        "price": 12.99,
-        "reviews": 659,
-        "positive": 93,
-        "developer": "Jilin miaomiao",
-        "earlyAccess": false,
-        "tags": [
-          "RPG",
-          "연애 시뮬레이션",
-          "FMV",
-          "몰입형 시뮬레이션"
-        ],
-        "revenue": 179769
-      },
-      {
         "appid": 4922070,
         "name": "No Such Person",
         "url": "https://store.steampowered.com/app/4922070/",
         "released": "2026-12-04",
         "free": false,
         "price": 6.99,
-        "reviews": 1141,
-        "positive": 93,
+        "reviews": 1250,
+        "positive": 94,
         "developer": "CopyCat.Studio",
         "earlyAccess": false,
         "tags": [
@@ -803,7 +784,7 @@
           "수사",
           "미스터리"
         ],
-        "revenue": 167487
+        "revenue": 183488
       },
       {
         "appid": 3891160,
@@ -812,7 +793,7 @@
         "released": "2026-12-01",
         "free": false,
         "price": 19.99,
-        "reviews": 358,
+        "reviews": 361,
         "positive": 84,
         "developer": "FURYU GAMES",
         "earlyAccess": false,
@@ -822,7 +803,7 @@
           "싱글 플레이어",
           "로그라이크"
         ],
-        "revenue": 150285
+        "revenue": 151544
       },
       {
         "appid": 720830,
@@ -869,7 +850,7 @@
         "released": "2026-12-07",
         "free": false,
         "price": 9.99,
-        "reviews": 483,
+        "reviews": 487,
         "positive": 89,
         "developer": "Stefaaan06",
         "earlyAccess": false,
@@ -879,7 +860,7 @@
           "어드벤처",
           "탐험"
         ],
-        "revenue": 101329
+        "revenue": 102168
       },
       {
         "appid": 3419080,
@@ -907,7 +888,7 @@
         "released": "2026-12-11",
         "free": false,
         "price": 19.99,
-        "reviews": 220,
+        "reviews": 227,
         "positive": 95,
         "developer": "Black Sea Studios",
         "earlyAccess": true,
@@ -917,7 +898,27 @@
           "레이싱",
           "오픈 월드"
         ],
-        "revenue": 92354
+        "revenue": 95292
+      },
+      {
+        "appid": 5575420,
+        "name": "Put Out The Sun",
+        "url": "https://store.steampowered.com/app/5575420/",
+        "released": "2026-12-02",
+        "free": false,
+        "price": 8.99,
+        "reviews": 487,
+        "positive": 83,
+        "developer": "BchaoStudio",
+        "earlyAccess": false,
+        "tags": [
+          "인크리멘탈",
+          "자동화",
+          "협동",
+          "직업 시뮬레이션"
+        ],
+        "revenue": 91941,
+        "owners": "20,000 ~ 50,000"
       },
       {
         "appid": 3123420,
@@ -937,26 +938,6 @@
           "싱글 플레이어"
         ],
         "revenue": 90836
-      },
-      {
-        "appid": 5575420,
-        "name": "Put Out The Sun",
-        "url": "https://store.steampowered.com/app/5575420/",
-        "released": "2026-12-02",
-        "free": false,
-        "price": 8.99,
-        "reviews": 472,
-        "positive": 83,
-        "developer": "BchaoStudio",
-        "earlyAccess": false,
-        "tags": [
-          "인크리멘탈",
-          "자동화",
-          "협동",
-          "직업 시뮬레이션"
-        ],
-        "revenue": 89109,
-        "owners": "20,000 ~ 50,000"
       },
       {
         "appid": 4110770,
@@ -1028,11 +1009,30 @@
         "earlyAccess": true,
         "tags": [
           "비주얼 노벨",
-          "쌍방향 소설",
           "LGBTQ+",
+          "쌍방향 소설",
           "텍스트 기반"
         ],
         "revenue": 75570
+      },
+      {
+        "appid": 5467120,
+        "name": "GEARSMITH",
+        "url": "https://store.steampowered.com/app/5467120/",
+        "released": "2026-12-12",
+        "free": false,
+        "price": 8.99,
+        "reviews": 386,
+        "positive": 77,
+        "developer": "Starwick Studio",
+        "earlyAccess": false,
+        "tags": [
+          "인공 지능",
+          "액션",
+          "액션 로그라이크",
+          "픽셀 그래픽"
+        ],
+        "revenue": 72873
       }
     ]
   },
@@ -1095,12 +1095,12 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": true,
-        "reviews": 57841,
+        "reviews": 57865,
         "positive": 53,
         "tags": [
           "무료 플레이",
-          "인공 지능",
           "MMORPG",
+          "인공 지능",
           "캐릭터 커스터마이즈"
         ]
       },
@@ -1160,7 +1160,7 @@
         "indie": false,
         "earlyAccess": true,
         "isNew": true,
-        "reviews": 8065,
+        "reviews": 8385,
         "positive": 80,
         "tags": [
           "인공 지능",
@@ -1204,7 +1204,7 @@
         "indie": false,
         "earlyAccess": true,
         "isNew": true,
-        "reviews": 205270,
+        "reviews": 207911,
         "positive": 49,
         "tags": [
           "멀티플레이어",
@@ -1309,7 +1309,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 816376,
+        "reviews": 817350,
         "positive": 71,
         "tags": [
           "무료 플레이",
@@ -1353,7 +1353,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 2739330,
+        "reviews": 2738917,
         "positive": 60,
         "tags": [
           "생존",
@@ -1463,7 +1463,7 @@
         "indie": true,
         "earlyAccess": false,
         "isNew": true,
-        "reviews": 59205,
+        "reviews": 59907,
         "positive": 95,
         "tags": [
           "도박",
@@ -1507,7 +1507,7 @@
         "indie": false,
         "earlyAccess": true,
         "isNew": false,
-        "reviews": 80198,
+        "reviews": 80489,
         "positive": 81,
         "tags": [
           "1인칭 슈팅",
@@ -1595,7 +1595,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 1193475,
+        "reviews": 1193511,
         "positive": 86,
         "tags": [
           "생존",
@@ -1617,7 +1617,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 1583654,
+        "reviews": 1584499,
         "positive": 81,
         "tags": [
           "1인칭 슈팅",
@@ -1681,7 +1681,7 @@
         "indie": false,
         "earlyAccess": true,
         "isNew": true,
-        "reviews": 6215,
+        "reviews": 6279,
         "positive": 96,
         "tags": [
           "시뮬레이션",
@@ -1694,7 +1694,7 @@
     "mostPlayed": [
       {
         "rank": 1,
-        "peak": 1366514,
+        "peak": 1344773,
         "lastWeekRank": 1,
         "appid": 730,
         "name": "Counter-Strike 2",
@@ -1716,8 +1716,8 @@
       },
       {
         "rank": 2,
-        "peak": 927766,
-        "lastWeekRank": 2,
+        "peak": 919950,
+        "lastWeekRank": 3,
         "appid": 578080,
         "name": "PUBG: BATTLEGROUNDS",
         "url": "https://store.steampowered.com/app/578080/",
@@ -1727,7 +1727,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 2739330,
+        "reviews": 2738917,
         "positive": 60,
         "tags": [
           "생존",
@@ -1738,8 +1738,8 @@
       },
       {
         "rank": 3,
-        "peak": 862540,
-        "lastWeekRank": 3,
+        "peak": 856713,
+        "lastWeekRank": 2,
         "appid": 570,
         "name": "Dota 2",
         "url": "https://store.steampowered.com/app/570/",
@@ -1760,7 +1760,7 @@
       },
       {
         "rank": 4,
-        "peak": 121833,
+        "peak": 117522,
         "lastWeekRank": 4,
         "appid": 431960,
         "name": "Wallpaper Engine",
@@ -1782,7 +1782,7 @@
       },
       {
         "rank": 5,
-        "peak": 510832,
+        "peak": 527219,
         "lastWeekRank": 5,
         "appid": 2694490,
         "name": "Path of Exile 2",
@@ -1804,7 +1804,7 @@
       },
       {
         "rank": 6,
-        "peak": 391647,
+        "peak": 403087,
         "lastWeekRank": 6,
         "appid": 4262460,
         "name": "ROB RUN",
@@ -1815,7 +1815,7 @@
         "indie": false,
         "earlyAccess": true,
         "isNew": true,
-        "reviews": 205270,
+        "reviews": 207911,
         "positive": 49,
         "tags": [
           "멀티플레이어",
@@ -1826,7 +1826,7 @@
       },
       {
         "rank": 7,
-        "peak": 187262,
+        "peak": 196251,
         "lastWeekRank": 7,
         "appid": 1422450,
         "name": "Deadlock",
@@ -1847,7 +1847,7 @@
       },
       {
         "rank": 8,
-        "peak": 212182,
+        "peak": 208773,
         "lastWeekRank": 8,
         "appid": 1172470,
         "name": "Apex Legends™",
@@ -1869,7 +1869,7 @@
       },
       {
         "rank": 9,
-        "peak": 131014,
+        "peak": 126031,
         "lastWeekRank": 9,
         "appid": 2868840,
         "name": "Slay the Spire 2",
@@ -1891,7 +1891,29 @@
       },
       {
         "rank": 10,
-        "peak": 115549,
+        "peak": 199611,
+        "lastWeekRank": -1,
+        "appid": 5734740,
+        "name": "ALL PASSENGERS BUCKLE UP Demo",
+        "url": "https://store.steampowered.com/app/5734740/",
+        "released": "2026-12-11",
+        "free": true,
+        "price": 0,
+        "indie": false,
+        "earlyAccess": false,
+        "isNew": true,
+        "reviews": 520,
+        "positive": 42,
+        "tags": [
+          "멀티플레이어",
+          "전략",
+          "탐험",
+          "어드벤처"
+        ]
+      },
+      {
+        "rank": 11,
+        "peak": 105088,
         "lastWeekRank": 10,
         "appid": 236390,
         "name": "War Thunder",
@@ -1902,7 +1924,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 816376,
+        "reviews": 817350,
         "positive": 71,
         "tags": [
           "무료 플레이",
@@ -1912,8 +1934,8 @@
         ]
       },
       {
-        "rank": 11,
-        "peak": 91183,
+        "rank": 12,
+        "peak": 100320,
         "lastWeekRank": 11,
         "appid": 359550,
         "name": "Tom Clancy's Rainbow Six Siege",
@@ -1924,7 +1946,7 @@
         "indie": false,
         "earlyAccess": false,
         "isNew": false,
-        "reviews": 1583654,
+        "reviews": 1584499,
         "positive": 81,
         "tags": [
           "1인칭 슈팅",
@@ -1934,8 +1956,8 @@
         ]
       },
       {
-        "rank": 12,
-        "peak": 80534,
+        "rank": 13,
+        "peak": 85929,
         "lastWeekRank": 13,
         "appid": 2767030,
         "name": "Marvel Rivals",
@@ -1956,8 +1978,8 @@
         ]
       },
       {
-        "rank": 13,
-        "peak": 82127,
+        "rank": 14,
+        "peak": 87594,
         "lastWeekRank": 12,
         "appid": 1938090,
         "name": "Call of Duty®",
@@ -1978,31 +2000,9 @@
         ]
       },
       {
-        "rank": 14,
-        "peak": 132010,
-        "lastWeekRank": -1,
-        "appid": 5734740,
-        "name": "ALL PASSENGERS BUCKLE UP Demo",
-        "url": "https://store.steampowered.com/app/5734740/",
-        "released": "2026-12-11",
-        "free": true,
-        "price": 0,
-        "indie": false,
-        "earlyAccess": false,
-        "isNew": true,
-        "reviews": 409,
-        "positive": 43,
-        "tags": [
-          "멀티플레이어",
-          "전략",
-          "탐험",
-          "어드벤처"
-        ]
-      },
-      {
         "rank": 15,
-        "peak": 116827,
-        "lastWeekRank": 15,
+        "peak": 113169,
+        "lastWeekRank": 14,
         "appid": 413150,
         "name": "Stardew Valley",
         "url": "https://store.steampowered.com/app/413150/",
@@ -2025,93 +2025,93 @@
     "mobileJP": [
       {
         "rank": 1,
-        "name": "パズル＆ドラゴンズ",
-        "publisher": "GungHo Online Entertainment, Inc.",
-        "url": "https://apps.apple.com/jp/app/%E3%83%91%E3%82%BA%E3%83%AB-%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%BA/id493470467?uo=2"
+        "name": "プロ野球スピリッツＡ",
+        "publisher": "KONAMI",
+        "url": "https://apps.apple.com/jp/app/%E3%83%97%E3%83%AD%E9%87%8E%E7%90%83%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%84%EF%BD%81/id940320341?uo=2"
       },
       {
         "rank": 2,
-        "name": "モンスターハンターアウトランダーズ",
-        "publisher": "Level Infinite",
-        "url": "https://apps.apple.com/jp/app/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%83%B3%E3%83%80%E3%83%BC%E3%82%BA/id6444520814?uo=2"
-      },
-      {
-        "rank": 3,
-        "name": "ゴシップハーバー：マージ & ストーリー",
-        "publisher": "Microfun Limited",
-        "url": "https://apps.apple.com/jp/app/%E3%82%B4%E3%82%B7%E3%83%83%E3%83%97%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC-%E3%83%9E%E3%83%BC%E3%82%B8-%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC/id1623318294?uo=2"
-      },
-      {
-        "rank": 4,
-        "name": "学園アイドルマスター",
-        "publisher": "Bandai Namco Entertainment Inc.",
-        "url": "https://apps.apple.com/jp/app/%E5%AD%A6%E5%9C%92%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6446659989?uo=2"
-      },
-      {
-        "rank": 5,
         "name": "eFootball™",
         "publisher": "KONAMI",
         "url": "https://apps.apple.com/jp/app/efootball/id1117270703?uo=2"
       },
       {
+        "rank": 3,
+        "name": "パズル＆ドラゴンズ",
+        "publisher": "GungHo Online Entertainment, Inc.",
+        "url": "https://apps.apple.com/jp/app/%E3%83%91%E3%82%BA%E3%83%AB-%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%BA/id493470467?uo=2"
+      },
+      {
+        "rank": 4,
+        "name": "ドラゴンボールZ ドッカンバトル",
+        "publisher": "Bandai Namco Entertainment Inc.",
+        "url": "https://apps.apple.com/jp/app/%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%ABz-%E3%83%89%E3%83%83%E3%82%AB%E3%83%B3%E3%83%90%E3%83%88%E3%83%AB/id951627670?uo=2"
+      },
+      {
+        "rank": 5,
+        "name": "モンスターハンターアウトランダーズ",
+        "publisher": "Level Infinite",
+        "url": "https://apps.apple.com/jp/app/%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%83%B3%E3%83%80%E3%83%BC%E3%82%BA/id6444520814?uo=2"
+      },
+      {
         "rank": 6,
-        "name": "ホロライブドリームス",
-        "publisher": "QualiArts, Inc.",
-        "url": "https://apps.apple.com/jp/app/%E3%83%9B%E3%83%AD%E3%83%A9%E3%82%A4%E3%83%96%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0%E3%82%B9/id6756641135?uo=2"
-      },
-      {
-        "rank": 7,
-        "name": "Fate/Grand Order",
-        "publisher": "Aniplex Inc.",
-        "url": "https://apps.apple.com/jp/app/fate-grand-order/id1015521325?uo=2"
-      },
-      {
-        "rank": 8,
         "name": "ホワイトアウト・サバイバル",
         "publisher": "Century Games Pte. Ltd.",
         "url": "https://apps.apple.com/jp/app/%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%82%A2%E3%82%A6%E3%83%88-%E3%82%B5%E3%83%90%E3%82%A4%E3%83%90%E3%83%AB/id6443575749?uo=2"
       },
       {
-        "rank": 9,
-        "name": "LINE：ディズニー ツムツム",
-        "publisher": "LINE Corporation",
-        "url": "https://apps.apple.com/jp/app/line-%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC-%E3%83%84%E3%83%A0%E3%83%84%E3%83%A0/id724594093?uo=2"
+        "rank": 7,
+        "name": "ウマ娘 プリティーダービー",
+        "publisher": "Cygames, Inc.",
+        "url": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%9E%E5%A8%98-%E3%83%97%E3%83%AA%E3%83%86%E3%82%A3%E3%83%BC%E3%83%80%E3%83%BC%E3%83%93%E3%83%BC/id1325457827?uo=2"
       },
       {
-        "rank": 10,
+        "rank": 8,
+        "name": "ゴシップハーバー：マージ & ストーリー",
+        "publisher": "Microfun Limited",
+        "url": "https://apps.apple.com/jp/app/%E3%82%B4%E3%82%B7%E3%83%83%E3%83%97%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC-%E3%83%9E%E3%83%BC%E3%82%B8-%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC/id1623318294?uo=2"
+      },
+      {
+        "rank": 9,
         "name": "ONE PIECE トレジャークルーズ",
         "publisher": "Bandai Namco Entertainment Inc.",
         "url": "https://apps.apple.com/jp/app/one-piece-%E3%83%88%E3%83%AC%E3%82%B8%E3%83%A3%E3%83%BC%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BA/id824116884?uo=2"
       },
       {
+        "rank": 10,
+        "name": "学園アイドルマスター",
+        "publisher": "Bandai Namco Entertainment Inc.",
+        "url": "https://apps.apple.com/jp/app/%E5%AD%A6%E5%9C%92%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id6446659989?uo=2"
+      },
+      {
         "rank": 11,
-        "name": "ロイヤルマッチ（Royal Match)",
-        "publisher": "Dream Games",
-        "url": "https://apps.apple.com/jp/app/%E3%83%AD%E3%82%A4%E3%83%A4%E3%83%AB%E3%83%9E%E3%83%83%E3%83%81-royal-match/id1482155847?uo=2"
+        "name": "パズル&サバイバル",
+        "publisher": "BUILDING-BLOCKS NETWORK TECHNOLOGY CO.,LIMITED",
+        "url": "https://apps.apple.com/jp/app/%E3%83%91%E3%82%BA%E3%83%AB-%E3%82%B5%E3%83%90%E3%82%A4%E3%83%90%E3%83%AB/id1517980891?uo=2"
       },
       {
         "rank": 12,
-        "name": "Shadowverse: Worlds Beyond",
-        "publisher": "Cygames, Inc.",
-        "url": "https://apps.apple.com/jp/app/shadowverse-worlds-beyond/id6472019540?uo=2"
+        "name": "呪術廻戦 ファントムパレード",
+        "publisher": "Sumzap Inc.",
+        "url": "https://apps.apple.com/jp/app/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6-%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89/id1551798277?uo=2"
       },
       {
         "rank": 13,
-        "name": "信長の野望 真戦",
-        "publisher": "Qookka Entertainment Limited",
-        "url": "https://apps.apple.com/jp/app/%E4%BF%A1%E9%95%B7%E3%81%AE%E9%87%8E%E6%9C%9B-%E7%9C%9F%E6%88%A6/id6739554561?uo=2"
+        "name": "ホロライブドリームス",
+        "publisher": "QualiArts, Inc.",
+        "url": "https://apps.apple.com/jp/app/%E3%83%9B%E3%83%AD%E3%83%A9%E3%82%A4%E3%83%96%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0%E3%82%B9/id6756641135?uo=2"
       },
       {
         "rank": 14,
-        "name": "Pokémon Sleep",
-        "publisher": "The Pokemon Company",
-        "url": "https://apps.apple.com/jp/app/pok%C3%A9mon-sleep/id1579464667?uo=2"
+        "name": "Fate/Grand Order",
+        "publisher": "Aniplex Inc.",
+        "url": "https://apps.apple.com/jp/app/fate-grand-order/id1015521325?uo=2"
       },
       {
         "rank": 15,
-        "name": "Disney Solitaire ディズニー ソリティア",
-        "publisher": "SuperPlay",
-        "url": "https://apps.apple.com/jp/app/disney-solitaire-%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC-%E3%82%BD%E3%83%AA%E3%83%86%E3%82%A3%E3%82%A2/id6475757306?uo=2"
+        "name": "LINE：ディズニー ツムツム",
+        "publisher": "LINE Corporation",
+        "url": "https://apps.apple.com/jp/app/line-%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC-%E3%83%84%E3%83%A0%E3%83%84%E3%83%A0/id724594093?uo=2"
       }
     ],
     "summary": {
@@ -2158,95 +2158,97 @@
   },
   "insights": {
     "by": "ai",
-    "generatedAt": "2026-12-26T02:18:39.860Z",
-    "model": "claude-opus-5-5",
+    "generatedAt": "2026-12-28T18:50:01.713Z",
+    "model": "claude-opus-5-6",
     "verdict": {
-      "headline": "출시 전 위시리스트가 매출을 정한다, 데모부터 만들어라",
-      "body": "30일간 인디 1,523개가 나왔지만 리뷰 10개 이상은 253개뿐이고, 돈은 출시 전에 수요를 쌓은 몇 작품에 몰렸다. Drunken Goddess Reflux는 출시 전 위시리스트 100만, Reshine은 플레이테스트와 데모로 10만을 모은 뒤 출시했다. 1인 개발 RTS Defilade도 위시리스트 20만을 안고 들어와 주간 매출 6위에 올랐다. AI 모방작이 늘수록 명확한 손맛을 가진 데모와 꾸준한 업데이트가 신뢰의 증거가 된다. 그러니 지금은 동작 하나가 재미있는 작은 게임을 골라 3~4개월 안에 데모를 내고, 한·일·영 3개 언어로 위시리스트를 쌓는 것부터 시작해야 한다."
+      "headline": "행사를 기다리지 말고, 직접 띄울 데모부터 만들어라",
+      "body": "스팀은 무료 대작, 할인 구작, 출시 전에 팬을 모은 소수 신작으로 돈이 몰리고 있다. 30일간 인디 1,498개 중 리뷰 10개를 넘긴 것은 245개뿐이고, 원인이 확인된 상위작은 대부분 출시 전에 영상·데모·테스트로 관심을 모았다. 지난 결론인 '데모부터'는 유효하지만, 2027년 2월 Next Fest가 취소됐다는 보도가 나와 행사에 기대는 계획은 위험해졌다. 그러니 언어 강점이 바로 무기가 되는 작은 추리 퍼즐을 1순위로 잡아 사건 하나를 먼저 완성하고, 모르는 사람에게 시험한 뒤 한·일·영 상점 페이지와 데모를 직접 띄워라."
     },
     "indie": {
-      "headline": "인디 매출은 출시 전 수요 싸움, 한 작품 착시는 걷어내야",
-      "conclusion": "상위 매출은 데모·플레이테스트로 위시리스트를 먼저 모은 작품이 차지했고, 대량 출시 장르는 중앙값이 $0이다. 장르 평균은 Drunken Goddess 한 작품이 왜곡하므로, 1인 개발자는 장르보다 '출시 전 수요를 만들 수 있는 구조'를 먼저 골라야 한다.",
+      "headline": "장르 붐은 착시, 팬을 먼저 모은 작품이 벌었다",
+      "conclusion": "장르 평균은 히트작 하나가 들고 나는 데 따라 몇 배씩 바뀌므로, 평균만 보고 장르를 고르면 안 된다. 상위작의 공통점은 장르가 아니라 한눈에 이해되는 소재와 출시 전에 쌓은 관심이다. 1인 개발자는 '짧은 영상이나 데모 하나로 설명되는가'를 첫 기준으로 삼아야 한다.",
       "flows": [
         {
-          "title": "Drunken Goddess 한 작품이 인디 매출을 좌우",
-          "evidence": "추정 매출 $6.0M으로 2위($565K)의 10배가 넘는다. 심리적 공포($6.2M, 1개당 $84K)와 로그라이트($6.2M, 1개당 $42K)의 합계 대부분이 이 게임이다.",
-          "why": "퍼블리셔 Alliance Arts 공지에 따르면 발표 3주 만에 위시리스트 30만을 넘겼고, 출시 닷새 전 100만을 넘겼다는 보도가 있다. 먼저 수요가 쌓였고, 출시일 동접 109,934명과 RTGame 영상 76.3만 회가 확산을 키워 12일 만에 300만 장을 팔았다(Steam 공지). 공개 데모는 방송 관리와 AI 모방 우려로 취소했다. 데이터의 유튜브 조회수가 전부 0인 것은 수집 오류로 보여, 화제성 비교는 조사 자료로만 했다. 지난 분석의 흐름이 그대로 이어졌다.",
+          "title": "로그라이트 붐이 아니라 Drunken Goddess 붐",
+          "evidence": "추정 매출 $6.3M으로 2위($565K)의 약 11배다. 이 게임을 빼면 1개당 매출은 로그라이트가 $46K에서 약 $2K로, 심리적 공포가 $95K에서 약 $5K로 떨어진다.",
+          "why": "먼저 쌓인 것은 출시 전 관심이다. Ludens 보도에 따르면 찜 목록이 공개 약 2주 만에 20만, 출시 닷새 전 100만을 넘었다. 그 위에 데모 취소를 둘러싼 보도, $4.99 가격, 입소문이 겹쳤다고 IGN은 봤고, 4Gamers는 방송 수익화를 허용한 규정도 확산을 도왔다고 전했다. 지난 분석의 쏠림이 그대로 이어졌고, 로그라이트의 1개당 매출이 $42K에서 $46K로 오른 것도 이 게임의 리뷰가 늘어난 영향으로 추정한다.",
           "confirmed": true,
           "sources": [
-            "https://alliance-arts.co.jp/en/news-detail/2824/",
-            "https://store.steampowered.com/news/app/4150720/view/746066581090468248",
-            "https://zero1gaming.io/news/drunken-goddess-reflux-three-million-copies-12-days"
+            "https://www.ludens.com.tw/pukey-goddess-shot-trick-1m-sales/",
+            "https://store.steampowered.com/news/group/9869/view/693154271938478771",
+            "https://www.4gamers.com.tw/news/detail/83843/pukey-goddess-shot-trick-1-million-sales-wishlist-conversion"
           ]
         },
         {
-          "title": "데모로 위시리스트를 쌓은 캐주얼 시뮬이 상위권",
-          "evidence": "시뮬레이션은 출시 439개 중 리뷰 10+ 110개, 중앙값 $105다. Reshine($551K), Jibbers($527K), Lost Bitcoin($393K)이 3~5위이고, Sandcastle($176K)이 새로 10위 안에 들었다.",
-          "why": "Steam 공지에 따르면 Reshine은 발표 10일 만에 위시리스트 1만, 6월 플레이테스트 뒤 4개월 안에 10만, 10월 데모 순서로 수요를 쌓았고, 상점 관리 없이 복원만 하는 단순한 설계를 내세웠다. Lost Bitcoin은 출시 3주 전 데모를, Jibbers는 출시 직전 무료 데모를 냈다. 다만 Jibbers는 할인가 $19.99 기간이 있어 정가 기준 추정치가 높게 잡혔을 수 있다. Sandcastle의 원인은 조사하지 못했다.",
+          "title": "좁은 팬층을 미리 잡으면 비싸도 팔린다",
+          "evidence": "Jibbers는 $24.99에 리뷰 1,005개로 $527K, Once,in Times of Chaos는 $13.99에 리뷰 1,924개로 $565K다. 리뷰가 2,449개로 더 많은 Lost Bitcoin은 $7.99라 $411K에 그쳤다.",
+          "why": "Jibbers는 스키 커뮤니티 Newschoolers 글에서 개발 영상, 체험판, 공개 테스트 순으로 팬을 모은 과정이 확인된다. Once는 GamerSky 보도 기준 찜 목록이 10만을 넘었고, Sohu 보도에 따르면 인기작 배우 3명의 재출연과 8월 데모가 있었다. 둘 다 이미 원하던 사람을 먼저 찾았고, 그래서 높은 가격도 통한 것으로 추정한다. 다만 두 게임 모두 출시 할인을 해서 실제 매출은 추정치보다 낮을 수 있다.",
           "confirmed": true,
           "sources": [
-            "https://store.steampowered.com/news/app/4253570/view/494974956983026103",
-            "https://store.steampowered.com/news/app/4253570/view/716791574974956150",
-            "https://store.steampowered.com/app/5533180/Lost_Bitcoin_Demo/"
+            "https://www.newschoolers.com/news/jibbers-the-ski-game-i-waited-30-years-for-is-finally-here.54233/",
+            "https://www.gamersky.com/news/202611/2242411.shtml",
+            "https://www.sohu.com/a/1111119572_121443915"
           ]
         },
         {
-          "title": "대량 출시 장르는 묻히고, 아이들러·협동은 식었다",
-          "evidence": "전략 374개(1개당 $2K), 퍼즐 293개($1K), 아케이드 215개($485)는 중앙값이 모두 $0이다. 아이들러 1개당 매출은 $8K→$2K, 온라인 협동은 $17K→$7K로 떨어졌다.",
-          "why": "전략·퍼즐·아케이드는 만들기 쉬운 만큼 출시가 몰려 대부분 리뷰 10개를 못 넘는 것으로 추정한다. 아이들러·협동의 하락은 30일 창이 밀리며 이전 히트작이 빠지고 새 히트가 Lost Bitcoin 정도에 그쳤기 때문으로 추정한다. 지난 분석의 '$5~8 인크리멘탈·협동이 번다'는 흐름은 상위작은 남았지만 평균은 꺾였다.",
+          "title": "시뮬은 넘치고, 아늑함 평균은 반토막 났다",
+          "evidence": "시뮬레이션은 433개로 가장 많지만 중앙값은 $105이고, 상위 20위 안의 7개가 장르 매출의 약 70%를 가져갔다. 아늑함은 1개당 $6K에서 $3K로 떨어졌고 전략·퍼즐·아케이드는 중앙값이 $0이다.",
+          "why": "아늑함의 하락은 수요가 식어서가 아니라 지난번 3위 Reshine($551K)이 이번 집계에서 빠진 탓으로 추정한다. 사라진 장르 매출이 이 게임 하나의 규모와 비슷하기 때문이다. 지난번에 권한 '복원 힐링 시뮬'의 근거도 한 작품에 기댄 것이었으므로 이번 제안에서 뺐다. 지난번 식었다고 본 온라인 협동은 $7K에서 $8K로 하락을 멈췄고, 아이들러는 $2K에 머물렀다.",
           "confirmed": false,
           "sources": []
         },
         {
-          "title": "AI·모방작이 혹평에도 팔리며 신뢰 비용을 키운다",
-          "evidence": "How to Hunt는 긍정률 22%인데도 리뷰 727개, 추정 매출 $107K로 12위다.",
-          "why": "Steam 커뮤니티 리뷰에는 AI로 만든 게임이라는 지적과 How to Fish 이용자층을 노렸다는 비판이 반복된다. 실제 AI 제작 여부는 확인되지 않았다. 같은 시기 Drunken Goddess는 AI 모방작 우려로 공개 데모를 취소했다. 비슷한 이름으로 첫 판매는 나오지만, 정직한 개발자에게는 데모 공개 방식과 차별점 증명 부담이 커졌다.",
+          "title": "AI로 출시가 쉬워지며 데모 무대가 흔들린다",
+          "evidence": "거의 AI로 만든 1인 개발작 Lost Bitcoin이 긍정 87%, $411K로 4위다. How to Hunt는 긍정 22%인데도 리뷰 727개, $107K로 10위에 들어, 화제와 만족이 따로 갔다.",
+          "why": "Geekiki에 따르면 Lost Bitcoin 개발자는 콘텐츠 대부분을 AI로 만들어 값이 싸다고 밝혔다. IGN은 밸브가 AI 게임 범람의 대응책을 찾는 가운데 2027년 2월 Next Fest가 취소됐다고 전했지만, 밸브의 공식 발표는 확인하지 못했다. 지난번에는 모방작의 신뢰 문제였는데, 이제는 데모를 알릴 행사까지 줄었다. How to Hunt가 혹평을 받은 이유는 이번 조사에서 확인하지 못했다.",
           "confirmed": true,
           "sources": [
-            "https://steamcommunity.com/app/5208540",
-            "https://store.steampowered.com/app/5208540/How_to_Hunt/"
+            "https://geekiki.com/blog/lost-bitcoin-jogo-feito-quase-todo-por-ia-bate-16-mil-jogadores-no-steam?lang=en",
+            "https://tech.yahoo.com/gaming/articles/indie-game-drunken-goddess-reflux-174905760.html"
           ]
         }
       ]
     },
     "market": {
-      "headline": "무료 라이브와 세일 구작이 상위, 틈은 수요 쌓은 신작뿐",
-      "conclusion": "스팀 상위는 무료 라이브 서비스와 겨울 할인 구작이 채웠고, 일본 모바일은 장기 IP가 막고 있다. 그 사이로 들어온 신작은 1인 개발 Defilade처럼 위시리스트를 미리 쌓은 경우뿐이라, 1인 개발자의 현실적 무대는 모바일이 아니라 스팀이다.",
+      "headline": "PC가 가장 빨리 크지만, 상위는 무료와 구작 몫",
+      "conclusion": "모바일이 시장의 절반을 넘지만 일본 상위권은 IP와 운영 규모의 싸움이라 1인 개발자가 들어갈 틈이 좁다. 성장률이 가장 높은 PC가 현실적인 무대이고, 이번 주 스팀 매출 TOP 10에 새로 든 게임이 없을 만큼 상위는 굳어 있다. 대작과 겨루지 말고 무료 데모로 문턱을 낮춘 뒤 작은 유료 게임으로 파는 길이 맞다.",
       "flows": [
         {
-          "title": "무료 라이브 서비스가 상위를 지키고 신작 F2P가 합류",
-          "evidence": "주간 매출 TOP 10 중 무료가 5개(CS2, PoE2, AION 2, Dota 2, ROB RUN)로 지난 7개에서 줄었다. PoE2는 최고 동접 425,430, ROB RUN은 324,095다.",
-          "why": "조사 자료에 따르면 PoE2는 2년 얼리 액세스를 끝내고 12월 11일 1.0을 무료로, 4개 플랫폼에 동시 출시했다. ROB RUN은 SteamDB 기준 평점이 약 49.7%로 갈리는데도 동접 30만 안팎을 유지한다. 무료 비중이 준 것은 ELDEN RING·BG3·FC 27이 새로 들어왔기 때문이다.",
-          "confirmed": true,
+          "title": "모바일이 절반, 성장률은 PC가 1위",
+          "evidence": "2026년 전망의 비중(전년 대비 변화율)은 모바일 52.9%(+7.7%), PC 20.5%(+8.8%), 콘솔 20.5%(+6.0%), 아케이드 6.2%(+4.0%)다. 금액은 차례로 1,221억, 474억, 473억, 142.3억 달러다.",
+          "why": "Newzoo 전망을 정리한 GameDev Reports에 따르면 PC는 2016년 이후 처음으로 콘솔을 근소하게 앞선다. PC가 더 빨리 크는 이유는 조사에서 확인하지 못했다. 무료 대작과 잦은 할인이 이용자를 붙잡은 영향으로 추정한다. 아케이드는 조사 기관이 달라 비중은 참고용이다.",
+          "confirmed": false,
           "sources": [
-            "https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-release-date-platforms-and-everything-ggg-has-confirmed-for-december-11",
-            "https://steamdb.info/app/4262460/charts/"
+            "https://gamedevreports.substack.com/p/newzoo-the-gaming-market-will-grow",
+            "https://www.thebusinessresearchcompany.com/report/arcade-gaming-global-market-report"
           ]
         },
         {
-          "title": "겨울 할인이 구작을 끌어올리고 신작 노출을 가린다",
-          "evidence": "ELDEN RING 4위, Baldur's Gate 3 9위, Cyberpunk 2077 12위, Red Dead Redemption 2 18위, Stardew Valley 23위가 TOP 30에 있다.",
-          "why": "Steam 겨울 할인이 12월 17일부터 2027년 1월 4일까지 진행 중이다(Steamworks). 개별 할인율과 순위 상승의 인과는 확인하지 못했다. 할인 기간에 소규모 신작이 묻히기 쉽다는 점은 추정이며, 상위 인디 대부분이 할인 전(11월 말~12월 초)에 출시한 것도 이와 맞는다.",
+          "title": "겨울 할인은 아껴 둔 할인일수록 세게 통했다",
+          "evidence": "2022년작 ELDEN RING이 주간 매출 4위로 유료 게임 1위다. Baldur's Gate 3(9위), Cyberpunk 2077(12위), Red Dead Redemption 2(18위)도 상위에 남았다.",
+          "why": "Steamworks 기준 겨울 할인은 12월 17일부터 1월 4일까지다. Pro-Gamer에 따르면 ELDEN RING은 35% 할인과 함께 107위에서 4위로 뛰었고, PCQuest는 올해 그전까지 한 번만 할인한 희소성을 이유로 봤다. 할인이 신작을 가린다는 지난 추정은 일부 약해졌다. 할인 중인 12월 22일에 나온 $29.99짜리 Subtransit Drive가 인디 9위에 들었기 때문이다.",
           "confirmed": true,
           "sources": [
             "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale",
-            "https://www.pcgamer.com/games/steam-winter-sale-2026-live/"
+            "https://pro-gamer.gg/elden-ring-tops-steam-paid-charts/",
+            "https://www.pcquest.com/gaming/steam-winter-sale-discounts-bestsellers-games-12939197"
           ]
         },
         {
-          "title": "1인 개발 RTS가 대작 사이에서 매출 6위",
-          "evidence": "얼리 액세스 신작 Defilade가 주간 매출 6위로, 같은 달 나온 Dawn of War IV(25위)보다 높다.",
-          "why": "PC Games 보도에 따르면 1인 개발자 Rynard가 약 18유로로 얼리 액세스를 시작했고, 출시 8주 전 이미 위시리스트 20만(SteamDB 43위)이었다. 데모 뒤 30번 넘게 업데이트하며 500건 이상 수정했다(GamerHeadlines). 스스로 엄폐하는 병사 AI라는 한 가지 차별점을 데모로 증명한 것이 먼저였다. Dawn of War IV의 영향은 근거가 없다.",
+          "title": "무료 전환과 무료 데모가 동접을 폭발시켰다",
+          "evidence": "주간 매출 TOP 10 중 5개, TOP 30 중 11개가 무료 게임이다. Path of Exile 2는 매출 2위에 동접 527,219명, 미출시작 ALL PASSENGERS BUCKLE UP은 데모만으로 199,611명을 모았다.",
+          "why": "MMOHuts에 따르면 Path of Exile 2는 12월 11일 무료 전환과 함께 새 막·직업·리그를 넣은 뒤 동접이 급증했다. 무료화와 새 콘텐츠 중 무엇이 더 컸는지는 나눌 수 없다. ALL PASSENGERS는 개발사가 찜 목록도 마케팅도 없이 시작했다고 밝혔고(Inven Global), 성탄절 이후 급증했다(Infobae). 위시리스트가 먼저라는 지난 결론의 예외지만, 긍정 평가가 42%라 화제가 매출로 이어질지는 아직 모른다.",
           "confirmed": true,
           "sources": [
-            "https://www.pcgames.de/Steam-Software-69900/News/Defilade-Early-Access-Steam-Launch-Date-Price-Content-Release-1562640/",
-            "https://gamerheadlines.com/defilade-game-spotlight/"
+            "https://mmohuts.com/news/path-of-exile-2-hits-new-steam-peak-after-free-to-play-launch",
+            "https://www.invenglobal.com/articles/30526/bonkworks-chaotic-airline-demo-all-passengers-buckle-up-passes-300000-on-steam",
+            "https://infobae.com/malditos-nerds/2026/12/28/all-passengers-buckle-up-se-convierte-en-la-demo-mas-jugada-de-la-historia-de-steam"
           ]
         },
         {
-          "title": "일본 모바일은 IP가 막고, 일본발 인디는 스팀으로",
-          "evidence": "일본 App Store 매출 TOP 15는 パズドラ, FGO, モンスト, グラブル 등 장기 IP가 대부분이다. 기사 목록에는 3월 'JAPAN INDIE GAME 祭' Steam 행사와 パズドラ 방치 게임의 Steam 진출이 있다.",
-          "why": "일본 모바일 순위의 원인은 조사하지 못했고, 장기 운영 IP가 신규 진입을 막는 구조로 추정한다. Drunken Goddess를 일본 퍼블리셔 Alliance Arts가 냈다는 점과 기사 흐름으로 보아, 일본 개발사의 인디 출구가 스팀으로 옮겨가는 것으로 추정한다. GTA VI는 콘솔 전용이라 PC 시장 영향은 불분명하다.",
+          "title": "일본 모바일과 콘솔 대작은 IP와 자본의 싸움",
+          "evidence": "일본 App Store 매출 TOP 15는 プロ野球スピリッツＡ, パズル＆ドラゴンズ, Fate/Grand Order 같은 스포츠·장기 IP가 대부분이다. GTA VI는 Take-Two 발표로 출시 전에만 3,250만 장을 팔았고 평론가 98점, 유저 6.3점으로 갈렸다.",
+          "why": "일본 순위의 원인은 조사하지 못했고, 오래 쌓은 팬층과 운영 규모가 신규 진입을 막는 것으로 추정한다. IP가 막는다는 지난 흐름은 이어졌다. GTA VI는 PC로 나오지 않아 스팀 순위에 없으며, 스팀 매출에 준 영향도 확인하지 못했다. 일본 시장은 모바일 대신 일본어를 지원하는 스팀 게임으로 노리는 편이 현실적이라고 본다.",
           "confirmed": false,
           "sources": []
         }
@@ -2254,207 +2256,203 @@
     },
     "ideas": [
       {
-        "title": "동작 하나로 끝나는 복원·청소 힐링 시뮬",
+        "title": "[1순위] 한·일·영 자료를 대조해 거짓을 찾는 추리 퍼즐",
         "genres": [
-          "시뮬레이션",
-          "아늑함",
-          "캐주얼",
-          "릴랙싱"
+          "미스터리",
+          "추리",
+          "숨은 그림 및 물체",
+          "퍼즐"
         ],
-        "why": "아늑함은 출시 173개로 시뮬레이션(439개)보다 경쟁이 덜하고 1개당 $6K를 유지했다. Reshine은 상점 관리 없이 복원만 하는 설계로 $551K(긍정 95%), Sandcastle도 $176K를 냈다. Reshine처럼 플레이테스트→데모로 위시리스트를 쌓는 경로가 확인된 장르다.",
-        "scope": "텍스처 페인팅·셰이더로 오브젝트를 닦고 고치는 핵심 동작 하나와 물건 5~8개짜리 데모를 3~4개월에, 물건 30개 내외 얼리 액세스를 8~10개월에 낸다. 한·일·영 동시 지원.",
+        "why": "숨은 그림은 72개 중 22개가 리뷰 10개를 넘겨 전체(1,498개 중 245개)보다 생존율이 약 두 배 높고, 긍정률 88%에 1개당 $5K다. 미스터리도 출시 69개로 적고 1개당 $6K이며, No Such Person은 $6.99로 리뷰 1,250개, $183K를 냈다. 통번역 경험을 살려 번역 차이 자체를 단서로 쓰면 AI 양산작이 따라 하기 어려운 차별점이 된다.",
+        "scope": "4주 안에 사건 1개로 재미를 시험하고, 3~4개월에 사건 2개짜리 데모, 7~9개월에 사건 6~8개짜리 첫 유료 버전을 낸다. 사건 데이터는 ScriptableObject로, 문장은 처음부터 3개 언어 표로 관리한다.",
         "references": [
-          "Reshine",
-          "Sandcastle"
+          "No Such Person"
         ],
-        "risks": "아늑함 중앙값은 $11이라, 위시리스트 없이 출시하면 묻힌다."
+        "risks": "No Such Person의 흥행 원인은 조사하지 못했고 미스터리 평균 긍정률이 77%로 낮으니, 첫 사건에서 외부 테스터가 막히거나 지루해하면 확장하지 말아야 한다."
       },
       {
-        "title": "2~4인 협동 인크리멘탈 자동화 채굴 게임",
+        "title": "동작 하나를 익히는 비주류 스포츠 물리 게임",
+        "genres": [
+          "물리",
+          "스포츠",
+          "시뮬레이션"
+        ],
+        "why": "물리는 출시 116개로 시뮬레이션(433개)보다 훨씬 적고 1개당 $11K다. Jibbers($527K)를 빼도 약 $7K로 시뮬레이션 평균($6K)에 뒤지지 않는다. Jibbers가 개발 영상과 테스트로 스키 팬을 먼저 모았듯, 게임이 드문 종목의 커뮤니티를 고르면 광고비 없이 첫 팬을 찾을 수 있다.",
+        "scope": "캐릭터 1명, 코스 1개, 기술 5~6개짜리 데모를 4~5개월에, 코스 4~5개와 기록 경쟁을 넣은 얼리 액세스를 10~12개월에 낸다. 멀티플레이는 첫 버전에서 뺀다.",
+        "references": [
+          "Jibbers",
+          "Sandcastle"
+        ],
+        "risks": "조작감이 전부인 장르라, 두 달 안에 맨 화면에서도 반복하고 싶은 움직임이 안 나오면 접어야 한다."
+      },
+      {
+        "title": "혼자서도 완결되는 짧은 해체·자동화 인크리멘탈",
         "genres": [
           "자동화",
           "인크리멘탈",
-          "온라인 협동"
+          "시뮬레이션"
         ],
-        "why": "자동화는 출시 65개로 적고, 리뷰 10+ 18개, 1개당 $8K, 중앙값 $84다. 온라인 협동은 중앙값 $210으로 장르 중 가장 높다. Lost Bitcoin($7.99, $393K)과 Put Out The Sun($8.99, $83K)이 이 조합으로 저가에도 리뷰를 모았고, Lost Bitcoin은 출시 3주 전 데모로 수요를 확인했다.",
-        "scope": "업그레이드 데이터는 ScriptableObject, 상태 흐름은 R3로 짜고, 솔로 플레이 데모를 4개월에, Steam P2P 협동을 붙인 얼리 액세스를 10~12개월에 낸다.",
+        "why": "자동화는 출시 64개로 적은 편이고 19개가 리뷰 10개를 넘겼으며 1개당 $9K다. Lost Bitcoin($7.99, $411K)과 Put Out The Sun($8.99, $92K)은 수작업이 자동화로 바뀌는 재미가 저가에서 통함을 보여준다. 온라인 협동은 중앙값이 $210으로 가장 높지만 신입 1인에게는 네트워크 부담이 커서, 지난 제안과 달리 솔로 완성을 먼저 둔다.",
+        "scope": "작업장 1곳과 업그레이드 20~30개짜리 데모를 3개월에, 4~5시간 분량의 첫 버전을 6~8개월에 낸다. 수치 균형은 Unity Test Framework로 자동 점검하고, 협동은 반응이 확인된 뒤 붙인다.",
         "references": [
           "Lost Bitcoin",
           "Put Out The Sun"
         ],
-        "risks": "아이들러($8K→$2K)와 온라인 협동($17K→$7K)의 1개당 매출이 꺾여 과열 신호가 있고, 협동 네트워킹은 신입 1인에게 일정 지연 위험이 크다."
-      },
-      {
-        "title": "한·일·영 동시 출시 단서 찾기 추리 퍼즐",
-        "genres": [
-          "미스터리",
-          "퍼즐",
-          "숨은 그림 및 물체",
-          "추리"
-        ],
-        "why": "숨은 그림 장르는 출시 70개 중 22개가 리뷰 10+를 넘겨 평균(1,523개 중 253개)보다 생존율이 높고 중앙값 $137, 긍정률 88%다. No Such Person은 $6.99로 리뷰 1,141개, $167K(긍정 93%)를 냈다. 일본어 N1 능력으로 텍스트 현지화 비용을 줄이면 일본 스팀 이용자까지 노릴 수 있다.",
-        "scope": "사건 2~3개짜리 데모를 3개월에, 사건 8~10개 정식판을 6~9개월에 낸다. 텍스트는 처음부터 3개 언어 테이블로 관리한다.",
-        "references": [
-          "No Such Person"
-        ],
-        "risks": "미스터리 평균 긍정률이 75%로 낮아 이야기 완성도에 대한 기대가 높고, 텍스트 양이 늘면 일정이 쉽게 밀린다."
+        "risks": "Lost Bitcoin을 빼면 자동화의 1개당 매출은 약 $2K로 떨어지고 AI로 만든 저가작과 겹치기 쉬우니, 소재와 손맛이 다르지 않으면 피해야 한다."
       }
     ],
     "sourceTitles": {
-      "https://alliance-arts.co.jp/en/news-detail/2824/": "『Drunken Goddess Reflux』Announced & Wishlist hits over 300,000!",
-      "https://store.steampowered.com/news/app/4150720/view/746066581090468248": "Drunken Goddess Reflux - Change to the Demo Release Plan for Drunken Goddess Reflux - Steam News",
-      "https://zero1gaming.io/news/drunken-goddess-reflux-three-million-copies-12-days": "Drunken Goddess Reflux Sells 3 Million Copies in 12 Days",
-      "https://store.steampowered.com/news/app/4253570/view/494974956983026103": "Reshine - Announcing Reshine! - Steam News",
-      "https://store.steampowered.com/news/app/4253570/view/716791574974956150": "Reshine - The Reshine demo is coming to Steam on October 19th! - Steam News",
-      "https://store.steampowered.com/app/5533180/Lost_Bitcoin_Demo/": "Lost Bitcoin Demo on Steam",
-      "https://steamcommunity.com/app/5208540": "Steam Community :: How to Hunt",
-      "https://store.steampowered.com/app/5208540/How_to_Hunt/": "How to Hunt on Steam",
-      "https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-release-date-platforms-and-everything-ggg-has-confirmed-for-december-11": "Path of Exile 2 1.0 Release Date, Platforms and Everything GGG Has Confirmed for December 11",
-      "https://steamdb.info/app/4262460/charts/": "ROB RUN Steam Charts · SteamDB",
+      "https://www.ludens.com.tw/pukey-goddess-shot-trick-1m-sales/": "《酒鬼女神的酒詭》銷量突破 100 萬套 Steam 同時在線峰值 12.8 萬人 - Ludens Media",
+      "https://store.steampowered.com/news/group/9869/view/693154271938478771": "IGN - Indie Game Drunken Goddess Reflux Sells 1 Million Copies After Canceling Demo to Prevent AI Cloning - Steam News",
+      "https://www.4gamers.com.tw/news/detail/83843/pukey-goddess-shot-trick-1-million-sales-wishlist-conversion": "《酒鬼女神的酒詭》Steam上線單日內突破百萬銷量 舉辦首次發售紀念快閃店",
+      "https://www.newschoolers.com/news/jibbers-the-ski-game-i-waited-30-years-for-is-finally-here.54233/": "I Waited 30 Years for this Ski Game to be Made",
+      "https://www.gamersky.com/news/202611/2242411.shtml": "知名美人大回归！国产新游《隐藏真探》愿望单突破10万 感谢玩家 _ 游民星空 GamerSky.com",
+      "https://www.sohu.com/a/1111119572_121443915": "以文艺新形态讲谍战故事 真人互动影游探索新融合表达_安泳_田倚凡_潘铭允",
+      "https://geekiki.com/blog/lost-bitcoin-jogo-feito-quase-todo-por-ia-bate-16-mil-jogadores-no-steam?lang=en": "Lost Bitcoin: AI-made game hits 16,000 on Steam",
+      "https://tech.yahoo.com/gaming/articles/indie-game-drunken-goddess-reflux-174905760.html": "Indie Game Drunken Goddess Reflux Sells 1 Million Copies After Canceling Demo to Prevent AI Cloning",
+      "https://gamedevreports.substack.com/p/newzoo-the-gaming-market-will-grow": "Newzoo: The Gaming Market Will Grow to $216.9 Billion in 2026",
+      "https://www.thebusinessresearchcompany.com/report/arcade-gaming-global-market-report": "Arcade Gaming Market Size & Share Report 2026-2030",
       "https://partner.steamgames.com/doc/marketing/upcoming_events/2026_winter_sale": "Steam Winter Sale 2026 (Steamworks Documentation)",
-      "https://www.pcgamer.com/games/steam-winter-sale-2026-live/": "The Steam Winter Sale returns for 2026",
-      "https://www.pcgames.de/Steam-Software-69900/News/Defilade-Early-Access-Steam-Launch-Date-Price-Content-Release-1562640/": "Defilade in Early Acess: Everything to know about the new RTS on Steam",
-      "https://gamerheadlines.com/defilade-game-spotlight/": "Defilade Game Spotlight: Smart Soldiers RTS On Steam"
+      "https://pro-gamer.gg/elden-ring-tops-steam-paid-charts/": "Elden Ring Jumps 103 Spots to Top Steam's Paid Charts",
+      "https://www.pcquest.com/gaming/steam-winter-sale-discounts-bestsellers-games-12939197": "Steam Winter Sale: Is a bigger discount always better?",
+      "https://mmohuts.com/news/path-of-exile-2-hits-new-steam-peak-after-free-to-play-launch": "Path of Exile 2 Hits New Steam Peak After Free-to-Play Launch",
+      "https://www.invenglobal.com/articles/30526/bonkworks-chaotic-airline-demo-all-passengers-buckle-up-passes-300000-on-steam": "Bonkworks' chaotic airline demo ALL PASSENGERS BUCKLE UP passes 300,000 on Steam - Inven Global",
+      "https://infobae.com/malditos-nerds/2026/12/28/all-passengers-buckle-up-se-convierte-en-la-demo-mas-jugada-de-la-historia-de-steam": "‘All Passengers Buckle Up’ se convierte en la demo más jugada de la historia de Steam - Infobae"
     },
     "basis": {
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "genres": [
         {
           "en": "Simulation",
           "name": "시뮬레이션",
-          "releases": 439,
-          "perRelease": 6956
+          "releases": 433,
+          "perRelease": 5915
         },
         {
           "en": "Strategy",
           "name": "전략",
-          "releases": 374,
-          "perRelease": 1774
+          "releases": 376,
+          "perRelease": 1728
         },
         {
           "en": "Puzzle",
           "name": "퍼즐",
-          "releases": 293,
-          "perRelease": 1441
+          "releases": 292,
+          "perRelease": 1232
         },
         {
           "en": "Arcade",
           "name": "아케이드",
-          "releases": 215,
-          "perRelease": 485
+          "releases": 208,
+          "perRelease": 448
         },
         {
           "en": "Cozy",
           "name": "아늑함",
-          "releases": 173,
-          "perRelease": 5883
-        },
-        {
-          "en": "Roguelite",
-          "name": "로그라이트",
-          "releases": 147,
-          "perRelease": 42167
+          "releases": 169,
+          "perRelease": 2899
         },
         {
           "en": "Idler",
           "name": "아이들러",
-          "releases": 147,
-          "perRelease": 1657
+          "releases": 149,
+          "perRelease": 1702
+        },
+        {
+          "en": "Roguelite",
+          "name": "로그라이트",
+          "releases": 143,
+          "perRelease": 45598
         },
         {
           "en": "RPG",
           "name": "RPG",
-          "releases": 138,
-          "perRelease": 6781
+          "releases": 134,
+          "perRelease": 5747
         },
         {
           "en": "Management",
           "name": "경영",
-          "releases": 133,
-          "perRelease": 3314
+          "releases": 125,
+          "perRelease": 3543
         },
         {
           "en": "Physics",
           "name": "물리",
-          "releases": 123,
-          "perRelease": 9746
+          "releases": 116,
+          "perRelease": 10778
         },
         {
           "en": "Roguelike",
           "name": "로그라이크",
-          "releases": 111,
-          "perRelease": 3128
-        },
-        {
-          "en": "Horror",
-          "name": "공포",
-          "releases": 102,
-          "perRelease": 1816
+          "releases": 106,
+          "perRelease": 2808
         },
         {
           "en": "Point & Click",
           "name": "포인트 앤드 클릭",
-          "releases": 95,
-          "perRelease": 2575
+          "releases": 104,
+          "perRelease": 2611
+        },
+        {
+          "en": "Horror",
+          "name": "공포",
+          "releases": 94,
+          "perRelease": 2159
         },
         {
           "en": "Online Co-Op",
           "name": "온라인 협동",
-          "releases": 90,
-          "perRelease": 7143
-        },
-        {
-          "en": "Action Roguelike",
-          "name": "액션 로그라이크",
-          "releases": 86,
-          "perRelease": 2720
+          "releases": 85,
+          "perRelease": 7837
         },
         {
           "en": "Sandbox",
           "name": "샌드박스",
-          "releases": 84,
-          "perRelease": 10555
+          "releases": 83,
+          "perRelease": 10708
         },
         {
           "en": "Card Game",
           "name": "카드 게임",
           "releases": 82,
-          "perRelease": 430
+          "perRelease": 417
+        },
+        {
+          "en": "Action Roguelike",
+          "name": "액션 로그라이크",
+          "releases": 81,
+          "perRelease": 3009
         },
         {
           "en": "Party Game",
           "name": "파티 게임",
           "releases": 81,
-          "perRelease": 673
+          "perRelease": 643
         },
         {
           "en": "Turn-Based Strategy",
           "name": "턴제 전략",
-          "releases": 79,
-          "perRelease": 940
+          "releases": 76,
+          "perRelease": 402
         },
         {
-          "en": "Psychological Horror",
-          "name": "심리적 공포",
-          "releases": 74,
-          "perRelease": 84350
+          "en": "Hidden Object",
+          "name": "숨은 그림 및 물체",
+          "releases": 72,
+          "perRelease": 4652
         }
       ],
       "topGames": [
         {
           "name": "Drunken Goddess Reflux",
-          "revenue": 5967476,
-          "reviews": 56947
+          "revenue": 6277655,
+          "reviews": 59907
         },
         {
           "name": "Once,in Times of Chaos",
           "revenue": 565252,
           "reviews": 1924
-        },
-        {
-          "name": "Reshine",
-          "revenue": 550909,
-          "reviews": 2626
         },
         {
           "name": "Jibbers",
@@ -2463,33 +2461,38 @@
         },
         {
           "name": "Lost Bitcoin",
-          "revenue": 392796,
-          "reviews": 2341
+          "revenue": 410918,
+          "reviews": 2449
         },
         {
           "name": "World League Football",
-          "revenue": 299347,
-          "reviews": 839
-        },
-        {
-          "name": "lucky me",
-          "revenue": 179769,
-          "reviews": 659
+          "revenue": 339664,
+          "reviews": 952
         },
         {
           "name": "Sandcastle",
-          "revenue": 176433,
-          "reviews": 841
+          "revenue": 189440,
+          "reviews": 903
         },
         {
           "name": "No Such Person",
-          "revenue": 167487,
-          "reviews": 1141
+          "revenue": 183488,
+          "reviews": 1250
         },
         {
           "name": "CRYMELIGHT",
-          "revenue": 147346,
-          "reviews": 351
+          "revenue": 151544,
+          "reviews": 361
+        },
+        {
+          "name": "Subtransit Drive",
+          "revenue": 145481,
+          "reviews": 231
+        },
+        {
+          "name": "How to Hunt",
+          "revenue": 106716,
+          "reviews": 727
         }
       ],
       "sellers": [
@@ -2506,12 +2509,130 @@
       ]
     }
   },
+  "notes": "전체 게임 시장(모바일, 콘솔, PC, 아케이드 등등)을 원형 그래프로 만들어서 띄워주면 좋을거 같음. 변형률도 한번에 띄워주고.",
   "majors": {
-    "generatedAt": "2026-12-26T02:14:41.092Z",
-    "model": "claude-sonnet-5-5",
+    "generatedAt": "2026-12-28T18:45:32.854Z",
+    "model": "claude-opus-5-6",
     "days": 45,
-    "headline": "GTA VI가 평점·방송·판매 모두 압도, 유저 점수만 6점대로 갈려",
+    "headline": "GTA 6가 평점·방송·판매 압도. 2026년 시장 전망: 모바일 1,221억 달러(52.9%, 전년 대비 +7.7%), PC 474억 달러(20.5%, +8.8%), 콘솔 473억 달러(20.5%, +6.0%), 아케이드 142.3억 달러(6.2%, +4.0%) ※아케이드는 조사 기관이 달라 비중은 참고용",
     "games": [
+      {
+        "name": "Path of Exile 2",
+        "released": "2026-12-11",
+        "platforms": [
+          "PC",
+          "PS5",
+          "Xbox"
+        ],
+        "studio": "Grinding Gear Games (퍼블리셔 미확인)",
+        "critic": null,
+        "user": {
+          "score": 7.5,
+          "outOf": 10,
+          "outlet": "Metacritic",
+          "count": 190
+        },
+        "steam": null,
+        "streams": {
+          "peak": 624067,
+          "scope": "Twitch",
+          "source": "SullyGnome"
+        },
+        "sales": null,
+        "summary": "1.0 정식 출시로, 12월 24일 스팀 판매 순위 1위에 올랐고 12월 Twitch 시청 시간은 약 3,763만 시간으로 7위였습니다. 평론가·유저 점수와 호평·혹평 내용, 최고 동시 시청자, 판매량은 확인하지 못했습니다.",
+        "sources": [
+          "https://www.videogameschronicle.com/guide/upcoming-game-release-dates-schedule/",
+          "https://www.talkesport.com/news/december-2026-video-game-releases/",
+          "https://www.twitchmetrics.net/games/viewership",
+          "https://trendoday.com/steam/top-sellers/2026/12/24",
+          "https://www.metacritic.com/game/path-of-exile-2/",
+          "https://sullygnome.com/game/path_of_exile_2"
+        ]
+      },
+      {
+        "name": "Professor Layton and the New World of Steam (레이튼 교수와 증기의 신세계)",
+        "released": "2026-12-09",
+        "platforms": [
+          "Nintendo Switch",
+          "Nintendo Switch 2",
+          "PS5",
+          "PC"
+        ],
+        "studio": "Level-5",
+        "critic": null,
+        "user": {
+          "score": 6.8,
+          "outOf": 10,
+          "outlet": "Metacritic",
+          "count": 101
+        },
+        "steam": null,
+        "streams": {
+          "peak": 3200,
+          "scope": "Twitch 단독 (역대 최고, 달성 날짜 미확인)",
+          "source": "SteamDB (플레이어 수가 아닌 Twitch 시청자 수 항목)"
+        },
+        "sales": null,
+        "summary": "미주는 12월 9일, 일본은 12월 10일에 출시됐습니다. 평론가·유저 점수와 호평·혹평 내용을 확인하지 못해 양쪽 반응의 차이는 비교할 수 없습니다.",
+        "sources": [
+          "https://howtovideogame.com/games-coming-out-december-2026/",
+          "https://en.wikipedia.org/wiki/Professor_Layton_and_the_New_World_of_Steam",
+          "https://www.metacritic.com/game/professor-layton-and-the-new-world-of-steam/",
+          "https://steamdb.info/app/3384600/charts/"
+        ]
+      },
+      {
+        "name": "Warhammer 40,000: Dawn of War IV",
+        "released": "2026-12-03",
+        "platforms": [
+          "PC"
+        ],
+        "studio": "KING Art (퍼블리셔 미확인)",
+        "critic": null,
+        "user": {
+          "score": 8.9,
+          "outOf": 10,
+          "outlet": "Metacritic",
+          "count": 34
+        },
+        "steam": null,
+        "streams": null,
+        "sales": null,
+        "summary": "12월 3일 PC로 출시됐습니다. 평론가·유저 점수, 스팀 평가, 호평·혹평 내용을 확인하지 못해 양쪽 반응의 차이는 비교할 수 없습니다.",
+        "sources": [
+          "https://steamdb.info/topsellers/2026W50/",
+          "https://www.videogameschronicle.com/guide/upcoming-game-release-dates-schedule/",
+          "https://www.metacritic.com/game/warhammer-40000-dawn-of-war-iv/user-reviews/"
+        ]
+      },
+      {
+        "name": "Dragon Quest Monsters: The Withered World",
+        "released": "2026-12-03",
+        "platforms": [
+          "PC",
+          "PS5",
+          "Xbox",
+          "Nintendo Switch",
+          "Nintendo Switch 2"
+        ],
+        "studio": "Square Enix",
+        "critic": {
+          "score": 76,
+          "outOf": 100,
+          "outlet": "Metacritic (스위치 2판, 12월 8일 기준, 매체 인용)",
+          "count": null
+        },
+        "user": null,
+        "steam": null,
+        "streams": null,
+        "sales": null,
+        "summary": "스위치 2판이 12월 8일 기준 Metacritic 평론가 점수 76점을 받았습니다. 유저 점수와 구체적인 호평·혹평 내용은 확인하지 못해 평론가와 유저 반응의 차이는 비교할 수 없습니다.",
+        "sources": [
+          "https://www.videogameschronicle.com/guide/upcoming-game-release-dates-schedule/",
+          "https://steamdb.info/topsellers/2026W50/",
+          "https://gamertagmythras.com/blog/gaming-events/best-new-games-december-2026"
+        ]
+      },
       {
         "name": "Grand Theft Auto VI",
         "released": "2026-11-19",
@@ -2523,168 +2644,91 @@
         "critic": {
           "score": 98,
           "outOf": 100,
-          "outlet": "Metacritic (PS5)",
+          "outlet": "Metacritic (PS5판, 매체 인용)",
           "count": 161
         },
         "user": {
           "score": 6.3,
           "outOf": 10,
-          "outlet": "Metacritic (PS5, 12-20 기준)",
-          "count": 136557
+          "outlet": "Metacritic (PS5판, 매체 인용)",
+          "count": 137910
         },
         "steam": null,
         "streams": {
-          "peak": 7914273,
-          "scope": "여러 플랫폼 합산(출시 후 24시간, 잠정치)",
+          "peak": 7915475,
+          "scope": "전체 플랫폼 합산 (Twitch 단독 3,313,371명)",
           "source": "Streams Charts"
         },
-        "sales": "Take-Two 공식 발표(11-20): 사전 판매 3,250만 장, 출시 당일 전 세계 소매 매출 37.9억 달러(회사 추정치, 순예약매출 아님). Alinea Analytics 서드파티 추정은 12-15 기준 6,140만 장·54억 달러로 공식 수치가 아니며 집계 기준이 달라 직접 비교는 어렵습니다.",
-        "summary": "오픈월드와 Jason·Lucia 두 주인공의 관계가 호평받았고, 시리즈의 익숙한 문제와 30fps 제한은 아쉬운 점으로 꼽혔습니다. 평론가 점수는 출시 직후 99에서 98로 내려갔지만 여전히 대부분 긍정인 반면, Metacritic 유저 점수는 개봉 때 5.2에서 6.3까지만 회복했습니다. 리뷰 폭탄 정황과 버그·성능·시리즈 변화에 대한 실제 불만이 섞여 있으나 비중은 확인되지 않았습니다.",
+        "sales": "Take-Two 발표: 출시 전 3,250만 장, 첫날 소매 매출 37.9억 달러 / Alinea Analytics 추정: 첫 주 5,300만 장, 47억 달러 (Take-Two 미확인)",
+        "summary": "평론가들은 배경인 레오니다와 두 주인공을 호평했고, 60fps 모드가 없는 점과 30fps 아래로 떨어지는 프레임을 지적했습니다. 평론가 점수는 98점이지만 유저 점수는 6.3점으로 크게 갈립니다. 유저 점수가 낮은 데에는 리뷰 폭탄 의혹과 함께 버그, 성능, 시리즈 변화에 대한 실제 불만도 있습니다.",
         "sources": [
           "https://gtamap.io/gta-6-reviews/",
-          "https://hudwire.com/gta-6-reviews-roundup/",
-          "https://streamscharts.com/news/gta-6-streaming-records",
-          "https://endgametools.com/en/gta-6/news/gta-6-sales"
-        ]
-      },
-      {
-        "name": "Path of Exile 2 1.0",
-        "released": "2026-12-11",
-        "platforms": [
-          "PS5",
-          "Xbox Series X|S",
-          "PC"
-        ],
-        "studio": "확인 못 함",
-        "critic": null,
-        "user": {
-          "score": 7.7,
-          "outOf": 10,
-          "outlet": "Metacritic",
-          "count": 164
-        },
-        "steam": null,
-        "streams": {
-          "peak": 623315,
-          "scope": "Twitch 단독, 2026년 12월 월간 집계(진행 중)",
-          "source": "Streams Charts"
-        },
-        "sales": null,
-        "summary": "2024년 12월 얼리 액세스 이후 정식 출시된 작품입니다. 평점과 유저 반응은 검색 한도로 확인하지 못했습니다.",
-        "sources": [
-          "https://www.gamesradar.com/games/top-games-releasing-december-2026/",
-          "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/",
-          "https://www.metacritic.com/game/path-of-exile-2/user-reviews/",
-          "https://streamscharts.com/games/path-of-exile-2/statistics"
-        ]
-      },
-      {
-        "name": "Professor Layton and the New World of Steam",
-        "released": "2026-12-10",
-        "platforms": [
-          "PS5",
-          "Switch 2",
-          "Switch",
-          "PC"
-        ],
-        "studio": "확인 못 함",
-        "critic": null,
-        "user": null,
-        "steam": null,
-        "streams": {
-          "peak": 3200,
-          "scope": "Twitch (SteamDB 기준 Twitch 역대 최고 시청자)",
-          "source": "SteamDB"
-        },
-        "sales": null,
-        "summary": "일정표에서 날짜와 플랫폼만 확인했습니다. 평점, 유저 반응, 판매는 확인하지 못했습니다.",
-        "sources": [
-          "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/",
-          "https://steamdb.info/app/3384600/charts/",
-          "https://www.metacritic.com/game/professor-layton-and-the-new-world-of-steam/"
-        ]
-      },
-      {
-        "name": "Warhammer 40,000: Dawn of War IV",
-        "released": "2026-12-03",
-        "platforms": [
-          "PC"
-        ],
-        "studio": "확인 못 함",
-        "critic": null,
-        "user": null,
-        "steam": null,
-        "streams": null,
-        "sales": null,
-        "summary": "Metacritic에서 PC Games 매체가 85점을 준 것은 확인했지만 개별 매체 점수라 전체 Metascore로 쓰지 않았습니다. 유저 반응은 확인하지 못했습니다.",
-        "sources": [
-          "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/",
-          "https://www.metacritic.com/publication/pc-games/"
-        ]
-      },
-      {
-        "name": "Dragon Quest Monsters: The Withered World",
-        "released": "2026-12-03",
-        "platforms": [
-          "PS5",
-          "Switch 2",
-          "Switch"
-        ],
-        "studio": "확인 못 함",
-        "critic": null,
-        "user": null,
-        "steam": null,
-        "streams": null,
-        "sales": null,
-        "summary": "일정표에서 날짜와 플랫폼만 확인했습니다. 평점, 유저 반응, 판매는 확인하지 못했습니다.",
-        "sources": [
-          "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/"
+          "https://streamscharts.com/specials/gta6",
+          "https://leonidabay.com/en/gta-6-sales",
+          "https://outputlag.com/news/gta-6-review-roundup/"
         ]
       }
     ],
     "upcoming": [
       {
-        "name": "Danganronpa 2×2",
-        "date": "2027-01-14",
-        "platforms": []
+        "name": "Ananta",
+        "date": "2027-01-15",
+        "platforms": [
+          "PS5",
+          "PC",
+          "iOS",
+          "Android"
+        ]
       },
       {
         "name": "Stranger Than Heaven",
         "date": "2027-01-15",
-        "platforms": []
-      },
-      {
-        "name": "Titan Quest 2",
-        "date": "2027-01-19",
         "platforms": [
           "PS5",
-          "Xbox Series X|S",
+          "Xbox",
           "PC"
         ]
       },
       {
-        "name": "Panzer Dragoon II Zwei: Remake",
-        "date": "2027-01-21",
+        "name": "Forza Horizon 6 (PS5 이식)",
+        "date": "2027-01-26",
         "platforms": [
-          "PS5",
-          "Xbox",
-          "Switch 2",
-          "PC"
+          "PS5"
+        ]
+      },
+      {
+        "name": "Metroid Ravenous",
+        "date": "2027-01-28",
+        "platforms": [
+          "Nintendo Switch 2"
+        ]
+      },
+      {
+        "name": "Until Dawn 2",
+        "date": "2027-01-28",
+        "platforms": [
+          "PS5"
         ]
       }
     ],
     "sourceTitles": {
+      "https://www.videogameschronicle.com/guide/upcoming-game-release-dates-schedule/": "Video Game Release Dates 2026: New Games Coming in October, November & December",
+      "https://www.talkesport.com/news/december-2026-video-game-releases/": "Every Major Game Release in December 2026: Full List and Release Dates",
+      "https://gamertagmythras.com/blog/gaming-events/best-new-games-december-2026": "New Games December 2026: The Biggest Releases and Dates",
+      "https://outputlag.com/news/gta-6-review-roundup/": "GTA 6 review roundup: 99 on Metacritic, and not a single mixed or negative review",
       "https://gtamap.io/gta-6-reviews/": "GTA 6 Reviews, Metacritic Score & Buying Guide",
-      "https://www.gamesradar.com/games/top-games-releasing-december-2026/": "The 5 top games you need to play in December 2026",
-      "https://www.gamespot.com/articles/2026-upcoming-games-release-schedule/1100-6534941/": "2026 Upcoming Games Release Schedule - GameSpot",
-      "https://www.metacritic.com/publication/pc-games/": "PC Games Reviews - Metacritic",
-      "https://hudwire.com/gta-6-reviews-roundup/": "GTA 6 Reviews: Metacritic 98, User Score 6.3, OpenCritic 98",
-      "https://streamscharts.com/news/gta-6-streaming-records": "GTA 6 Streaming Records: Twitch, Kick & Launch Stats",
-      "https://endgametools.com/en/gta-6/news/gta-6-sales": "GTA 6 sales: 32.5 million copies and $3.79 billion on day one",
-      "https://www.metacritic.com/game/path-of-exile-2/user-reviews/": "Path of Exile 2 User Reviews - Metacritic",
-      "https://streamscharts.com/games/path-of-exile-2/statistics": "Path of Exile 2 Detailed Stats and Analytics on Twitch",
+      "https://howtovideogame.com/games-coming-out-december-2026/": "20 Biggest Games Coming Out in December 2026, Ranked",
+      "https://streamscharts.com/specials/gta6": "GTA 6 Twitch Viewers & Streaming Records: Live Stats",
+      "https://www.twitchmetrics.net/games/viewership": "The Most Watched Games on Twitch, December 2026",
+      "https://steamdb.info/topsellers/2026W50/": "Steam Weekly Global Top Sellers for the week of 1 Dec — 8 December 2026 · SteamDB",
+      "https://en.wikipedia.org/wiki/Professor_Layton_and_the_New_World_of_Steam": "Professor Layton and the New World of Steam",
+      "https://trendoday.com/steam/top-sellers/2026/12/24": "Steam Top Sellers",
+      "https://leonidabay.com/en/gta-6-sales": "GTA 6 sales: how many copies it has sold · Leonida Bay",
+      "https://www.metacritic.com/game/path-of-exile-2/": "Path of Exile 2 Reviews - Metacritic",
+      "https://sullygnome.com/game/path_of_exile_2": "Path of Exile 2 - Twitch statistics, channels & viewers - SullyGnome",
       "https://www.metacritic.com/game/professor-layton-and-the-new-world-of-steam/": "Professor Layton and the New World of Steam Reviews - Metacritic",
-      "https://steamdb.info/app/3384600/charts/": "Professor Layton and the New World of Steam Steam Charts · SteamDB"
+      "https://steamdb.info/app/3384600/charts/": "Professor Layton and the New World of Steam Steam Charts · SteamDB",
+      "https://www.metacritic.com/game/warhammer-40000-dawn-of-war-iv/user-reviews/": "Warhammer 40,000: Dawn of War IV User Reviews - Metacritic"
     }
   },
   "sources": {
