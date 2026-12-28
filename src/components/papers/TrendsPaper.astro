@@ -1,5 +1,6 @@
 ---
 // 게임 트렌드 리포트 — 신문 1면. 데이터: scripts/trends (스팀 공식 API · SteamSpy · Apple · YouTube)
+// '새로 분석하기' 는 개선사항을 담은 GitHub 이슈 화면을 연다. 올리면 trends.yml 이 리포트를 새로 쓴다
 import Sprite from '../Sprite.astro';
 import TrendInsight from '../TrendInsight.astro';
 import config from '../../../config/trends.mjs';
@@ -18,7 +19,7 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
 
 <header class="masthead">
   <p class="masthead-kicker">
-    <Sprite name="chart" scale={2} /> 주간 게임 시장 리포트
+    <Sprite name="chart" scale={2} /> 게임 시장 리포트
   </p>
   <h2>GAME TREND REPORT</h2>
   <p class="masthead-meta">
@@ -33,6 +34,13 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
     <a href="#trend-ideas">만들어 볼 게임</a>
   </nav>
 </header>
+
+<form class="trend-request" action={`${config.repo}/issues/new`} method="get" target="_blank">
+  <input type="hidden" name="title" value="[게임 트렌드] 새로 분석하기" />
+  {/* 지난번에 반영한 개선사항이 그대로 들어 있어서 이어서 고친다. 주소에 실려 가니 길이를 막는다 (한글 750자까지 확인) */}
+  <textarea name="body" rows="2" maxlength="600" placeholder="개선사항" aria-label="개선사항">{trends.notes}</textarea>
+  <button class="px-btn" type="submit">새로 분석하기</button>
+</form>
 
 {
   insights.verdict && (
@@ -248,7 +256,7 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
         )
       }
       <p class="method">
-        {formatDate(majors.generatedAt)} · {majors.model} 웹 검색 조사 (최근 {majors.days}일 출시작, {config.majors.everyDays}일마다 갱신) · 점수·시청자 수는 기사와 집계 사이트 기준이라 출처마다
+        {formatDate(majors.generatedAt)} · {majors.model} 웹 검색 조사 (최근 {majors.days}일 출시작) · 점수·시청자 수는 기사와 집계 사이트 기준이라 출처마다
         다를 수 있어요
       </p>
     </section>
@@ -381,7 +389,7 @@ const percent = (value: number, max: number) => Math.max(2, Math.round((value / 
   {
     insights.by === 'ai' && insights.generatedAt && (
       <p class="method">
-        {formatDate(insights.generatedAt)} · {insights.model} 분석 ({config.aiEveryDays}일마다 갱신){insights.verdict && ' · 원인은 웹 검색으로 조사, 확인 못 한 것은 추정'}
+        {formatDate(insights.generatedAt)} · {insights.model} 분석{insights.verdict && ' · 원인은 웹 검색으로 조사, 확인 못 한 것은 추정'}
       </p>
     )
   }

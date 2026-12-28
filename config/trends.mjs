@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * 게임 트렌드 분석 — GitHub Actions 가 매일 `npm run trends` 로 만든다.
+ * 게임 트렌드 분석 — 리포트의 '새로 분석하기' 버튼을 누르면 GitHub Actions(trends.yml)가 `npm run trends` 로 만든다.
  *
  * 데이터
  *  - Steam 공식 API: 신작 태그·리뷰·가격, 주간 매출 TOP, 동시 접속 TOP (키 불필요)
@@ -24,13 +24,13 @@ export default {
   minGenreReleases: 8, // 출시 수가 이보다 적은 장르는 효율 순위에서 뺀다 (표본이 너무 작음)
   topGames: 20, // 추정 매출 상위 몇 개를 보여줄지
   youtube: { games: 20, videosPerGame: 10 }, // YOUTUBE_API_KEY 가 있을 때만 (하루 약 2,000 / 10,000 쿼터)
-  aiEveryDays: 3, // AI 분석(결론 · 흐름과 원인 · 만들어 볼 게임)은 며칠마다 새로 쓸지 (숫자는 매일 갱신)
-  // AI 분석 전에 데이터의 흐름이 왜 생겼는지 웹 검색으로 조사한다 (CLAUDE_MODEL). 검색 결과를 많이 읽어서 토큰을 많이 쓴다
+  repo: 'https://github.com/jungminna03/jungminna03.github.io', // '새로 분석하기' 버튼이 이슈를 여는 저장소
+  model: 'claude-opus-5-6', // 트렌드의 AI 조사 · 분석 모두. CLAUDE_MODEL 과 별개
+  // AI 분석 전에 데이터의 흐름이 왜 생겼는지 웹 검색으로 조사한다. 검색 결과를 많이 읽어서 토큰을 많이 쓴다
   analysis: { maxSearches: 20 },
-  // 대작 출시·평가 현황 — Claude 웹 검색으로 조사 (ANTHROPIC_API_KEY 가 있을 때만). 1회 약 $0.7~1
-  // 검색 결과를 많이 읽어서(입력 약 30만 토큰) 다른 AI 작업과 달리 Sonnet 을 쓴다. CLAUDE_MODEL 과 별개
+  // 대작 출시·평가 현황 — Claude 웹 검색으로 조사 (ANTHROPIC_API_KEY 가 있을 때만)
   // gapGames: 화제성 상위 몇 개까지 유저 점수·방송 수치가 비면 따로 다시 찾을지 (게임마다 검색 최대 gapSearches 회)
-  majors: { days: 45, everyDays: 3, maxSearches: 15, model: 'claude-sonnet-5-5', gapGames: 3, gapSearches: 4 },
+  majors: { days: 45, maxSearches: 15, gapGames: 3, gapSearches: 4 },
 
   // 분석할 장르 태그 (Steam 영어 태그 이름 그대로)
   genres: [
@@ -56,5 +56,5 @@ export default {
     { name: '4Gamer.net', url: 'https://www.4gamer.net/rss/index.xml', lang: 'ja' },
     { name: '게임인사이트', url: 'https://www.gameinsight.co.kr/rss/allArticle.xml', lang: 'ko' },
   ],
-  newsHours: 72, // 최근 며칠치 기사를 참고할지
+  newsHours: 72, // 최근 몇 시간치 기사를 참고할지
 };

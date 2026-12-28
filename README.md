@@ -8,7 +8,7 @@
 | 포트폴리오 | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
 | 자소서 | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
 | 채용 추천 | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
-| 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (매일, AI 분석은 3일마다) |
+| 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (`새로 분석하기` 버튼을 누를 때) |
 | 트렌드 분석 › 기술 트렌드 (`/tech/`) | 오늘의 GitHub 트렌딩 저장소와 AI 논문 카드 | `src/data/technews.json` (매일) |
 | 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
 
@@ -29,7 +29,8 @@ npm run dev        # http://localhost:4321
 ## 배포 · 자동화
 
 - `main` 에 push 하면 [`deploy.yml`](.github/workflows/deploy.yml) 이 GitHub Pages 에 배포한다 (Settings → Pages → Source: GitHub Actions).
-- [`daily.yml`](.github/workflows/daily.yml) 이 매일 07:00 (KST) 에 `npm run jobs` → `npm run trends` → `npm run technews` 를 돌리고, 바뀐 데이터를 커밋한 뒤 배포한다.
+- [`daily.yml`](.github/workflows/daily.yml) 이 매일 07:00 (KST) 에 `npm run jobs` → `npm run technews` 를 돌리고, 바뀐 데이터를 커밋한 뒤 배포한다.
+- 게임 트렌드는 자동으로 돌지 않는다. 리포트의 버튼을 누르면 [`trends.yml`](.github/workflows/trends.yml) 이 돈다.
 - 한 단계가 실패해도 다른 단계는 계속 돌고, 워크플로는 실패로 표시돼서 GitHub 가 메일로 알려준다.
 
 **Settings → Secrets and variables → Actions** (전부 선택. 없으면 그 기능만 빠지고 나머지는 돈다)
@@ -38,7 +39,7 @@ npm run dev        # http://localhost:4321
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | Secret | AI 공고 추천·공고별 적합도 설명, 트렌드 인사이트·게임 아이디어 ([키 발급](https://platform.claude.com/)) |
 | `YOUTUBE_API_KEY` | Secret | 트렌드의 유튜브 화제성 ([Google Cloud 콘솔](https://console.cloud.google.com/)에서 YouTube Data API v3 사용 설정 → API 키, 무료 쿼터로 충분) |
-| `CLAUDE_MODEL` | Variable | 모델 변경 (비워두면 `claude-opus-5-5`) |
+| `CLAUDE_MODEL` | Variable | 모델 변경 (비워두면 `claude-opus-5-5`). 게임 트렌드 · 기술 독서는 각자 설정 파일의 `model` |
 
 로컬에서 AI·유튜브를 쓰려면 `.env.example` 을 `.env` 로 복사해서 키를 넣는다 (`.env` 는 커밋되지 않음).
 
@@ -115,22 +116,26 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 
 ## 게임 트렌드
 
-설정: [`config/trends.mjs`](config/trends.mjs) — 기간(기본 30일), 분석할 장르 태그, 추정 매출 계수, 유튜브·AI 주기.
+설정: [`config/trends.mjs`](config/trends.mjs) — 기간(기본 30일), 분석할 장르 태그, 추정 매출 계수, AI 모델 (`claude-opus-5-6`).
 
-- **대작 출시 · 평가**: Claude 가 웹 검색으로 최근 45일 안에 나온 대작(GTA6 같은 AAA·화제작)의 평론가/유저 점수, 스팀 평가, 방송 최고 동시 시청자 수, 판매 발표를 조사하고 출처 링크와 함께 정리한다. 곧 나올 대작도 함께 (3일마다 갱신, `claude-sonnet-5-5`).
+- **새로 분석하기**: 버튼을 누르면 옆 칸에 적은 개선사항을 담은 GitHub 이슈 화면이 열린다. 올리면 [`trends.yml`](.github/workflows/trends.yml) 이 숫자를 새로 모으고 개선사항을 반영해 글을 쓴 뒤 배포하고 이슈를 닫는다 (저장소 주인이 연 이슈만 받는다, 약 10분).
+  개선사항은 리포트에 저장돼서 다음에도 칸에 들어 있다. 이어서 고치거나 지우면 된다. 이슈와 리포트 파일 모두 공개된다. AI 가 쓰는 글에 반영되고, 표·차트 같은 화면은 바뀌지 않는다.
+- 분석에 실패하면 지난 리포트를 그대로 둔다. Actions → Trends 의 실패한 실행을 Re-run 하면 같은 개선사항으로 다시 분석한다.
+
+- **대작 출시 · 평가**: Claude 가 웹 검색으로 최근 45일 안에 나온 대작(GTA6 같은 AAA·화제작)의 평론가/유저 점수, 스팀 평가, 방송 최고 동시 시청자 수, 판매 발표를 조사하고 출처 링크와 함께 정리한다. 곧 나올 대작도 함께.
   숫자는 기사·집계 사이트 기준이라 출처마다 다를 수 있고, 출처 링크는 실제 검색 결과에 나온 URL 만 남긴다. `ANTHROPIC_API_KEY` 가 없으면 이 칸은 나오지 않는다.
 - **인디 시장**: 최근 30일 스팀 신작(하루 150~200개) 중 Indie 태그 게임을 장르별로 집계한다.
   출시 수(경쟁), 리뷰 10개 이상 받은 비율, 추정 매출 합·중앙값, **출시 1개당 추정 매출(수요)**, 유튜브 화제성, 대표작.
   '기회 장르'는 표본이 너무 작은 장르를 빼고 1개당 추정 매출이 높은 순이다.
 - **전체 시장**: 스팀 주간 매출 TOP(전 세계)·동시 접속 TOP(신작·무료·인디 비중, 상위 장르), 일본 App Store 게임 매출 TOP.
-- **결론 · 흐름과 원인** (3일마다, 숫자는 매일): 두 단계로 만든다.
+- **결론 · 흐름과 원인**: 두 단계로 만든다.
   1. 원인 조사: AI 가 데이터에서 눈에 띄는 흐름 5~6개를 골라, 왜 그렇게 됐는지(히트작이 뜬 계기, 장르가 몰린 이유, 대작·정책의 영향)를 웹 검색으로 조사한다 (검색 최대 20회, `analysis.maxSearches`).
   2. 분석: 데이터 + 조사 메모 + 대작 현황 + 지난 분석과의 숫자 비교로 리포트 전체 결론, 인디·전체 시장의 결론과 흐름(근거 숫자 → 왜)을 쓴다. 원인마다 웹 자료로 **확인**했는지 데이터로 **추정**했는지 표시하고, 확인한 원인에는 출처 링크를 단다 (실제 검색에 나온 URL 만).
 - **만들어 볼 게임**: 위 흐름과 원인 + 내 프로필로 'Unity 1인 개발로 6~12개월 안에 첫 버전을 낼 수 있는' 방향 3개를 근거 숫자와 함께 제안한다.
   키가 없으면 데이터상 기회 장르를 보여준다.
 - **추정 매출 = 리뷰 수 × 30 × 출시가 × 0.7** (Boxleiter 방식). 실제 매출은 공개되지 않으므로 장르·게임 간 비교용으로만 본다. 보유자 수는 SteamSpy 추정.
 - 데이터: Steam 공식 API(키 불필요), 출시일 순 신작 목록만 스토어 검색 페이지 사용(요청 사이 2초 쉬고, 막히면 기다렸다 재시도), SteamSpy, Apple RSS, YouTube Data API.
-- AI 분석(원인 조사 · 대작 현황 포함)을 지금 다시 쓰기: `npm run trends -- --force-ai` (Actions 에서는 Run workflow 의 `force_ai`). 대작 현황만 다시 조사: `npm run trends -- --force-majors` (Actions 에서는 `force_majors`). 채용·카드뉴스 없이 트렌드만: Run workflow 의 `trends_only`.
+- 로컬에서: `TREND_NOTES="개선사항" npm run trends`.
 
 ## 기술 트렌드
 
@@ -168,8 +173,9 @@ date: 2026-12-24   # 읽은 날
 기본 모델 `claude-opus-5-5` ($4 / $20 per 1M tokens) 기준 대략적인 예상치:
 
 - 공고 추천·적합도: 후보·프로필·일기가 바뀐 날만 호출 — 한 번에 $0.1~0.3
-- 트렌드 분석: 3일에 한 번 — 원인 조사(웹 검색 최대 20회 + 검색 결과 읽기)와 분석을 합쳐 한 번에 약 $4. 첫 실행(2026-12-03)은 원인 조사 입력 약 77만 · 출력 1.4만 토큰, 분석 입력 3.1만 · 출력 1만 토큰이었다. 실제 토큰은 Actions 로그의 `[AI] … 입력 / 출력 토큰` 줄
-- 대작 출시·평가 조사: 3일에 한 번, Sonnet 5.5 ($2 / $10) — 웹 검색 최대 15회($10 / 1,000회) + 검색 결과 읽기(입력 약 30만 토큰), 한 번에 약 $0.7~1
+- 게임 트렌드: 버튼을 누를 때마다, Opus 5.6 ($4 / $20) — 아래 둘을 합쳐 한 번에 약 $5 (2026-12-26 실행의 토큰 수로 계산)
+  - 원인 조사(웹 검색 최대 20회 + 검색 결과 읽기)와 분석: 약 $3.7 (입력 약 76만 · 출력 2.2만 토큰)
+  - 대작 출시·평가 조사: 약 $1.4 (웹 검색 최대 15회 + 빈칸 채우기, 입력 약 25만 · 출력 1.4만 토큰). 웹 검색은 $10 / 1,000회
 - 기술 독서: 답할 때마다(다시 보는 글은 0), Sonnet 5.5 — 글 고르기(제목 약 250개)와 요약 두 번 호출, 한 번에 약 $0.07. 첫 실행(2026-12-24)은 입력 3.2만 · 출력 0.1만 토큰이었다
 - `npm run export` 1회: 일기 양에 따라 $0.2~1
 
@@ -193,7 +199,7 @@ date: 2026-12-24   # 읽은 날
 | `npm run check` | 타입 검사 |
 | `npm test` | 스크립트 테스트 |
 | `npm run jobs` | 공고 수집 + 적합도 + AI 추천 |
-| `npm run trends` | 스팀 트렌드 분석 |
+| `npm run trends` | 게임 트렌드 분석 (평소엔 버튼으로) |
 | `npm run reading` | 답한 뒤 다음에 읽을 기술 글 추천 + 요약 |
 | `npm run projects` | 기술 노트 → 프로젝트 포폴 (AI) |
 | `npm run export` | 포트폴리오 · 자소서 |
@@ -211,7 +217,7 @@ src/
   content/projects/        프로젝트 포폴 (AI 가 만듦, 손으로 쓰지 않음)
   content/reading/         기술 독서 감상문 (.md)
   data/jobs.json           공고 + 적합도 + 추천 (매일 생성)
-  data/trends.json         트렌드 리포트 (매일 생성)
+  data/trends.json         트렌드 리포트 (버튼을 누를 때마다 생성)
   data/reading.json        기술 독서 추천 기록 · 답 + 글 목록 (답할 때마다 생성)
   components/PaperStack    종이 여섯 장 + 좌우 넘기기
   components/papers/       기술 일기 · 포트폴리오 · 채용 추천 · 게임 트렌드

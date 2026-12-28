@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { estimateRevenue, genreStats, marketSummary, normalizeGame, opportunities, rankEntry, ruleInsights, topGames, usd } from './analyze.mjs';
 import { basisOf, buildResearchPrompt, buildTrendsPrompt, cleanInsights, compareWithPrevious } from './insights.mjs';
+import { cleanNotes, notesBlock } from './notes.mjs';
 
 const ko = new Map([[492, '인디'], [1716, '로그라이크'], [1662, '생존'], [599, '시뮬레이션']]);
 const item = (appid, { tags = [492, 1716], reviews = 100, cents = 999, free = false, days = 5, positive = 90 } = {}) => ({
@@ -176,7 +177,31 @@ test('cleanInsights: 출처는 실제 검색 URL 만, 출처 없는 "확인"은 
   assert.equal(out.verdict.headline, '전체 결론');
   assert.deepEqual(out.indie.flows.map((f) => [f.title, f.confirmed, f.sources]), [['확인됨', true, ['https://a.dev/1']], ['지어낸 출처뿐', false, []], ['추정', false, []]]);
   assert.deepEqual(out.sourceTitles, { 'https://a.dev/1': 'A 기사' });
-  assert.equal(out.ideas.length, 3);
+  assert.equal(out.ideas.length, 4); // 개수는 개선사항으로 바뀔 수 있어서 자르지 않는다
+});
+
+test('개선사항: 조사 · 분석 · 대작 프롬프트 맨 뒤에 붙고, 비어 있으면 아무것도 붙지 않는다', async () => {
+  const majors = await import('./majors.mjs');
+  assert.equal(cleanNotes('  결론을 짧게\r\n모바일도 다뤄줘\r\n '), '결론을 짧게\n모바일도 다뤄줘');
+  assert.equal(cleanNotes(undefined), '');
+  assert.equal(notesBlock(''), '');
+
+  const report = sampleReport([genre('Automation', '자동화', 75, 20_000)]);
+  const profile = { targetRoles: [], experience: '', skills: [], languages: [] };
+  const section = { headline: '지난 인디 결론', conclusion: '', flows: [] };
+  const previous = { basis: basisOf(report), verdict: { headline: '지난 결론', body: '지난 본문' }, indie: section, market: section, ideas: [] };
+  const prompts = (notes) => [
+    buildResearchPrompt({ report, news: [], today: '2026-12-29', notes }),
+    buildTrendsPrompt({ report, news: [], profile, previous, notes }),
+    majors.buildResearchPrompt({ today: '2026-12-29', days: 45, notes }),
+  ];
+  const block = notesBlock('모바일도 다뤄줘');
+  assert.match(block, /모바일도 다뤄줘/);
+  for (const prompt of prompts('모바일도 다뤄줘')) assert.ok(prompt.endsWith(block));
+  for (const prompt of prompts('')) assert.doesNotMatch(prompt, /개선사항/);
+  // 개선사항은 지난 글을 읽고 적은 것이라 지난 글 전문을 같이 준다
+  assert.match(prompts('모바일도 다뤄줘')[1], /지난 본문/);
+  assert.doesNotMatch(prompts('')[1], /지난 본문/);
 });
 
 test('sourcesOf: 검색 결과와 인용에서 URL 을 중복 없이 모은다', async () => {

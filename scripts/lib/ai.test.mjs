@@ -70,6 +70,18 @@ test('generateObject: 거절(refusal)은 JSON 파싱 오류가 아니라 거절�
   await assert.rejects(generateObject({ system: 's', prompt: 'p', schema: z.object({}) }), /거절/);
 });
 
+test('generateObject: 스키마를 못 지켜 멈춘 응답(schema_enforcement_failed)은 한 번 다시 요청한다', async () => {
+  const schema = z.object({ name: z.string() });
+  const replies = [messageEvents('{"na', 'schema_enforcement_failed'), messageEvents('{"name":"a"}')];
+  const calls = useFakeClient(() => sse(replies.shift()));
+  assert.deepEqual(await generateObject({ system: 's', prompt: 'p', schema }), { name: 'a' });
+  assert.equal(calls.length, 2);
+
+  const again = useFakeClient(() => sse(messageEvents('{"na', 'schema_enforcement_failed')));
+  await assert.rejects(generateObject({ system: 's', prompt: 'p', schema }), /스키마/);
+  assert.equal(again.length, 2);
+});
+
 test('generateText: 잘린 응답(max_tokens)이면 에러', async () => {
   useFakeClient(() => sse(messageEvents('# 포트폴리오', 'max_tokens')));
   await assert.rejects(generateText({ system: 's', prompt: 'p' }), /max_tokens/);

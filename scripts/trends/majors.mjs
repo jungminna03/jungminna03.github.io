@@ -2,6 +2,7 @@
 // 숫자는 기사·집계 사이트에서 가져온 것이라 출처마다 다를 수 있다. 화면에 출처 링크를 같이 보여준다.
 import { z } from 'zod';
 import { generateObject, researchText } from '../lib/ai.mjs';
+import { notesBlock } from './notes.mjs';
 
 const Score = z.object({
   score: z.number().describe('점수 숫자 (예: 99, 4.8)'),
@@ -49,8 +50,8 @@ const SYSTEM =
   '출처끼리 숫자가 다르면 더 공신력 있는 쪽(Metacritic·OpenCritic 공식 페이지, Streams Charts·TwitchTracker 같은 집계 사이트, 퍼블리셔 발표)을 쓰고 차이를 적는다. ' +
   '확인하지 못한 수치는 지어내지 말고 "확인 못 함"이라고 쓴다.';
 
-/** @param {{ today: string, days: number }} options */
-export function buildResearchPrompt({ today, days }) {
+/** @param {{ today: string, days: number, notes?: string }} options */
+export function buildResearchPrompt({ today, days, notes = '' }) {
   return `오늘은 ${today} 이다. 최근 ${days}일 안에 출시된 대작(AAA·대형 퍼블리셔·큰 화제작) 게임의 출시와 평가 현황을 조사해 줘.
 
 게임마다 확인할 것:
@@ -65,7 +66,7 @@ export function buildResearchPrompt({ today, days }) {
 - 무엇이 호평·혹평받았는지
 
 그리고 앞으로 30일 안에 출시 예정인 대작도 몇 개 알려 줘.
-게임은 화제성 큰 순으로 4~5개 (기간 안에 대작이 그만큼 없을 때만 더 적게). 화제성이 가장 큰 게임일수록 유저 점수·방송 수치를 빠뜨리지 말 것. 수치마다 출처를 붙여 줘.`;
+게임은 화제성 큰 순으로 4~5개 (기간 안에 대작이 그만큼 없을 때만 더 적게). 화제성이 가장 큰 게임일수록 유저 점수·방송 수치를 빠뜨리지 말 것. 수치마다 출처를 붙여 줘.${notesBlock(notes)}`;
 }
 
 const GapSchema = z.object({
@@ -129,14 +130,14 @@ async function fillGaps(games, sources, { model, top, maxSearches }) {
   }
 }
 
-/** @param {{ today: string, days: number, maxSearches: number, model: string, gapGames?: number, gapSearches?: number }} options */
-export async function majorReleases({ today, days, maxSearches, model, gapGames = 3, gapSearches = 4 }) {
-  const research = await researchText({ system: SYSTEM, prompt: buildResearchPrompt({ today, days }), maxSearches, effort: 'medium', model });
+/** @param {{ today: string, days: number, maxSearches: number, model: string, notes?: string, gapGames?: number, gapSearches?: number }} options */
+export async function majorReleases({ today, days, maxSearches, model, notes = '', gapGames = 3, gapSearches = 4 }) {
+  const research = await researchText({ system: SYSTEM, prompt: buildResearchPrompt({ today, days, notes }), maxSearches, effort: 'medium', model });
   if (!research.text) throw new Error('조사 결과가 비어 있습니다.');
   const sourceList = research.sources.map((s) => `- ${s.title}: ${s.url}`).join('\n');
   const result = await generateObject({
     system: '조사 메모를 정해진 형식으로 옮겨 적는다. 메모에 없는 수치는 만들지 않고 null 로 둔다. 모든 설명은 한국어로 쓴다.',
-    prompt: `## 조사 메모\n${research.text}\n\n## 출처 목록 (sources 에는 여기 있는 URL 만 쓸 것)\n${sourceList}`,
+    prompt: `## 조사 메모\n${research.text}\n\n## 출처 목록 (sources 에는 여기 있는 URL 만 쓸 것)\n${sourceList}${notesBlock(notes)}`,
     schema: MajorSchema,
     effort: 'low',
     model,

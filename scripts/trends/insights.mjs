@@ -2,8 +2,9 @@
 //   1단계 researchText: 데이터에서 눈에 띄는 흐름을 골라 원인을 웹 검색으로 조사한다 (출처 URL 이 남는다)
 //   2단계 generateObject: 데이터 + 조사 메모 + 지난 분석으로 결론 · 흐름(근거 → 왜) · 만들어 볼 게임을 쓴다
 import { z } from 'zod';
-import { generateObject, MODEL, researchText } from '../lib/ai.mjs';
+import { generateObject, researchText } from '../lib/ai.mjs';
 import { usd } from './analyze.mjs';
+import { notesBlock } from './notes.mjs';
 
 const Flow = z.object({
   title: z.string().describe('흐름 한 줄: 무엇이 어디로 가고 있는지 (한국어 40자 이내)'),
@@ -103,7 +104,7 @@ ${headlines || '(없음)'}`;
 }
 
 /** 1단계: 흐름의 원인 조사 프롬프트 */
-export function buildResearchPrompt({ report, news, today }) {
+export function buildResearchPrompt({ report, news, today, notes = '' }) {
   return `오늘은 ${today} 이다. 아래는 스팀 인디 신작과 전체 게임 시장 데이터다.
 
 ${dataDigest({ report, news })}
@@ -118,7 +119,7 @@ ${dataDigest({ report, news })}
 흐름마다 이렇게 적는다.
 1. 흐름: 데이터에서 본 것 (숫자 인용)
 2. 확인한 원인: 무엇을 어디서 확인했는지 (출처 붙임)
-3. 확인 못 한 것: 찾았지만 근거가 없던 것, 데이터로만 짐작되는 것`;
+3. 확인 못 한 것: 찾았지만 근거가 없던 것, 데이터로만 짐작되는 것${notesBlock(notes)}`;
 }
 
 /** 지난 분석 때의 숫자 (다음 분석이 무엇이 바뀌었는지 볼 수 있게 저장한다) */
@@ -161,8 +162,18 @@ ${newGames.join(', ') || '(없음)'}
 ${newSellers.join(', ') || '(없음)'}`;
 }
 
+/** 개선사항은 지난 글을 읽고 적은 것이라, 무엇을 고치라는 말인지 알 수 있게 전문을 준다 */
+function previousText(previous) {
+  if (!previous) return '';
+  const { verdict, indie, market, ideas } = previous;
+  return `
+
+## 지난 글 전문 (아래 개선사항은 이 글이나 그 전 글을 읽고 적은 것이다. 이미 반영된 점은 유지하고, 아직 안 된 점을 고친다)
+${JSON.stringify({ verdict, indie, market, ideas })}`;
+}
+
 /** 2단계: 분석 프롬프트 */
-export function buildTrendsPrompt({ report, news, profile, research = null, previous = null }) {
+export function buildTrendsPrompt({ report, news, profile, research = null, previous = null, notes = '' }) {
   const sourceList = research?.sources?.length ? research.sources.map((s) => `- ${s.title}: ${s.url}`).join('\n') : '(없음)';
   const comparison = compareWithPrevious(previous, report);
   return `## 게임을 만들 사람
@@ -191,7 +202,7 @@ ${sourceList}
 - 조사 메모에서 확인한 원인은 무엇에서 확인했는지 밝히고(예: "개발사 인터뷰에 따르면"), confirmed 를 true 로, sources 에 그 URL 을 단다.
 - 조사 메모에 없고 데이터로만 짐작한 원인은 문장에 "추정" 이라고 쓰고 confirmed 를 false 로 둔다.
 - 원인 하나로 단정하지 말고, 여러 원인이 겹쳤으면 무엇이 먼저였는지까지 쓴다.
-${comparison ? '- 지난 분석과 비교해 바뀐 것이 있으면 무엇이 바뀌었고 왜인지 쓴다. 지난 흐름이 이어졌는지 꺾였는지도 쓴다.\n' : ''}- 데이터와 조사 메모에 없는 숫자는 쓰지 않는다.`;
+${comparison ? '- 지난 분석과 비교해 바뀐 것이 있으면 무엇이 바뀌었고 왜인지 쓴다. 지난 흐름이 이어졌는지 꺾였는지도 쓴다.\n' : ''}- 데이터와 조사 메모에 없는 숫자는 쓰지 않는다.${notes ? previousText(previous) : ''}${notesBlock(notes)}`;
 }
 
 /**
@@ -205,7 +216,7 @@ export function cleanInsights(output, sources) {
   const section = (s) => ({
     headline: s.headline.trim(),
     conclusion: s.conclusion.trim(),
-    flows: s.flows.slice(0, 4).map((flow) => {
+    flows: s.flows.map((flow) => {
       const urls = [...new Set(flow.sources)].filter((url) => known.has(url)).slice(0, 3);
       urls.forEach((url) => used.add(url));
       return { title: flow.title.trim(), evidence: flow.evidence.trim(), why: flow.why.trim(), confirmed: flow.confirmed && urls.length > 0, sources: urls };
@@ -217,33 +228,34 @@ export function cleanInsights(output, sources) {
     verdict: { headline: output.verdict.headline.trim(), body: output.verdict.body.trim() },
     indie,
     market,
-    ideas: output.ideas.slice(0, 3),
+    ideas: output.ideas,
     sourceTitles: Object.fromEntries([...used].map((url) => [url, known.get(url)])),
   };
 }
 
 /**
- * @param {{ report: any, news: any[], profile: any, previous?: any, today: string, maxSearches?: number, log?: (msg: string) => void }} input
+ * @param {{ report: any, news: any[], profile: any, previous?: any, today: string, model: string, notes?: string, maxSearches?: number, log?: (msg: string) => void }} input
  */
-export async function aiInsights({ report, news, profile, previous = null, today, maxSearches = 20, log = console.log }) {
+export async function aiInsights({ report, news, profile, previous = null, today, model, notes = '', maxSearches = 20, log = console.log }) {
   let research = null;
   try {
-    research = await researchText({ system: RESEARCH_SYSTEM, prompt: buildResearchPrompt({ report, news, today }), maxSearches, effort: 'high' });
+    research = await researchText({ system: RESEARCH_SYSTEM, prompt: buildResearchPrompt({ report, news, today, notes }), maxSearches, effort: 'high', model });
     log(`✓ 흐름 원인 조사 (출처 ${research.sources.length}개)`);
   } catch (err) {
     log(`원인 조사 실패 — 데이터만으로 분석합니다: ${err.message}`);
   }
   const output = await generateObject({
     system: SYSTEM,
-    prompt: buildTrendsPrompt({ report, news, profile, research, previous }),
+    prompt: buildTrendsPrompt({ report, news, profile, research, previous, notes }),
     schema: InsightSchema,
     effort: 'high',
-    maxTokens: 48_000,
+    maxTokens: 64_000,
+    model,
   });
   return {
     by: 'ai',
     generatedAt: new Date().toISOString(),
-    model: MODEL,
+    model,
     ...cleanInsights(output, research?.sources ?? []),
     basis: basisOf(report),
   };

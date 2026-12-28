@@ -1,0 +1,72 @@
+name: Trends
+
+# 게임 트렌드의 '새로 분석하기' 버튼이 여는 이슈 → 본문(개선사항)을 반영해 리포트를 새로 쓰고 → 커밋 → 배포
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: '개선사항 (비워도 됨)'
+        type: string
+
+permissions:
+  contents: write # 리포트 커밋
+  actions: write # 배포 워크플로 실행
+  issues: write # 처리한 이슈 닫기
+
+concurrency:
+  group: trends
+  cancel-in-progress: false
+
+jobs:
+  report:
+    # 공개 저장소라 누구나 이슈를 열 수 있다. 주인이 연 것만 받는다
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[게임 트렌드]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45 # 웹 검색으로 원인을 조사해서 오래 걸린다 (보통 10분 안쪽)
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # 다시 돌려도 최신 리포트에서 시작한다
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: 게임 트렌드 분석
+        id: trends
+        continue-on-error: true # 일부만 실패해도 새로 쓴 리포트는 커밋한다
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # 없으면 AI 없이 규칙 요약
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # 없으면 유튜브 화제성 생략
+          TREND_NOTES: ${{ github.event.issue.body || inputs.notes }}
+        run: npm run trends
+
+      - name: 바뀐 리포트 커밋 후 배포
+        run: |
+          git add src/data/trends.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 배포하지 않음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 게임 트렌드 새로 분석"
+          git pull --rebase
+          git push
+          # GITHUB_TOKEN 으로 한 push 는 다른 워크플로를 실행하지 않으니 배포를 직접 실행한다
+          gh workflow run deploy.yml --ref main
+
+      - name: 이슈 닫기
+        if: steps.trends.outcome == 'success' && github.event_name == 'issues'
+        run: gh issue close ${{ github.event.issue.number }}
+
+      - name: 실패 알림
+        if: steps.trends.outcome == 'failure'
+        run: |
+          echo "::error::분석에 실패한 단계가 있어요 (실패한 부분은 지난 내용 유지). 이 실행을 다시 돌리면(Re-run) 같은 개선사항으로 다시 분석합니다."
+          exit 1

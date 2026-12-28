@@ -95,7 +95,7 @@ export interface MajorGame {
   sources: string[];
 }
 
-/** 대작 출시·평가 현황 (Claude 웹 검색, 며칠마다) */
+/** 대작 출시·평가 현황 (Claude 웹 검색) */
 export interface Majors {
   generatedAt: string;
   model: string;
@@ -120,11 +120,13 @@ export interface TrendsReport {
     summary: { sellers: number; newCount: number; freeCount: number; indieCount: number; earlyAccessCount: number; topTags: { name: string; count: number }[] };
   };
   insights: Insights;
+  /** 이 리포트를 쓸 때 반영한 개선사항 (버튼 옆에 적은 글) */
+  notes?: string;
   majors?: Majors | null;
   sources: { youtube: boolean };
 }
 
-/** scripts/trends/run.mjs 가 매일 갱신하는 리포트 */
+/** scripts/trends/run.mjs 가 버튼을 누를 때마다 새로 쓰는 리포트 */
 export const trends = raw as unknown as TrendsReport;
 
 export const usd = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${n}`);

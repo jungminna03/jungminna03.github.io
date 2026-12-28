@@ -1,5 +1,5 @@
 // 게임 트렌드 분석 → src/data/trends.json
-// 실행: npm run trends   (AI 인사이트를 지금 다시 쓰려면 npm run trends -- --force-ai)
+// 실행: npm run trends   (개선사항을 반영하려면 TREND_NOTES="…" npm run trends)
 import config from '../../config/trends.mjs';
 import profile from '../../config/profile.mjs';
 import { aiEnabled } from '../lib/ai.mjs';
@@ -8,10 +8,12 @@ import { estimateRevenue, genreStats, marketSummary, normalizeGame, opportunitie
 import { appleTopGrossingJP, recentNews, steamSpyOwners, youtubeBuzz, youtubeEnabled } from './external.mjs';
 import { aiInsights } from './insights.mjs';
 import { majorReleases } from './majors.mjs';
+import { cleanNotes } from './notes.mjs';
 import { mostPlayed, pause, recentReleases, tagNames, weeklyTopSellers } from './steam.mjs';
 
 const OUTPUT = 'src/data/trends.json';
 const previous = await readJson(OUTPUT, null);
+const notes = cleanNotes(process.env.TREND_NOTES);
 const now = new Date();
 let failed = false;
 
@@ -24,7 +26,7 @@ const genres = config.genres.flatMap((en) => {
   return id ? [{ id, en, ko: koTags.get(id) }] : [];
 });
 
-// 2) 최근 신작 (실패하면 어제 리포트를 그대로 둔다)
+// 2) 최근 신작 (실패하면 지난 리포트를 그대로 둔다)
 console.log(`최근 ${config.windowDays}일 신작 수집…`);
 const releases = await recentReleases(config.windowDays, { log: console.log });
 const recent = releases.items.map((item) => normalizeGame(item, koTags));
@@ -61,7 +63,7 @@ if (youtubeEnabled()) {
   console.log('YOUTUBE_API_KEY 가 없어서 유튜브 화제성은 건너뜁니다.');
 }
 
-// 4) 전체 시장 (부분 실패는 어제 값으로)
+// 4) 전체 시장 (부분 실패는 지난 값으로)
 let market = previous?.market ?? { sellers: [], mostPlayed: [], mobileJP: [], summary: marketSummary([]) };
 try {
   const sellers = (await weeklyTopSellers(30)).map((rank) => rankEntry(rank, koTags, now.getTime()));
@@ -97,53 +99,38 @@ const report = {
   },
   market,
   insights: null,
+  notes,
   majors: previous?.majors ?? null,
   sources: { youtube: youtubeEnabled() },
 };
 
-// 6) 대작 출시·평가 — 웹 검색이라 majors.everyDays 마다, majors.model 로 (실패하면 이전 값 유지). AI 분석이 이 결과도 읽는다
+// 6) 대작 출시·평가 — 웹 검색으로 조사 (실패하면 이전 값 유지). AI 분석이 이 결과도 읽는다
 if (aiEnabled()) {
-  const last = previous?.majors;
-  const fresh = last && now.getTime() - Date.parse(last.generatedAt) < config.majors.everyDays * 86_400_000;
-  if (fresh && !process.argv.includes('--force-ai') && !process.argv.includes('--force-majors')) {
-    console.log(`대작 현황 유지 (${last.generatedAt.slice(0, 10)} 조사)`);
-  } else {
-    try {
-      report.majors = await majorReleases({ today: kstDate(now), days: config.majors.days, maxSearches: config.majors.maxSearches, model: config.majors.model, gapGames: config.majors.gapGames, gapSearches: config.majors.gapSearches });
-      console.log(`✓ 대작 현황 ${report.majors.games.length}개 · 출시 예정 ${report.majors.upcoming.length}개`);
-    } catch (err) {
-      failed = true;
-      warn(`대작 현황 조사 실패 — 이전 값 유지: ${err.message}`);
-    }
+  try {
+    report.majors = await majorReleases({ today: kstDate(now), model: config.model, notes, ...config.majors });
+    console.log(`✓ 대작 현황 ${report.majors.games.length}개 · 출시 예정 ${report.majors.upcoming.length}개`);
+  } catch (err) {
+    failed = true;
+    warn(`대작 현황 조사 실패 — 이전 값 유지: ${err.message}`);
   }
 }
 
-// 7) AI 분석 — aiEveryDays 마다 (숫자는 매일 갱신). 흐름의 원인을 웹 검색으로 조사한 뒤 결론 · 흐름 · 만들어 볼 게임을 쓴다
-report.insights = ruleInsights({ windowDays, indie: report.indie, market }, config);
+// 7) AI 분석 — 흐름의 원인을 웹 검색으로 조사한 뒤 결론 · 흐름 · 만들어 볼 게임을 쓴다.
+//    실패하면 여기서 멈춘다: 버튼을 눌러야만 도니까, 저장하지 않고 지난 리포트를 그대로 둔다
 if (aiEnabled()) {
-  const last = previous?.insights;
-  const fresh = last?.by === 'ai' && now.getTime() - Date.parse(last.generatedAt) < config.aiEveryDays * 86_400_000;
-  if (fresh && !process.argv.includes('--force-ai')) {
-    report.insights = last;
-    console.log(`AI 분석 유지 (${last.generatedAt.slice(0, 10)} 작성)`);
-  } else {
-    try {
-      const news = await recentNews(config.feeds, config.newsHours);
-      report.insights = await aiInsights({
-        report,
-        news,
-        profile,
-        previous: last?.by === 'ai' ? last : null,
-        today: kstDate(now),
-        maxSearches: config.analysis.maxSearches,
-      });
-      console.log('✓ AI 분석 작성');
-    } catch (err) {
-      failed = true;
-      warn(`AI 분석 실패 — 규칙 요약으로 대체: ${err.message}`);
-    }
-  }
+  report.insights = await aiInsights({
+    report,
+    news: await recentNews(config.feeds, config.newsHours),
+    profile,
+    previous: previous?.insights?.by === 'ai' ? previous.insights : null,
+    today: kstDate(now),
+    model: config.model,
+    notes,
+    maxSearches: config.analysis.maxSearches,
+  });
+  console.log('✓ AI 분석 작성');
 } else {
+  report.insights = ruleInsights({ windowDays, indie: report.indie, market }, config);
   console.log('ANTHROPIC_API_KEY 가 없어서 규칙 요약만 씁니다.');
 }
 

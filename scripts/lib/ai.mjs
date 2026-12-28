@@ -29,16 +29,23 @@ export function setClient(next) {
 export async function generateObject({ system, prompt, schema, effort = 'medium', maxTokens = 32_000, model = MODEL }) {
   // parse 는 직접 부른다. SDK 자동 파싱에 맡기면 거절·잘린 응답에서도 JSON 해석부터 시도해서 진짜 원인이 가려진다.
   const { parse, ...format } = betaZodOutputFormat(schema);
-  const message = await anthropic()
-    .beta.messages.stream({
-      model,
-      max_tokens: maxTokens,
-      ...FALLBACK,
-      output_config: { effort, format },
-      system,
-      messages: [{ role: 'user', content: prompt }],
-    })
-    .finalMessage();
+  const request = () =>
+    anthropic()
+      .beta.messages.stream({
+        model,
+        max_tokens: maxTokens,
+        ...FALLBACK,
+        output_config: { effort, format },
+        system,
+        messages: [{ role: 'user', content: prompt }],
+      })
+      .finalMessage();
+  let message = await request();
+  // Opus 5.6 부터: 드물게 스키마를 못 지키면 JSON 이 잘린 채 멈춘다. 같은 요청을 다시 보내면 되는 일이 많다
+  if (message.stop_reason === 'schema_enforcement_failed') {
+    console.log('  [AI] 응답이 스키마에 맞지 않아서 다시 요청합니다');
+    message = await request();
+  }
   ensureFinished(message);
   return parse(textOf(message));
 }
@@ -112,5 +119,6 @@ function ensureFinished(message) {
   if (stop === 'refusal') {
     throw new Error(`Claude 가 요청을 거절했습니다 (${message.stop_details?.category ?? '사유 미상'}).`);
   }
+  if (stop === 'schema_enforcement_failed') throw new Error('응답이 스키마에 맞지 않습니다.');
   if (stop === 'max_tokens') throw new Error('응답이 max_tokens 한도에서 잘렸습니다.');
 }
