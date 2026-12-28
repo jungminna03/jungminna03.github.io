@@ -2733,5 +2733,53 @@
   },
   "sources": {
     "youtube": false
-  }
+  },
+  "charts": [
+    {
+      "title": "2026년 전체 게임 시장 플랫폼별 비중",
+      "section": "market",
+      "kind": "pie",
+      "unit": "억 달러",
+      "basis": "2026년 전망, 전 세계 (모바일·PC·콘솔은 이용자 지출, 아케이드는 시장 규모)",
+      "changeBasis": "2025년 대비",
+      "items": [
+        {
+          "label": "모바일",
+          "value": 1221,
+          "change": 7.7
+        },
+        {
+          "label": "PC",
+          "value": 474,
+          "change": 8.8
+        },
+        {
+          "label": "콘솔",
+          "value": 473,
+          "change": 6
+        },
+        {
+          "label": "아케이드*",
+          "value": 142.3,
+          "change": 4
+        }
+      ],
+      "note": "모바일·PC·콘솔은 Newzoo 2026년 11월 전망(기기 판매·광고 제외), 아케이드는 The Business Research Company 2026년판의 시장 규모 추정치로 기준이 달라 아케이드 비중은 참고용이다. VR·클라우드 게임은 PC·콘솔·모바일 매출과 겹칠 수 있어 뺐다.",
+      "sources": [
+        {
+          "url": "https://gamedevreports.substack.com/p/newzoo-the-gaming-market-will-grow",
+          "title": "Newzoo: The Gaming Market Will Grow to $216.9 Billion in 2026"
+        },
+        {
+          "url": "https://www.thebusinessresearchcompany.com/report/arcade-gaming-global-market-report",
+          "title": "Arcade Gaming Market Size & Share Report 2026-2030"
+        },
+        {
+          "url": "https://wccftech.com/newzoo-2026-global-games-market-report-gta-6-interview/",
+          "title": "Newzoo Predicts $213.9 Billion Global Games Market in 2026, With Rockstar's GTA VI Fueling Console's Growth Surge"
+        }
+      ],
+      "generatedAt": "2026-12-28T18:54:12.366Z"
+    }
+  ]
 }
