@@ -28,6 +28,9 @@ export default {
   model: 'claude-opus-5-6', // 트렌드의 AI 조사 · 분석 모두. CLAUDE_MODEL 과 별개
   // AI 분석 전에 데이터의 흐름이 왜 생겼는지 웹 검색으로 조사한다. 검색 결과를 많이 읽어서 토큰을 많이 쓴다
   analysis: { maxSearches: 20 },
+  // 개선사항에 그래프로 보여 달라는 말이 있을 때, 거기 들어갈 숫자를 찾는 검색.
+  // 검색 한 번마다 앞에서 읽은 것까지 다시 읽어서, 횟수를 늘리면 비용이 더 가파르게 는다 (4회 약 $0.4, 15회 약 $4)
+  charts: { maxSearches: 6 },
   // 대작 출시·평가 현황 — Claude 웹 검색으로 조사 (ANTHROPIC_API_KEY 가 있을 때만)
   // gapGames: 화제성 상위 몇 개까지 유저 점수·방송 수치가 비면 따로 다시 찾을지 (게임마다 검색 최대 gapSearches 회)
   majors: { days: 45, maxSearches: 15, gapGames: 3, gapSearches: 4 },

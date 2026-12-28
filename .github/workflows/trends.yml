@@ -9,6 +9,9 @@ on:
       notes:
         description: '개선사항 (비워도 됨)'
         type: string
+      charts_only:
+        description: '리포트는 그대로 두고 개선사항이 원하는 그래프만 새로'
+        type: boolean
 
 permissions:
   contents: write # 리포트 커밋
@@ -44,7 +47,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # 없으면 AI 없이 규칙 요약
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }} # 없으면 유튜브 화제성 생략
           TREND_NOTES: ${{ github.event.issue.body || inputs.notes }}
-        run: npm run trends
+        run: npm run trends ${{ inputs.charts_only && '-- --charts' || '' }}
 
       - name: 바뀐 리포트 커밋 후 배포
         run: |

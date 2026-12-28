@@ -106,6 +106,21 @@ export interface Majors {
   sourceTitles: Record<string, string>;
 }
 
+/** 개선사항에서 보여 달라고 한 그래프 (scripts/trends/charts.mjs) */
+export interface TrendChart {
+  title: string;
+  section: 'indie' | 'market';
+  kind: 'pie' | 'bar';
+  unit: string;
+  basis: string;
+  changeBasis: string;
+  /** 큰 것부터. change: 변화율(%), 확인하지 못했으면 null */
+  items: { label: string; value: number; change: number | null }[];
+  note: string;
+  sources: { url: string; title: string }[];
+  generatedAt: string;
+}
+
 export interface TrendsReport {
   generatedAt: string;
   window: { days: number; from: string; to: string; complete: boolean };
@@ -123,6 +138,7 @@ export interface TrendsReport {
   /** 이 리포트를 쓸 때 반영한 개선사항 (버튼 옆에 적은 글) */
   notes?: string;
   majors?: Majors | null;
+  charts?: TrendChart[];
   sources: { youtube: boolean };
 }
 

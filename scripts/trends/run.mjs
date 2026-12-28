@@ -1,10 +1,12 @@
 // 게임 트렌드 분석 → src/data/trends.json
 // 실행: npm run trends   (개선사항을 반영하려면 TREND_NOTES="…" npm run trends)
+//       npm run trends -- --charts   지금 리포트는 그대로 두고, 개선사항이 원하는 그래프만 새로 만든다
 import config from '../../config/trends.mjs';
 import profile from '../../config/profile.mjs';
 import { aiEnabled } from '../lib/ai.mjs';
 import { kstDate, readJson, warn, writeJson } from '../lib/util.mjs';
 import { estimateRevenue, genreStats, marketSummary, normalizeGame, opportunities, rankEntry, ruleInsights, topGames } from './analyze.mjs';
+import { aiCharts } from './charts.mjs';
 import { appleTopGrossingJP, recentNews, steamSpyOwners, youtubeBuzz, youtubeEnabled } from './external.mjs';
 import { aiInsights } from './insights.mjs';
 import { majorReleases } from './majors.mjs';
@@ -16,6 +18,15 @@ const previous = await readJson(OUTPUT, null);
 const notes = cleanNotes(process.env.TREND_NOTES);
 const now = new Date();
 let failed = false;
+
+if (process.argv.includes('--charts')) {
+  const wanted = notes || previous.notes;
+  const charts = await aiCharts({ notes: wanted, insights: previous.insights, today: kstDate(now), model: config.model, ...config.charts });
+  if (!charts.length) throw new Error('만든 그래프가 없습니다 (지난 리포트 유지)');
+  await writeJson(OUTPUT, { ...previous, notes: wanted, charts });
+  console.log(`✓ 그래프 ${charts.length}개: ${charts.map((chart) => chart.title).join(', ')}`);
+  process.exit();
+}
 
 // 1) 태그 이름 (영어: 설정의 장르 이름 → id, 한국어: 화면 표시)
 const [enTags, koTags] = await Promise.all([tagNames('english'), tagNames('koreana')]);
@@ -101,6 +112,7 @@ const report = {
   insights: null,
   notes,
   majors: previous?.majors ?? null,
+  charts: [],
   sources: { youtube: youtubeEnabled() },
 };
 
@@ -115,7 +127,19 @@ if (aiEnabled()) {
   }
 }
 
-// 7) AI 분석 — 흐름의 원인을 웹 검색으로 조사한 뒤 결론 · 흐름 · 만들어 볼 게임을 쓴다.
+// 7) 개선사항이 원하는 그래프 (실패하면 이전 그래프 유지)
+if (aiEnabled()) {
+  try {
+    report.charts = await aiCharts({ notes, today: kstDate(now), model: config.model, ...config.charts });
+    if (report.charts.length) console.log(`✓ 그래프 ${report.charts.length}개`);
+  } catch (err) {
+    failed = true;
+    report.charts = previous?.charts ?? [];
+    warn(`그래프 만들기 실패 — 이전 그래프 유지: ${err.message}`);
+  }
+}
+
+// 8) AI 분석 — 흐름의 원인을 웹 검색으로 조사한 뒤 결론 · 흐름 · 만들어 볼 게임을 쓴다.
 //    실패하면 여기서 멈춘다: 버튼을 눌러야만 도니까, 저장하지 않고 지난 리포트를 그대로 둔다
 if (aiEnabled()) {
   report.insights = await aiInsights({

@@ -76,6 +76,10 @@ export function dataDigest({ report, news = [] }) {
     ? `${report.majors.headline}\n${report.majors.games.map((g) => `- ${g.name} (${g.released}, ${g.platforms.join('·')}): ${g.summary}${g.sales ? ` / ${g.sales}` : ''}`).join('\n')}`
     : '(없음)';
 
+  const charts = (report.charts ?? [])
+    .map((c) => `- ${c.title} (${c.basis}, ${c.unit}): ${c.items.map((i) => `${i.label} ${i.value}${i.change == null ? '' : ` (${c.changeBasis} ${i.change}%)`}`).join(', ')}`)
+    .join('\n');
+
   return `## 스팀 인디 신작 (최근 ${window.days}일: ${window.from} ~ ${window.to})
 총 ${num(indie.releases)}개 (유료 ${num(indie.paid)} · 무료 ${num(indie.free)}), 리뷰 ${report.method.tractionReviews}개 이상 ${num(indie.withTraction)}개
 추정 매출 = 리뷰 수 × ${report.method.reviewMultiplier} × 출시가 × ${report.method.priceRealization}
@@ -98,7 +102,7 @@ ${mobile || '(없음)'}
 
 ## 최근 대작 출시 · 평가 (웹 조사)
 ${majors}
-
+${charts ? `\n## 개선사항으로 넣은 그래프 (같은 것을 말할 때는 이 숫자를 쓴다)\n${charts}\n` : ''}
 ## 최근 업계 기사 제목 (참고용)
 ${headlines || '(없음)'}`;
 }

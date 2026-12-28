@@ -1197,6 +1197,10 @@ html:has(.sheet[open]) {
   gap: 14px;
   margin: 26px 3px 0;
 }
+.trend-request button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
 .trend-request textarea {
   flex: 1 1 280px;
   min-width: 0;
@@ -1399,6 +1403,75 @@ html:has(.sheet[open]) {
 }
 .table-wrap {
   overflow-x: auto;
+}
+/* 개선사항에서 보여 달라고 한 그래프 */
+.trend-chart {
+  margin: 0;
+}
+.trend-chart .sub-title {
+  margin-bottom: 0;
+}
+.trend-chart figcaption .meta {
+  margin: 4px 0 14px;
+}
+.trend-chart-body.has-pie {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+.pie {
+  display: block;
+  width: 100%;
+  shape-rendering: crispEdges; /* 계단진 픽셀 가장자리 */
+}
+.pie path {
+  stroke: #f8f1df; /* 조각 사이 틈 = 종이 색 */
+  stroke-width: 2;
+}
+.pie path:hover {
+  opacity: 0.85;
+}
+.pie text {
+  font-family: var(--pixel);
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.trend-chart .swatch {
+  margin-right: 4px;
+}
+.trend-chart th.num {
+  text-align: right;
+}
+.trend-chart .up {
+  color: var(--good);
+}
+.trend-chart .down {
+  color: var(--bad);
+}
+.trend-chart tfoot td {
+  border-bottom: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+.trend-chart .bar-cell {
+  width: 40%;
+}
+.trend-chart .bar-cell span {
+  display: block;
+  height: 14px;
+  background: #2f6db0;
+}
+@media (max-width: 640px) {
+  .trend-chart-body.has-pie {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pie {
+    max-width: 230px;
+    margin: 0 auto;
+  }
 }
 .px-table {
   width: 100%;
