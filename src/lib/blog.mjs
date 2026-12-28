@@ -1,58 +1,62 @@
-// 블로그 — 기술 일기 · 기술 독서 · 엣코더 글을 한 목록으로 모으고 태그로 나눈다
+// 게시판 — src/content/diary 의 글을 블로그(기술 일기)와 공부 › 알고리즘으로 나누고, 태그로 거른다
 
 export const ALL = '전체';
-export const DIARY = '기술 일기';
-export const READING = '기술 독서';
-export const ATCODER = '엣코더';
-/** 글 종류. 글마다 하나씩 붙고, 글이 없어도 버튼이 있다 */
-const KINDS = [DIARY, READING, ATCODER];
+
+/**
+ * numbered: 태그를 고르지 않아도 쓴 순서대로 번호를 붙인다 (성장일기처럼 앞에서부터 읽는 글)
+ * mine: 이 태그가 하나라도 있으면 이 게시판의 글. 맨 앞은 게시판 이름과 같아서 목록에 보이지 않는다
+ */
+export const BOARDS = {
+  blog: { label: '블로그', path: '/diary/', numbered: false, mine: [] },
+  algorithm: { label: '알고리즘', path: '/algorithm/', numbered: true, mine: ['알고리즘', '엣코더'] },
+};
+
+/** @returns {keyof typeof BOARDS} */
+export const boardOf = (entry) => (entry.data.tags.some((tag) => BOARDS.algorithm.mine.includes(tag)) ? 'algorithm' : 'blog');
 
 /**
  * @template {{ id: string, data: { title: string, date: Date, tags: string[], project?: string } }} D
- * @template {{ date: string, pick?: { titleKo: string, url: string }, review?: { title: string, url: string } }} R
- * @param {D[]} diary src/content/diary — tags 에 '엣코더' 가 있으면 엣코더 글, 없으면 기술 일기
- * @param {R[]} reading 읽은 글 (추천 기록 + 감상문)
- * @returns {{ posts: { title: string, date: string, tags: string[], diary?: D, reading?: R }[], tags: { name: string, count: number, project: boolean }[] }}
+ * @param {D[]} diary
+ * @param {keyof typeof BOARDS} board
+ * @returns {{ posts: { title: string, date: string, tags: string[], entry: D }[], tags: { name: string, count: number, project: boolean }[] }} posts 는 최신순
  */
-export function buildBoard(diary, reading) {
-  const posts = [
-    ...diary.map((entry) => {
+export function buildBoard(diary, board) {
+  const [self] = BOARDS[board].mine;
+  const entries = diary.filter((entry) => boardOf(entry) === board);
+  const posts = entries
+    .map((entry) => {
       const { title, date, tags, project } = entry.data;
-      const kind = tags.includes(ATCODER) ? ATCODER : DIARY;
-      return { title, date: date.toISOString().slice(0, 10), tags: [...new Set([kind, ...tags, ...(project ? [project] : [])])], diary: entry };
-    }),
-    ...reading.map((entry) => ({ title: entry.pick?.titleKo ?? entry.review?.title ?? '', date: entry.date, tags: [READING], reading: entry })),
-  ].sort((a, b) => b.date.localeCompare(a.date) || (b.diary?.id ?? '').localeCompare(a.diary?.id ?? ''));
+      return { title, date: date.toISOString().slice(0, 10), tags: [...new Set([...tags, ...(project ? [project] : [])])].filter((tag) => tag !== self), entry };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || b.entry.id.localeCompare(a.entry.id));
 
-  const count = (name) => posts.filter((post) => post.tags.includes(name)).length;
-  const written = new Set(diary.flatMap((entry) => entry.data.tags));
-  const projects = new Set(diary.flatMap((entry) => entry.data.project ?? []));
-  const rest = [...new Set([...written, ...projects])]
-    .filter((name) => !KINDS.includes(name))
-    .map((name) => ({ name, count: count(name), project: projects.has(name) }))
+  const written = new Set(entries.flatMap((entry) => entry.data.tags));
+  const projects = new Set(entries.flatMap((entry) => entry.data.project ?? []));
+  const tags = [...new Set(posts.flatMap((post) => post.tags))]
+    .map((name) => ({ name, count: posts.filter((post) => post.tags.includes(name)).length, project: projects.has(name) }))
     .filter((tag) => written.has(tag.name) || tag.count > 1)
     .sort((a, b) => b.count - a.count);
-  return {
-    posts,
-    tags: [{ name: ALL, count: posts.length, project: false }, ...KINDS.map((name) => ({ name, count: count(name), project: false })), ...rest],
-  };
+  return { posts, tags: [{ name: ALL, count: posts.length, project: false }, ...tags] };
 }
 
 /**
- * GitHub 에서 글을 새로 쓰는 화면. 고른 태그가 채워져 있어서 제목과 본문만 쓰면 된다
+ * GitHub 에서 글을 새로 쓰는 화면. 게시판과 고른 태그가 채워져 있어서 제목과 본문만 쓰면 된다
  * @param {string} repo
+ * @param {keyof typeof BOARDS} board
  * @param {{ name: string, project?: boolean }} tag
  * @param {Date} [now]
  */
-export function newPostUrl(repo, tag, now = new Date()) {
+export function newPostUrl(repo, board, tag, now = new Date()) {
   const [date, time] = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' }).format(now).split(' ');
-  const reading = tag.name === READING;
-  const lines = ['title: ""', reading && 'url: ""', `date: ${date}`];
+  const { mine } = BOARDS[board];
+  const picked = tag.name === ALL ? mine.slice(1) : tag.project ? [] : [tag.name];
+  const tags = [...mine.slice(0, 1), ...picked];
+  const lines = ['title: ""', `date: ${date}`];
   if (tag.project) lines.push(`project: ${JSON.stringify(tag.name)}`);
-  else if (![ALL, DIARY, READING].includes(tag.name)) lines.push(`tags: [${JSON.stringify(tag.name)}]`);
+  if (tags.length) lines.push(`tags: ${JSON.stringify(tags)}`);
   const query = new URLSearchParams({
     filename: `${date}-${time.replace(':', '')}.md`, // 하루에 여러 편을 써도 겹치지 않게
-    value: `---\n${lines.filter(Boolean).join('\n')}\n---\n\n`,
+    value: `---\n${lines.join('\n')}\n---\n\n`,
   });
-  return `${repo}/new/main/src/content/${reading ? 'reading' : 'diary'}?${String(query).replaceAll('+', '%20')}`;
+  return `${repo}/new/main/src/content/diary?${String(query).replaceAll('+', '%20')}`;
 }

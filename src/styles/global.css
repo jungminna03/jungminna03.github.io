@@ -409,12 +409,15 @@ code {
     padding: 34px 20px 40px;
   }
 }
-/* 블로그: 줄 공책 (왼쪽 빨간 여백선 + 가로 괘선) */
+/* 블로그와 일기 한 편: 줄 공책 (왼쪽 빨간 여백선 + 가로 괘선) */
 .paper-diary {
   background-image:
     linear-gradient(90deg, transparent 26px, #e6a99d 26px 30px, transparent 30px),
     repeating-linear-gradient(transparent 0 35px, var(--line) 35px 36px);
   background-position: 0 0, 0 12px;
+}
+.paper-study {
+  background-color: #fbf5e4;
 }
 .paper-career {
   background-color: #fdf8ea;

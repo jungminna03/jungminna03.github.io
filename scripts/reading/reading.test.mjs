@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { answerUrl, articleKey, buildReading, newReviewUrl, parseAnswer, reviewFile } from '../../src/lib/reading.mjs';
+import config from '../../config/reading.mjs';
 import { buildChoicePrompt, candidatesOf, chosenArticles, retryOf } from './recommend.mjs';
-import { dropLineNumbers, fetchNewArticles, parseBandaiNamco, parseCygames, parseQualiarts } from './sources.mjs';
+import { dropLineNumbers, fetchNewArticles, parseBandaiNamco, parseCygames, parseGamemakers, parseQualiarts } from './sources.mjs';
 
 const QA = 'https://technote.qualiarts.jp/article/';
 const article = (n, extra = {}) => ({ source: 'qualiarts', title: `글 ${n}`, url: `${QA}${n}`, date: '2026-01-01', ...extra });
@@ -80,9 +82,10 @@ test('chosenArticles: 후보에 없는 번호·중복은 버리고, 없으면 �
 test('buildChoicePrompt: 후보 번호는 1부터', () => {
   const prompt = buildChoicePrompt({
     profile: { targetRoles: ['클라이언트'], experience: '신입' }, skills: ['Unity'], candidates: [article(7, { chars: 900 })],
-    recent: [], sourceNames: { qualiarts: 'QualiArts' },
+    recent: [], sourceNames: { qualiarts: 'QualiArts' }, wants: '재미있는 글',
   });
   assert.match(prompt, /\[1\] QualiArts · 2026 · 글 7 \(본문 900자\)/);
+  assert.match(prompt, /- 재미있는 글/);
 });
 
 test('newReviewUrl: 파일 이름과 frontmatter 를 채운 GitHub 주소', () => {
@@ -92,6 +95,7 @@ test('newReviewUrl: 파일 이름과 frontmatter 를 채운 GitHub 주소', () =
   assert.equal(url.pathname, '/me/site/new/main/src/content/reading');
   assert.equal(url.searchParams.get('filename'), 'qualiarts-113.md');
   assert.equal(url.searchParams.get('value'), `---\ntitle: "제목: \\"따옴표\\""\nurl: ${QA}113\ndate: 2026-12-24\n---\n\n`);
+  assert.match(newReviewUrl('https://github.com/me/site', a, '2026-12-24', 'design'), /shelf%3A%20design/);
 });
 
 test('retryOf: 다른 글을 after 편 본 뒤 가장 오래된 이해 안 된 글', () => {
@@ -101,14 +105,32 @@ test('retryOf: 다른 글을 after 편 본 뒤 가장 오래된 이해 안 된 �
   assert.equal(retryOf(picks, 3), undefined);
 });
 
-test('answerUrl → parseAnswer: 버튼이 연 이슈에서 답을 읽는다', () => {
-  for (const understood of [true, false]) {
-    const { searchParams } = new URL(answerUrl('https://github.com/me/site', article(113), understood));
-    assert.deepEqual(parseAnswer(searchParams.get('title'), searchParams.get('body')), { url: `${QA}113`, understood });
+test('answerUrl → parseAnswer: 버튼이 연 이슈에서 책장과 답을 읽는다', () => {
+  for (const [shelf, { label }] of Object.entries(config.shelves)) {
+    for (const understood of [true, false]) {
+      const { searchParams } = new URL(answerUrl('https://github.com/me/site', article(113), understood, label));
+      assert.deepEqual(parseAnswer(config.shelves, searchParams.get('title'), searchParams.get('body')), { shelf, url: `${QA}113`, understood });
+    }
   }
-  assert.equal(parseAnswer('[기술 독서] 다른 말', `${QA}113`), undefined);
-  assert.equal(parseAnswer('[기술 독서] 이해됐어요', '주소 없음'), undefined);
-  assert.equal(parseAnswer(undefined, undefined), undefined);
+  assert.equal(parseAnswer(config.shelves, '[기술 독서] 다른 말', `${QA}113`), undefined);
+  assert.equal(parseAnswer(config.shelves, '[기술 독서] 이해됐어요', '주소 없음'), undefined);
+  assert.equal(parseAnswer(config.shelves, undefined, undefined), undefined);
+});
+
+test('reading.yml 은 모든 책장의 버튼을 받고, 모든 책장의 기록을 커밋한다', async () => {
+  const workflow = await readFile('.github/workflows/reading.yml', 'utf8');
+  for (const { label, data } of Object.values(config.shelves)) {
+    assert.ok(workflow.includes(`'[${label}]'`), label);
+    assert.ok(workflow.includes(data), data);
+  }
+});
+
+test('parseGamemakers: 기획 · 그래픽 글만, 소식과 자료 공개 글은 뺀다', () => {
+  const item = (title, tags) => `<item><title>${title}</title><link>https://gamemakers.jp/article/${title}/</link>
+    <pubDate>Thu, 24 Dec 2026 16:00:00 +0000</pubDate>${tags.map((t) => `<category><![CDATA[${t}]]></category>`).join('')}</item>`;
+  const xml = `<channel><title>ゲームメーカーズ</title>${item('A&#038;B', ['講演レポート', 'ゲームデザイン'])}${item('n', ['ニュース', 'UI'])}${item('p', ['プログラム'])}</channel>`;
+  assert.deepEqual(parseGamemakers(xml).map((a) => [a.title, a.date]), [['A&B', '2026-12-25']]);
+  assert.deepEqual(parseGamemakers(''), []);
 });
 
 test('buildReading: 맨 앞이 오늘의 글, 나머지와 직접 찾아 읽은 글은 지난 글', () => {

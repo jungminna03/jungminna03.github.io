@@ -1,11 +1,13 @@
 # KEN's Atelier
 
-나무 책상 위에 종이 세 장(블로그 · 취업 · 트렌드 분석)을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
+나무 책상 위에 종이 네 장(블로그 · 공부 · 취업 · 트렌드 분석)을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
 
 | 종이 | 하는 일 | 데이터 |
 | --- | --- | --- |
-| 블로그 (첫 화면, `/diary/`) | 기술 일기 · 기술 독서 · 엣코더 글을 한 목록에. 태그 버튼을 누르면 그 태그의 글만 쓴 순서대로 1. 2. 3. … | `src/content/diary/*.md`, `src/content/reading/*.md` |
-| 블로그 › 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
+| 블로그 (첫 화면, `/diary/`) | 기술 일기 게시판. 태그 버튼을 누르면 그 태그의 글만 쓴 순서대로 1. 2. 3. … | `src/content/diary/*.md` |
+| 공부 › 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
+| 공부 › 알고리즘 (`/algorithm/`) | 엣코더 성장일기. 쓴 순서대로 번호가 붙는 게시판 | `src/content/diary/*.md` 가운데 `알고리즘` 이나 `엣코더` 태그가 있는 글 |
+| 공부 › 기획/그래픽 독서 (`/design-reading/`) | 기술 독서와 같은 방식으로 게임 기획 · 그래픽 글 | `src/data/reading-design.json`, 감상문은 `src/content/reading/*.md` (`shelf: design`) |
 | 취업 › 포트폴리오 (`/portfolio/`) | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
 | 취업 › 자소서 (`/cover-letter/`) | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
 | 취업 › 채용 추천 (`/jobs/`) | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
@@ -43,18 +45,16 @@ npm run dev        # http://localhost:4321
 
 로컬에서 AI·유튜브를 쓰려면 `.env.example` 을 `.env` 로 복사해서 키를 넣는다 (`.env` 는 커밋되지 않음).
 
-## 블로그 글쓰기
+## 글쓰기 버튼
 
-종이의 **글쓰기** 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 제목과 본문만 쓰고 커밋하면 몇 분 뒤 올라온다. 파일 이름은 쓴 시각(`2026-12-29-1530.md`)으로 채워지고, 이것이 주소가 된다.
+블로그와 알고리즘의 **글쓰기** 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 제목과 본문만 쓰고 커밋하면 몇 분 뒤 올라온다. 글은 모두 `src/content/diary/` 에 들어가고, 파일 이름은 쓴 시각(`2026-12-29-1530.md`)으로 채워진다. 이것이 주소가 된다.
 
-| 고른 태그 | 채워지는 것 | 들어가는 곳 |
-| --- | --- | --- |
-| 전체 · 기술 일기 | `title` · `date` | `src/content/diary/` |
-| 엣코더 | + `tags: ["엣코더"]` | `src/content/diary/` |
-| 프로젝트 (`Project Arimu` …) | + `project` (포폴에 반영된다) | `src/content/diary/` |
-| 기술 독서 | + `url` (읽은 글 주소, 꼭 채워야 빌드된다) | `src/content/reading/` |
+| 누른 곳 | 채워지는 것 |
+| --- | --- |
+| 블로그 | `title` · `date`. 프로젝트 태그를 고른 채면 + `project` (포폴에 반영된다), 다른 태그면 + `tags` |
+| 알고리즘 | + `tags: ["알고리즘","엣코더"]`. 다른 태그를 고른 채면 엣코더 대신 그 태그 |
 
-- 태그 버튼은 저절로 생긴다: 글 종류 셋은 항상, `tags` 에 적은 태그는 글이 하나만 있어도, 프로젝트는 글이 둘 이상일 때.
+- 태그 버튼은 저절로 생긴다: `tags` 에 적은 태그는 글이 하나만 있어도, 프로젝트는 글이 둘 이상일 때.
 - 규칙: [`src/lib/blog.mjs`](src/lib/blog.mjs)
 
 ## 기술 일기 → 포트폴리오 · 자소서
@@ -160,13 +160,13 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 - GitHub 트렌딩 저장소 · 오늘의 논문 · 주목받는 논문을 날짜별로 보여주고, 카드를 누르면 상세 종이가 올라온다.
 - 원본 서버가 꺼져 있으면 어제 데이터를 그대로 둔다. 받아 둔 파일로 만들기: `npm run technews -- --from <폴더>`.
 
-## 기술 독서
+## 기술 독서 · 기획/그래픽 독서
 
-설정: [`config/reading.mjs`](config/reading.mjs) — 출처, 모델, 이해 안 된 글을 다시 보여 줄 간격(기본 5편).
+둘은 같은 방식으로 돌고 기록만 따로다. 설정: [`config/reading.mjs`](config/reading.mjs) — 책장(`shelves`)마다 출처와 고르는 기준, 모델, 이해 안 된 글을 다시 보여 줄 간격(기본 5편).
 
 - 글 아래 **이해됐어요 · 이해 안 됐어요** 버튼이 내용을 채운 GitHub 이슈 화면을 연다. 올리면 [`reading.yml`](.github/workflows/reading.yml) 이 답을 적고 다음 글을 골라 배포한 뒤 이슈를 닫는다 (저장소 주인이 연 이슈만 받는다). 답하기 전에는 다음 글로 넘어가지 않는다.
 - 이해된 글은 다시 나오지 않는다. 이해 안 된 글은 다른 글을 5편 본 뒤 다시 나온다. 지난 글에서도 답을 바꿀 수 있다.
-- 다음 글을 고를 때 `npm run reading` 이 [QualiArts](https://technote.qualiarts.jp/) · [Bandai Namco Studios 개발 비화](https://www.bandainamcostudios.com/behind-the-game) · [Cygames](https://tech.cygames.co.jp/) 의 새 글을 목록(`articles`)에 더하고, **안 읽었고 추천한 적도 없는 글** 하나를 골라 본문을 읽고 요약한다. 다 떨어지면 이해됐다고 답하지 않은 글을 오래된 것부터 다시 추천한다.
+- 다음 글을 고를 때 `npm run reading` 이 [QualiArts](https://technote.qualiarts.jp/) · [Bandai Namco Studios 개발 비화](https://www.bandainamcostudios.com/behind-the-game) · [Cygames](https://tech.cygames.co.jp/) (기획/그래픽은 [ゲームメーカーズ](https://gamemakers.jp/) 의 기획 · 그래픽 분야 RSS) 의 새 글을 목록(`articles`)에 더하고, **안 읽었고 추천한 적도 없는 글** 하나를 골라 본문을 읽고 요약한다. 다 떨어지면 이해됐다고 답하지 않은 글을 오래된 것부터 다시 추천한다.
 - **감상문이 있으면 읽은 글이다.** 종이의 `감상문 쓰기` 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 본문만 쓰고 커밋하면 배포되고 `읽음` 도장이 찍힌다.
 - 추천받지 않은 글도 같은 형식으로 쓰면 지난 글에 들어가고 추천에서 빠진다.
 
@@ -175,13 +175,14 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 title: "글 제목"
 url: https://tech.cygames.co.jp/archives/3417/
 date: 2026-12-24   # 읽은 날
+shelf: design      # 기획/그래픽 독서일 때만
 ---
 
 감상문
 ```
 
 - 다음 글을 못 골랐을 때: Actions → Reading 의 실패한 실행을 Re-run.
-- 출처 추가: `scripts/reading/sources.mjs` 에 목록·본문 어댑터를 만들고 `config/reading.mjs` 의 `sources` 에 넣는다.
+- 출처 추가: `scripts/reading/sources.mjs` 에 목록·본문 어댑터를 만들고 `config/reading.mjs` 의 책장 `sources` 에 넣는다.
 
 ## 비용 (Claude API)
 
@@ -192,7 +193,7 @@ date: 2026-12-24   # 읽은 날
   - 원인 조사(웹 검색 최대 20회 + 검색 결과 읽기)와 분석: 약 $4.9 (입력 약 104만 · 출력 2.8만 토큰)
   - 대작 출시·평가 조사: 약 $5.4 (웹 검색 최대 15회 + 빈칸 채우기, 입력 약 121만 · 출력 2.9만 토큰). 웹 검색은 $10 / 1,000회
   - 개선사항이 원하는 그래프: 약 $1 (웹 검색 최대 6회). 그래프를 원하지 않으면 거의 0
-- 기술 독서: 답할 때마다(다시 보는 글은 0), Sonnet 5.5 — 글 고르기(제목 약 250개)와 요약 두 번 호출, 한 번에 약 $0.07. 첫 실행(2026-12-24)은 입력 3.2만 · 출력 0.1만 토큰이었다
+- 기술 독서 · 기획/그래픽 독서: 답할 때마다(다시 보는 글은 0), Sonnet 5.5 — 글 고르기(제목 약 250개)와 요약 두 번 호출, 한 번에 약 $0.07. 첫 실행(2026-12-24)은 입력 3.2만 · 출력 0.1만 토큰이었다
 - `npm run export` 1회: 일기 양에 따라 $0.2~1
 
 실제 사용량은 Actions 로그의 `[AI] … 입력 / 출력 토큰` 줄에서 확인할 수 있다.
@@ -227,16 +228,16 @@ config/                  ← 직접 고치는 설정
   profile.mjs              나에 대한 정보 (적합도·추천·자소서 기준)
   jobs.mjs                 채용 공고 소스 · 필터 · 직접 추가한 공고
   trends.mjs               트렌드 분석 기간 · 장르 · 계수
-  reading.mjs              기술 독서 출처 · 모델
+  reading.mjs              기술 독서 · 기획/그래픽 독서 출처 · 고르는 기준 · 모델
 src/
   content/diary/           기술 일기 (.md)
   content/projects/        프로젝트 포폴 (AI 가 만듦, 손으로 쓰지 않음)
-  content/reading/         기술 독서 감상문 (.md)
+  content/reading/         독서 감상문 (.md)
   data/jobs.json           공고 + 적합도 + 추천 (매일 생성)
   data/trends.json         트렌드 리포트 (버튼을 누를 때마다 생성)
-  data/reading.json        기술 독서 추천 기록 · 답 + 글 목록 (답할 때마다 생성)
-  components/PaperStack    종이 세 장 + 좌우 넘기기 + 종이 안의 칸
-  components/papers/       블로그 · 포트폴리오 · 자소서 · 채용 추천 · 게임 트렌드 · 기술 트렌드
+  data/reading*.json       독서 추천 기록 · 답 + 글 목록 (답할 때마다 생성). -design 이 기획/그래픽
+  components/PaperStack    종이 네 장 + 좌우 넘기기 + 종이 안의 칸
+  components/papers/       게시판(블로그 · 알고리즘) · 독서 · 포트폴리오 · 자소서 · 채용 추천 · 게임 트렌드 · 기술 트렌드
   layouts/Desk.astro       나무 책상 (명패 · 소품)
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천

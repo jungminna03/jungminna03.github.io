@@ -1,13 +1,14 @@
 ---
-// 책상 위 종이 세 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다. 취업·트렌드 분석 종이는 안에서 칸을 고른다.
+// 책상 위 종이 네 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다. 블로그 말고는 종이 안에서 칸을 고른다.
 // 주소마다 자기 칸만 HTML 에 담는다 (다 담으면 AI·검색 엔진이 앞부분만 읽고 잘린다).
 // 나머지는 빈 채로 두고, 화면이 뜬 뒤 그 주소에서 가져와 채운다.
 // 자바스크립트가 없어도 탭·화살표가 각 주소로 가는 링크라서 그대로 동작한다.
 import Sprite from './Sprite.astro';
-import BlogPaper from './papers/BlogPaper.astro';
+import BoardPaper from './papers/BoardPaper.astro';
 import JobsPaper from './papers/JobsPaper.astro';
 import LetterPaper from './papers/LetterPaper.astro';
 import PortfolioPaper from './papers/PortfolioPaper.astro';
+import ReadingPaper from './papers/ReadingPaper.astro';
 import TechPaper from './papers/TechPaper.astro';
 import TrendsPaper from './papers/TrendsPaper.astro';
 import profile from '../../config/profile.mjs';
@@ -16,14 +17,11 @@ import { url } from '../lib/site';
 
 interface Props {
   active: SectionKey;
-  /** 취업·트렌드 분석 종이에서 펼쳐 둘 칸 (없으면 맨 앞 칸) */
+  /** 칸이 있는 종이에서 펼쳐 둘 칸 (없으면 맨 앞 칸) */
   view?: ViewKey;
-  /** 블로그 종이에서 골라 둘 태그 */
-  tag?: string;
 }
 
-const { active, view, tag } = Astro.props;
-const PANES = { portfolio: PortfolioPaper, letter: LetterPaper, jobs: JobsPaper, game: TrendsPaper, tech: TechPaper };
+const { active, view } = Astro.props;
 // 칸이 있는 종이의 주소·제목은 펼쳐 둔 칸을 따른다
 const sections = SECTIONS.map((s) => {
   const views = s.key === 'blog' ? [] : VIEWS[s.key].map((v) => ({ ...v, href: url(v.path), title: `${v.label} · ${profile.siteTitle}` }));
@@ -58,7 +56,7 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
       {
         sections.map((s) => (
           <section class:list={['paper', s.key === 'blog' ? 'paper-diary' : `paper-${s.key}`]} data-paper={s.key} aria-label={s.label} hidden={active !== s.key}>
-            {active === s.key && s.key === 'blog' && <BlogPaper tag={tag} />}
+            {active === s.key && s.key === 'blog' && <BoardPaper board="blog" />}
             {active === s.key && s.views.length > 0 && (
               <>
                 <nav class="subtabs" aria-label={`${s.label} 칸 고르기`}>
@@ -68,14 +66,22 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
                     </a>
                   ))}
                 </nav>
-                {s.views.map((v) => {
-                  const Pane = PANES[v.key];
-                  return (
-                    <div data-view-pane={v.key} data-nosnippet={v.key === 'jobs' ? '' : undefined} hidden={v.key !== s.shown}>
-                      {v.key === s.shown && <Pane />}
-                    </div>
-                  );
-                })}
+                {s.views.map((v) => (
+                  <div data-view-pane={v.key} data-nosnippet={v.key === 'jobs' ? '' : undefined} hidden={v.key !== s.shown}>
+                    {v.key === s.shown && (
+                      <>
+                        {v.key === 'reading' && <ReadingPaper shelf="tech" />}
+                        {v.key === 'algorithm' && <BoardPaper board="algorithm" />}
+                        {v.key === 'design' && <ReadingPaper shelf="design" />}
+                        {v.key === 'portfolio' && <PortfolioPaper />}
+                        {v.key === 'letter' && <LetterPaper />}
+                        {v.key === 'jobs' && <JobsPaper />}
+                        {v.key === 'game' && <TrendsPaper />}
+                        {v.key === 'tech' && <TechPaper />}
+                      </>
+                    )}
+                  </div>
+                ))}
               </>
             )}
           </section>
@@ -187,7 +193,7 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
 
     const go = (offset: 1 | -1) => show(at(offset).key, offset);
 
-    // 종이 안에서 칸이나 태그를 고르면 그 종이의 주소와 제목이 바뀐다 (블로그 태그는 BlogPaper 가 알려 준다)
+    // 종이 안에서 칸이나 태그를 고르면 그 종이의 주소와 제목이 바뀐다 (태그는 BoardPaper 가 알려 준다)
     stack.addEventListener('paper:address', (event) => {
       const key = (event.target as Element).closest<HTMLElement>('[data-paper]')!.dataset.paper!;
       const section = sections[indexOf(key)];
@@ -199,7 +205,7 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
       sync();
     });
 
-    // 취업 · 트렌드 분석 종이 안의 칸. 종이가 나중에 채워지므로 위임으로 받는다
+    // 종이 안의 칸. 종이가 나중에 채워지므로 위임으로 받는다
     stack.addEventListener('click', async (event) => {
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('[data-view]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;

@@ -1,6 +1,6 @@
 name: Reading
 
-# 기술 독서의 '이해됐어요 · 이해 안 됐어요' 버튼이 여는 이슈 → 답을 적고 다음 글을 골라 요약 → 커밋 → 배포
+# 기술 독서 · 기획/그래픽 독서의 '이해됐어요 · 이해 안 됐어요' 버튼이 여는 이슈 → 답을 적고 다음 글을 골라 요약 → 커밋 → 배포
 on:
   issues:
     types: [opened]
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   next:
     # 공개 저장소라 누구나 이슈를 열 수 있다. 주인이 연 것만 받는다
-    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[기술 독서]'))
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, '[기술 독서]') || startsWith(github.event.issue.title, '[기획/그래픽 독서]')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -44,14 +44,14 @@ jobs:
 
       - name: 바뀐 기록 커밋 후 배포
         run: |
-          git add src/data/reading.json
+          git add src/data/reading.json src/data/reading-design.json
           if git diff --cached --quiet; then
             echo "변경 없음 — 배포하지 않음"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: 기술 독서 다음 글"
+          git commit -m "chore: 독서 다음 글"
           git pull --rebase
           git push
           # GITHUB_TOKEN 으로 한 push 는 다른 워크플로를 실행하지 않으니 배포를 직접 실행한다
