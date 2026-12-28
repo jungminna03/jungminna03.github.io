@@ -1,6 +1,7 @@
 ---
-// 나무 책상 — 모든 페이지의 바탕. 종이(PaperStack 또는 단일 종이)는 slot 으로 받는다.
+// 공방 — 벽 선반과 작업대. 모든 페이지의 바탕이고, 종이(PaperStack 또는 단일 종이)는 slot 으로 받는다.
 import '../styles/global.css';
+import '../styles/bench.css';
 import Sheet from '../components/Sheet.astro';
 import Sprite from '../components/Sprite.astro';
 import profile from '../../config/profile.mjs';
@@ -39,16 +40,17 @@ const pageTitle = title ? `${title} · ${profile.siteTitle}` : profile.siteTitle
     </script>
   </head>
   <body class="desk">
-    <header class="nameplate">
+    <header class="wall">
       <a class="plate" href={url('/')}>
         <span class="plate-title">{profile.siteTitle}</span>
       </a>
     </header>
 
-    <div class="decor decor-mug" aria-hidden="true"><Sprite name="mug" scale={6} /></div>
-    <div class="decor decor-plant" aria-hidden="true"><Sprite name="plant" scale={6} /></div>
-    <div class="decor decor-pad" aria-hidden="true"><Sprite name="controller" scale={6} /></div>
-    <p class="decor decor-note" aria-hidden="true">오늘도<br />한 줄 쓰기!</p>
+    {/* 소품은 마우스로 옮길 수 있다 (lib/hand.ts) */}
+    <div class="prop prop-mug" aria-hidden="true" data-grab><Sprite name="mug" scale={6} /></div>
+    <div class="prop prop-plant" aria-hidden="true" data-grab><Sprite name="plant" scale={6} /></div>
+    <div class="prop prop-pad" aria-hidden="true" data-grab><Sprite name="controller" scale={6} /></div>
+    <p class="prop prop-note" aria-hidden="true" data-grab>오늘도<br />한 줄 쓰기!</p>
 
     <main class="desk-main">
       <slot />
@@ -62,6 +64,7 @@ const pageTitle = title ? `${title} · ${profile.siteTitle}` : profile.siteTitle
     </footer>
 
     <script>
+      import '../lib/hand';
       import { prefersReducedMotion, motionForced, setMotionForced } from '../lib/motion';
 
       // 움직임 줄이기를 켠 컴퓨터에서만 보인다

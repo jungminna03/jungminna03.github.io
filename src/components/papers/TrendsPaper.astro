@@ -1,6 +1,6 @@
 ---
 // 게임 트렌드 리포트 — 신문 1면. 데이터: scripts/trends (스팀 공식 API · SteamSpy · Apple · YouTube)
-// '새로 분석하기' 는 개선사항을 담은 GitHub 이슈 화면을 연다. 올리면 trends.yml 이 리포트를 새로 쓴다
+// 돋보기(새로 분석하기)는 메모지에 적은 개선사항을 담은 GitHub 이슈 화면을 연다. 올리면 trends.yml 이 리포트를 새로 쓴다
 import Sprite from '../Sprite.astro';
 import TrendChart from '../TrendChart.astro';
 import TrendInsight from '../TrendInsight.astro';
@@ -40,12 +40,19 @@ const stamp = [trends.generatedAt, ...(trends.charts ?? []).map((chart) => chart
   </nav>
 </header>
 
-<form class="trend-request" data-trend-request data-repo={config.repo} data-stamp={stamp} data-page={url('/trends/')} action={`${config.repo}/issues/new`} method="get" target="_blank">
+<form class="memo" id="trend-request" data-trend-request data-repo={config.repo} data-stamp={stamp} data-page={url('/trends/')} action={`${config.repo}/issues/new`} method="get" target="_blank">
   <input type="hidden" name="title" value="[게임 트렌드] 새로 분석하기" />
   {/* 지난번에 반영한 개선사항이 그대로 들어 있어서 이어서 고친다. 주소에 실려 가니 길이를 막는다 (한글 750자까지 확인) */}
   <textarea name="body" rows="2" maxlength="600" placeholder="개선사항" aria-label="개선사항">{trends.notes}</textarea>
-  <button class="px-btn" type="submit">새로 분석하기</button>
 </form>
+<div class="tools">
+  <div class="tool-rail">
+    <button class="tool tool-magnifier" type="submit" form="trend-request" data-trend-run>
+      <span class="tool-thing"><Sprite name="magnifier" scale={4} /></span>
+      <span class="tool-name" data-trend-label>새로 분석하기</span>
+    </button>
+  </div>
+</div>
 
 {
   insights.verdict && (
@@ -403,15 +410,15 @@ const stamp = [trends.generatedAt, ...(trends.charts ?? []).map((chart) => chart
 </section>
 
 <script>
-  // 분석이 도는 동안(보통 15분) 버튼에 '분석 중…' 을 띄우고, 새 리포트가 배포되면 종이를 바꾼다.
+  // 분석이 도는 동안(보통 15분) 돋보기가 종이를 훑고('분석 중…'), 새 리포트가 배포되면 종이를 바꾼다.
   // 이 종이는 나중에 채워지거나 새 내용으로 바뀔 수 있어서 매번 문서에서 찾는다
   const form = () => document.querySelector<HTMLFormElement>('[data-trend-request]');
   const sleep = (seconds: number) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
   const label = (text: string, busy = false) => {
-    const button = form()?.querySelector<HTMLButtonElement>('button');
+    const button = document.querySelector<HTMLButtonElement>('[data-trend-run]');
     if (!button) return;
-    button.textContent = text;
+    button.querySelector('[data-trend-label]')!.textContent = text;
     button.disabled = busy;
   };
 
@@ -451,7 +458,7 @@ const stamp = [trends.generatedAt, ...(trends.charts ?? []).map((chart) => chart
           if (finished || i % 4 === 3) {
             const run = finished ? undefined : await latestRun();
             if (run?.status === 'completed' && run.conclusion !== 'success') {
-              label('실패했어요 · 다시 분석하기');
+              label('실패했어요, 다시 분석하기');
               return;
             }
             if (finished || run?.status === 'completed') finished += 1;
@@ -478,7 +485,7 @@ const stamp = [trends.generatedAt, ...(trends.charts ?? []).map((chart) => chart
     });
   }
 
-  // 버튼은 GitHub 이슈 화면을 새 탭으로 연다. 거기서 올렸는지는 실행이 생기는 것으로 안다
+  // 돋보기는 GitHub 이슈 화면을 새 탭으로 연다. 거기서 올렸는지는 실행이 생기는 것으로 안다
   document.addEventListener('submit', async (event) => {
     if (event.target !== form()) return;
     for (let i = 0; i < 8 && !watching; i += 1) {

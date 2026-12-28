@@ -1,6 +1,6 @@
 ---
 // 기술 트렌드 — 오늘의 GitHub 트렌딩 저장소·AI 논문 카드뉴스. 데이터: scripts/technews (매일)
-// 카드를 누르면 아래에서 종이가 올라와 자세한 내용을 보여준다 (Sheet.astro).
+// 카드를 누르면 종이가 뽑혀 나와 자세한 내용을 보여준다 (Sheet.astro).
 import Sprite from '../Sprite.astro';
 import config from '../../../config/technews.mjs';
 import { KIND_LABELS, technews, type TechCard, type TechKind } from '../../lib/technews';
@@ -35,10 +35,12 @@ const links = (c: TechCard) =>
     </div>
   ) : (
     <>
-      <nav class="tech-dates" aria-label="날짜">
+      <nav class="calendar" aria-label="날짜">
         {days.map((day, i) => (
-          <button class="chip" type="button" data-tech-date={day.date} aria-pressed={i === 0 ? 'true' : 'false'}>
-            {short(day.date)}
+          <button type="button" data-tech-date={day.date} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span>{Number(day.date.slice(5, 7))}월</span>
+            <b>{Number(day.date.slice(8))}</b>
+            <span>{weekday(day.date)}</span>
           </button>
         ))}
       </nav>
@@ -142,9 +144,9 @@ const links = (c: TechCard) =>
               )}
             </div>
             {links(c).length > 0 && (
-              <p class="tech-links">
+              <p class="tapes">
                 {links(c).map(([href, label]) => (
-                  <a class="px-btn" href={href} target="_blank" rel="noopener">
+                  <a class="tape" href={href} target="_blank" rel="noopener">
                     {label} ↗
                   </a>
                 ))}
@@ -158,7 +160,9 @@ const links = (c: TechCard) =>
 }
 
 <script>
-  // 날짜 칩 → 그날 카드만 보이기
+  // 일력을 고르면 그날 카드를 새로 깐다
+  import { reduceMotion } from '../../lib/motion';
+
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-tech-date]');
   const daysEl = document.querySelectorAll<HTMLElement>('[data-tech-day]');
   buttons.forEach((button) =>
@@ -166,6 +170,17 @@ const links = (c: TechCard) =>
       const date = button.dataset.techDate;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
       daysEl.forEach((d) => (d.hidden = d.dataset.techDay !== date));
+      if (reduceMotion()) return;
+      const cards = document.querySelectorAll<HTMLElement>(`[data-tech-day="${date}"] .tech-card`);
+      cards.forEach((card, i) => {
+        const side = i % 2 ? 1 : -1;
+        card.animate([{ translate: `${side * 110}vw -80px`, rotate: `${side * 14}deg` }, { translate: '0 0', rotate: `${-side}deg`, offset: 0.8 }, { translate: '0 0', rotate: '0deg' }], {
+          duration: 380,
+          delay: Math.min(i * 45, 400),
+          easing: 'cubic-bezier(0.2, 0.75, 0.3, 1)',
+          fill: 'backwards',
+        });
+      });
     }),
   );
 </script>

@@ -1,36 +1,39 @@
 ---
 import Sprite from './Sprite.astro';
-// 아래에서 올라오는 종이 한 장.
+// 뽑아 든 종이 한 장. 누른 자리에서 뽑혀 나오고, 닫으면 그 자리에 도로 꽂힌다.
 // 링크에 data-sheet="키" 를 달고, 같은 키의 <template data-sheet-body="키"> 에 내용을 넣어 두면
-// 클릭했을 때 그 내용이 이 종이에 담겨 올라온다. JS 가 없으면 링크대로 페이지를 연다.
+// 클릭했을 때 그 내용이 이 종이에 담겨 나온다. JS 가 없으면 링크대로 페이지를 연다.
 ---
 
 <dialog class="sheet" data-sheet-dialog aria-label="자세히 보기">
-  <button class="px-btn sheet-close" type="button" data-sheet-close aria-label="닫기">닫기 ✕</button>
-  <article class="sheet-paper">
+  <button class="hang-tag sheet-close" type="button" data-sheet-close>내려놓기</button>
+  <article class="sheet-paper" data-sheet-paper>
     <span class="clip" aria-hidden="true"><Sprite name="clip" scale={4} /></span>
     <div data-sheet-content></div>
   </article>
 </dialog>
 
 <script>
+  import { pull, putBack } from '../lib/bench';
   import { reduceMotion } from '../lib/motion';
 
   const dialog = document.querySelector<HTMLDialogElement>('[data-sheet-dialog]');
   const content = dialog?.querySelector<HTMLElement>('[data-sheet-content]');
-  if (dialog && content && typeof dialog.showModal === 'function') {
+  const paper = dialog?.querySelector<HTMLElement>('[data-sheet-paper]');
+  if (dialog && content && paper && typeof dialog.showModal === 'function') {
     let closing = false;
+    let origin: Element | undefined; // 종이를 뽑은 자리
 
-    const close = () => {
+    const close = async () => {
       if (!dialog.open || closing) return;
       if (reduceMotion()) return dialog.close();
       closing = true;
       dialog.classList.add('is-closing');
-      setTimeout(() => {
-        dialog.classList.remove('is-closing');
-        dialog.close();
-        closing = false;
-      }, 280);
+      const animation = await putBack(paper, origin?.isConnected ? origin.getBoundingClientRect() : undefined);
+      dialog.classList.remove('is-closing');
+      dialog.close();
+      animation.cancel();
+      closing = false;
     };
 
     // 링크는 나중에 바뀔 수도 있어서 문서 전체에서 위임으로 받는다
@@ -41,8 +44,12 @@ import Sprite from './Sprite.astro';
       if (!body) return;
       event.preventDefault();
       content.replaceChildren(body.content.cloneNode(true));
+      paper.querySelector('.stamp-mark')?.remove();
+      origin = link.closest('[data-grab], .project, .tech-card') ?? link;
+      const from = origin.getBoundingClientRect();
       dialog.showModal();
       dialog.scrollTop = 0;
+      if (!reduceMotion()) pull(paper, from);
     });
 
     dialog.querySelector('[data-sheet-close]')?.addEventListener('click', close);

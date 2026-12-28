@@ -1,9 +1,9 @@
 ---
-// 게시판 — 한 줄에 글 하나, 태그 버튼으로 바로 거른다. 블로그(기술 일기)와 공부 › 알고리즘이 함께 쓴다.
+// 게시판 — 서류철에 겹쳐 꽂은 종이. 한 장이 글 하나고, 색 견출지(태그)를 고르면 아닌 종이를 빼낸다. 블로그(기술 일기)와 공부 › 알고리즘이 함께 쓴다.
 // 글: src/content/diary/*.md (tags 에 알고리즘이나 엣코더가 있으면 알고리즘 글)
 import { render } from 'astro:content';
+import InkTool from '../InkTool.astro';
 import LinkRow from '../LinkRow.astro';
-import Sprite from '../Sprite.astro';
 import profile from '../../../config/profile.mjs';
 import config from '../../../config/reading.mjs';
 import { ALL, BOARDS, buildBoard, newPostUrl } from '../../lib/blog.mjs';
@@ -25,64 +25,68 @@ const rows = await Promise.all(
     no: numbered ? `${i + 1}.` : '',
     href: url(`/diary/${post.entry.id}/`),
     sheet: `diary-${post.entry.id}`,
-    Body: (await render(post.entry)).Content, // 누르면 올라오는 종이에 넣을 본문
+    Body: (await render(post.entry)).Content, // 누르면 뽑혀 나오는 종이에 넣을 본문
   })),
 );
+// 견출지 색: 태그마다 하나. 종이에 붙은 것과 위에서 고르는 것이 같은 색이다
+const COLORS = ['#f0a68e', '#a9cfd8', '#f2d06b', '#b7cf8e', '#cdb3dc', '#e8b873'];
+const colorOf = (name: string) => {
+  const at = tags.findIndex((t) => t.name === name);
+  return at > 0 ? COLORS[(at - 1) % COLORS.length] : '#e9dcbc';
+};
 ---
 
 <div data-board={board} data-repo={config.repo} data-numbered={numbered ? '' : undefined}>
-  <header class="paper-head">
-    <Sprite name={board === 'blog' ? 'quill' : 'controller'} scale={3} />
-    <div>
-      <h2>{label}</h2>
-    </div>
-    <a class="px-btn" href={newPostUrl(config.repo, board, tags[0])} target="_blank" rel="noopener" data-new-post>글쓰기 ✎</a>
+  <header class="folder-head">
+    <h2 class="label">{label}</h2>
   </header>
+  <div class="tools">
+    <div class="tool-rail">
+      <InkTool href={newPostUrl(config.repo, board, tags[0])} label="글쓰기" data-new-post />
+    </div>
+  </div>
 
   {
     tags.length > 1 && (
-      <nav class="subtabs" aria-label="태그 고르기">
+      <nav class="flags" aria-label="태그 고르기">
         {tags.map((t) => (
           <a
-            class="tab"
+            class="flag"
+            style={`--flag: ${colorOf(t.name)}`}
             href={t.name === ALL ? url(path) : `${url(path)}?tag=${encodeURIComponent(t.name)}`}
             data-tag={t.name}
             data-project={t.project ? '' : undefined}
             data-title={`${t.name === ALL ? label : t.name} · ${profile.siteTitle}`}
             aria-current={t.name === ALL ? 'page' : undefined}
           >
-            {t.name} <span class="count">{t.count}</span>
+            {t.name}
           </a>
         ))}
       </nav>
     )
   }
 
-  {
-    rows.length === 0 && (
-      <div class="empty-note">
-        <p class="empty-title">아직 글이 없어요</p>
-      </div>
-    )
-  }
-  <ol class="notebook">
+  <ol class="slips">
     {
       rows.map((row) => (
-        <li data-tags={JSON.stringify(row.tags)} data-order={row.order}>
+        <li class="slip" data-grab data-tags={JSON.stringify(row.tags)} data-order={row.order}>
           <time datetime={row.date}>{formatDate(row.date)}</time>
-          <div>
+          <span>
             <span class="entry-no" data-no>{row.no}</span>
             <a class="entry-title" href={row.href} data-sheet={row.sheet}>
               {row.title}
             </a>
-            {row.tags.map((name) => (
-              <span class="mini">{name}</span>
-            ))}
             {row.entry.data.draft && <span class="stamp maybe">초안</span>}
-          </div>
+          </span>
+          <span class="slip-flags">
+            {row.tags.map((name) => (
+              <span style={`--flag: ${colorOf(name)}`}>{name}</span>
+            ))}
+          </span>
         </li>
       ))
     }
+    {rows.length === 0 && <li class="slip slip-empty">아직 글이 없어요</li>}
   </ol>
 
   {
@@ -126,11 +130,15 @@ const rows = await Promise.all(
 
 <script>
   // 이 종이는 나중에 채워질 수 있어서 문서 전체에서 듣는다
+  import { play } from '../../lib/bench';
   import { ALL, BOARDS, newPostUrl } from '../../lib/blog.mjs';
+  import { reduceMotion } from '../../lib/motion';
 
   const tagLinks = (board: Element) => Array.from(board.querySelectorAll<HTMLAnchorElement>('[data-tag]'));
 
-  const select = (link: HTMLAnchorElement) => {
+  let picked = 0; // 빠르게 여러 번 고르면 마지막 것만
+  const select = async (link: HTMLAnchorElement, moving = !reduceMotion()) => {
+    const mine = (picked += 1);
     const board = link.closest<HTMLElement>('[data-board]')!;
     const tag = link.dataset.tag!;
     for (const other of tagLinks(board)) {
@@ -140,14 +148,36 @@ const rows = await Promise.all(
     // 전체는 최신순, 태그를 고르면(번호를 붙이는 게시판은 언제나) 쓴 순서대로 번호를 붙인다
     const numbered = tag !== ALL || board.hasAttribute('data-numbered');
     const rows = Array.from(board.querySelectorAll<HTMLElement>('[data-tags]'));
+    const fits = (row: HTMLElement) => tag === ALL || JSON.parse(row.dataset.tags!).includes(tag);
+    const before = new Map(rows.filter((row) => !row.hidden).map((row) => [row, row.offsetTop]));
+
+    // 찾는 것이 아닌 종이를 양옆으로 빼낸다
+    const thrown = moving
+      ? rows
+          .filter((row) => before.has(row) && !fits(row))
+          .map((row, i) => play(row, [{ translate: '0 0' }, { translate: `${i % 2 ? '' : '-'}110vw -30px`, rotate: `${i % 2 ? 12 : -12}deg` }], { duration: 260, delay: i * 40, easing: 'ease-in' }))
+      : [];
+    const gone = await Promise.all(thrown);
+    gone.forEach((animation) => animation.cancel());
+    if (mine !== picked) return;
+
     rows.sort((a, b) => (Number(a.dataset.order) - Number(b.dataset.order)) * (numbered ? -1 : 1));
     let shown = 0;
     for (const row of rows) {
-      row.hidden = tag !== ALL && !JSON.parse(row.dataset.tags!).includes(tag);
+      row.hidden = !fits(row);
       if (!row.hidden) shown += 1;
       row.querySelector('[data-no]')!.textContent = numbered ? `${shown}.` : '';
     }
-    board.querySelector('.notebook')!.append(...rows);
+    board.querySelector('.slips')!.append(...rows);
+    if (!moving) return;
+    // 남은 종이는 제자리로 옮겨지고, 다시 꺼낸 종이는 옆에서 들어온다
+    rows
+      .filter((row) => !row.hidden)
+      .forEach((row, i) => {
+        const was = before.get(row);
+        const from = was === undefined ? { translate: `${i % 2 ? '' : '-'}110vw -20px`, rotate: `${i % 2 ? 10 : -10}deg` } : { translate: `0 ${was - row.offsetTop}px` };
+        row.animate([from, { translate: '0 -6px', offset: 0.78 }, { translate: '0 0' }], { duration: 340, delay: Math.min(i * 35, 350), easing: 'cubic-bezier(0.2, 0.75, 0.3, 1)', fill: 'backwards' });
+      });
   };
 
   document.addEventListener('click', (event) => {
@@ -171,5 +201,5 @@ const rows = await Promise.all(
   // 주소로 태그를 골라 들어온 경우 (/diary/?tag=취업)
   const wanted = new URLSearchParams(location.search).get('tag');
   const wantedLink = wanted && tagLinks(document.body).find((link) => link.dataset.tag === wanted);
-  if (wantedLink) select(wantedLink);
+  if (wantedLink) select(wantedLink, false);
 </script>

@@ -1,8 +1,10 @@
 ---
-// 기술 독서 · 기획/그래픽 독서의 글 하나 — 요약 · 원문 링크 · 감상문. '오늘의 글' 과 올라오는 종이가 함께 쓴다.
+// 기술 독서 · 기획/그래픽 독서의 글 하나 — 요약 · 원문 링크 · 감상문, 옆에 도장과 잉크. '오늘의 글' 과 뽑아 든 종이가 함께 쓴다.
 import { render } from 'astro:content';
 import config from '../../config/reading.mjs';
+import InkTool from './InkTool.astro';
 import ReadingStamps from './ReadingStamps.astro';
+import Sprite from './Sprite.astro';
 import { sourceName, type ReadingPick, type ReadingReview, type Shelf } from '../lib/readingEntries';
 import { ANSWERS, answerUrl, newReviewUrl } from '../lib/reading.mjs';
 import { formatDate } from '../lib/site';
@@ -49,28 +51,8 @@ const Body = review && (await render(review.entry)).Content;
     </aside>
   )
 }
-{
-  pick && (
-    <p class="tech-links reading-links">
-      {[true, false]
-        .filter((understood) => understood !== pick.understood)
-        .map((understood) => (
-          <a class="px-btn" href={answerUrl(config.repo, pick, understood, config.shelves[shelf].label)} target="_blank" rel="noopener" data-answer>
-            {understood ? ANSWERS.yes : ANSWERS.no}
-          </a>
-        ))}
-    </p>
-  )
-}
-<p class="tech-links reading-links">
-  <a class="px-btn" href={url} target="_blank" rel="noopener">원문 읽기 ↗</a>
-  {
-    pick && !review && (
-      <a class="px-btn" href={newReviewUrl(config.repo, pick, date, shelf)} target="_blank" rel="noopener" data-new-review>
-        감상문 쓰기 ✎
-      </a>
-    )
-  }
+<p class="tapes">
+  <a class="tape" href={url} target="_blank" rel="noopener">원문 읽기 ↗</a>
 </p>
 {
   Body && (
@@ -81,5 +63,24 @@ const Body = review && (await render(review.entry)).Content;
         <Body />
       </div>
     </section>
+  )
+}
+{
+  pick && (
+    <div class="tools">
+      <div class="tool-rail">
+        {[true, false]
+          .filter((understood) => understood !== pick.understood)
+          .map((understood) => (
+            <a class="tool" href={answerUrl(config.repo, pick, understood, config.shelves[shelf].label)} target="_blank" rel="noopener" data-answer data-act="press" data-tone={understood ? 'good' : 'maybe'}>
+              <span class="tool-thing">
+                <Sprite name={understood ? 'stampYes' : 'stampNo'} scale={4} />
+              </span>
+              <span class="tool-name">{understood ? ANSWERS.yes : ANSWERS.no}</span>
+            </a>
+          ))}
+        {!review && <InkTool href={newReviewUrl(config.repo, pick, date, shelf)} label="감상문 쓰기" data-new-review />}
+      </div>
+    </div>
   )
 }

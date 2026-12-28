@@ -1,5 +1,6 @@
-/* KEN's Atelier — 나무 책상 위에 올려놓은 종이 (픽셀 게임 스타일)
-   제목·버튼: Galmuri11 (픽셀 폰트, OFL) · 본문: 마비노기 클래식체 */
+/* KEN's Atelier — 공방 작업대 위에 올려놓은 종이 (픽셀 게임 스타일)
+   이 파일은 종이에 적힌 내용, 선반·뭉치·도구 같은 물건은 bench.css
+   제목·이름표: Galmuri11 (픽셀 폰트, OFL) · 본문: 마비노기 클래식체 */
 
 @font-face {
   font-family: 'Galmuri11';
@@ -53,6 +54,9 @@
   --bevel: inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 rgb(59 36 24 / 0.18), inset var(--px) var(--px) 0 0 rgb(255 255 255 / 0.55);
   --drop: calc(var(--px) * 2) calc(var(--px) * 3) 0 var(--px) rgb(24 12 4 / 0.45);
   --lift: 0 var(--px) 0 var(--px) rgb(24 12 4 / 0.45);
+  /* 목장갑 낀 손: 집을 수 있는 것 위에서 펴고, 누르면 쥔다 */
+  --hand: url('../assets/desk/hand.png') 14 4, pointer;
+  --fist: url('../assets/desk/fist.png') 16 10, grabbing;
 }
 
 /* ───────── base ───────── */
@@ -150,94 +154,6 @@ code {
   vertical-align: middle;
 }
 
-/* ───────── 명패 · 소품 · 바닥글 ───────── */
-.nameplate {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  padding: 36px 16px 6px;
-}
-.plate {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 12px 40px 10px;
-  background: var(--brass);
-  color: var(--ink);
-  text-align: center;
-  box-shadow: var(--outline), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--brass-dark), inset var(--px) var(--px) 0 0 var(--brass-light), var(--drop);
-}
-.plate:hover {
-  filter: brightness(1.06);
-  text-decoration: none;
-}
-/* 나사 */
-.plate::before,
-.plate::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  margin-top: -4px;
-  background: var(--brass-dark);
-  box-shadow: inset 2px 2px 0 var(--brass-light);
-}
-.plate::before {
-  left: 14px;
-}
-.plate::after {
-  right: 14px;
-}
-.plate-title {
-  font-family: var(--pixel);
-  font-size: 33px;
-  line-height: 1.15;
-}
-
-.decor {
-  position: absolute;
-  z-index: 1;
-  display: none;
-  filter: drop-shadow(8px 10px 0 rgb(20 8 2 / 0.45));
-  pointer-events: none;
-}
-@media (min-width: 1240px) {
-  .decor {
-    display: block;
-  }
-  .decor-note {
-    top: 96px;
-    left: calc(50% - 640px);
-  }
-  .decor-mug {
-    top: 420px;
-    left: calc(50% - 650px);
-  }
-  .decor-plant {
-    top: 40px;
-    right: calc(50% - 650px);
-  }
-  .decor-pad {
-    top: 640px;
-    right: calc(50% - 660px);
-  }
-}
-.decor-note {
-  width: 150px;
-  margin: 0;
-  padding: 16px 14px 18px;
-  background: #f7dd72;
-  color: #5a4310;
-  font-family: var(--pixel);
-  font-size: 16px;
-  line-height: 1.5;
-  box-shadow: inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 #d9b94b;
-}
-
 .desk-main {
   position: relative;
   z-index: 2;
@@ -267,164 +183,12 @@ code {
   font: inherit;
   text-shadow: inherit;
   text-decoration: underline dotted;
-  cursor: pointer;
+  cursor: var(--hand);
 }
 .motion-toggle[hidden] {
   display: none;
 }
 
-/* ───────── 탭 · 화살표 · 버튼 ───────── */
-.stack,
-.single {
-  max-width: 1060px;
-  margin: 0 auto;
-}
-.single {
-  max-width: 880px;
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin: 20px 0 30px;
-}
-.tab,
-.px-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px 7px;
-  border: 0;
-  background: var(--paper-2);
-  color: var(--ink);
-  font-family: var(--pixel);
-  font-size: 15px;
-  line-height: 1.4;
-  cursor: pointer;
-  box-shadow: var(--outline), var(--bevel), var(--lift);
-}
-.tab:hover,
-.px-btn:hover {
-  background: var(--paper);
-  text-decoration: none;
-}
-.tab[aria-current='page'] {
-  background: var(--brass-light);
-  transform: translateY(calc(var(--px) * -1));
-  box-shadow: var(--outline), var(--bevel), 0 calc(var(--px) * 2) 0 var(--px) rgb(24 12 4 / 0.45);
-}
-.tab:active,
-.px-btn:active {
-  transform: translateY(3px);
-  box-shadow: var(--outline), var(--bevel);
-}
-.link-btn {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent-text);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.stage {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 72px;
-  gap: 22px;
-  align-items: start;
-}
-.arrow {
-  position: sticky;
-  top: calc(50vh - 36px);
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  background: var(--paper-2);
-  box-shadow: var(--outline), var(--bevel), var(--drop);
-}
-.arrow:hover {
-  background: var(--brass-light);
-}
-.arrow:active {
-  transform: translate(2px, 3px);
-  box-shadow: var(--outline), var(--bevel);
-}
-@media (max-width: 760px) {
-  .stage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .arrow {
-    position: fixed;
-    top: auto;
-    bottom: 18px;
-    z-index: 20;
-    width: 60px;
-    height: 60px;
-  }
-  .arrow-prev {
-    left: 16px;
-  }
-  .arrow-next {
-    right: 16px;
-  }
-  .tabs {
-    gap: 10px;
-    margin: 14px 0 22px;
-  }
-  .tab {
-    padding: 7px 10px 5px;
-    font-size: 13px;
-  }
-  .plate {
-    padding: 10px 30px 8px;
-  }
-  .plate-title {
-    font-size: 26px;
-  }
-  .stack {
-    padding-bottom: 84px;
-  }
-}
-
-/* ───────── 종이 ───────── */
-.papers {
-  display: grid;
-}
-.paper {
-  position: relative;
-  grid-area: 1 / 1;
-  min-width: 0;
-  min-height: 560px; /* 내용이 적어도 종이 한 장처럼 보이게 */
-  padding: 48px 52px 56px;
-  background: var(--paper);
-  color: var(--text);
-  image-rendering: auto;
-  box-shadow: var(--outline), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--paper-3), var(--drop);
-}
-@media (max-width: 760px) {
-  .paper {
-    padding: 34px 20px 40px;
-  }
-}
-/* 블로그와 일기 한 편: 줄 공책 (왼쪽 빨간 여백선 + 가로 괘선) */
-.paper-diary {
-  background-image:
-    linear-gradient(90deg, transparent 26px, #e6a99d 26px 30px, transparent 30px),
-    repeating-linear-gradient(transparent 0 35px, var(--line) 35px 36px);
-  background-position: 0 0, 0 12px;
-}
-.paper-study {
-  background-color: #fbf5e4;
-}
-.paper-career {
-  background-color: #fdf8ea;
-}
-.paper-trends {
-  background-color: #f8f1df;
-}
 /* 자소서는 쓴 줄바꿈 그대로 보인다 (자소서 입력칸처럼) */
 .letter-body p {
   white-space: pre-line;
@@ -443,7 +207,7 @@ code {
   color: var(--ink);
   line-height: 1.65;
   overflow-wrap: anywhere; /* 띄어쓰기 없는 일본어 문항 */
-  cursor: pointer;
+  cursor: var(--hand);
   list-style: none;
 }
 .letter-body summary::-webkit-details-marker {
@@ -512,7 +276,7 @@ code {
   align-items: center;
   gap: 12px;
   margin: 40px 0 16px;
-  cursor: pointer;
+  cursor: var(--hand);
   list-style: none;
 }
 .letter-company > summary::-webkit-details-marker {
@@ -532,18 +296,6 @@ code {
 }
 .letter-company[open] > summary::after {
   transform: rotate(180deg);
-}
-
-/* 트렌드 분석 종이 안의 칸 고르기 (게임 트렌드 · 기술 트렌드) */
-.subtabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0 0 30px;
-}
-.subtabs .tab {
-  padding: 7px 14px 5px;
-  font-size: 14px;
 }
 
 .paper-head {
@@ -638,19 +390,17 @@ code {
   font-size: 13px;
   line-height: 1.6;
   white-space: nowrap;
-  box-shadow: 0 0 0 3px currentColor;
+  box-shadow: inset 0 0 0 2px currentColor;
+  rotate: -3deg;
 }
 .stamp.good {
-  background: var(--good-bg);
   color: var(--good);
 }
 .stamp.maybe {
-  background: var(--warn-bg);
   color: var(--warn);
 }
 .stamp.low,
 .stamp.bad {
-  background: var(--bad-bg);
   color: var(--bad);
 }
 .empty-note {
@@ -669,33 +419,7 @@ code {
   font-size: 17px;
 }
 
-/* ───────── 기술 일기 ───────── */
-.notebook {
-  margin: 0;
-  padding: 0 0 0 18px;
-  list-style: none;
-}
-.notebook li {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 14px;
-  padding: 12px 0;
-}
-.notebook time {
-  padding-top: 3px;
-  color: var(--accent-text);
-  font-family: var(--pixel);
-  font-size: 14px;
-}
-.notebook .stamp {
-  margin-left: 8px;
-}
-@media (max-width: 560px) {
-  .notebook li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-}
+/* ───────── 글 목록 ───────── */
 .entry-no:not(:empty) {
   margin-right: 8px;
 }
@@ -716,8 +440,6 @@ code {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 22px;
   padding: 22px 24px;
-  background: var(--paper-2);
-  box-shadow: 0 0 0 3px var(--paper-3);
 }
 @media (max-width: 760px) {
   .profile-card {
@@ -791,22 +513,10 @@ code {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
 .project {
-  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 0 0 16px;
-  overflow: hidden;
-  background: var(--paper-2);
-  box-shadow: 0 0 0 3px var(--paper-3);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-.project:hover,
-.project:has(.project-open:focus-visible) {
-  transform: translateY(-4px);
-  box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 3px var(--paper-3);
 }
 .project:has(.project-open:focus-visible) {
   outline: 3px dashed var(--accent);
@@ -884,22 +594,13 @@ code {
 .project-foot a {
   position: relative;
   z-index: 1;
-  padding: 3px 9px 1px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 13px;
-  box-shadow: 0 0 0 2px var(--ink);
-}
-.project-foot a:hover {
-  background: var(--brass-light);
-  text-decoration: none;
 }
 .project-more {
   margin-left: auto;
   color: var(--accent-text);
 }
 
-/* 자세히 보기 — 책상 아래에서 종이 한 장이 올라와 놓인다 (Sheet.astro) */
+/* 뽑아 든 종이 한 장 (Sheet.astro) */
 .sheet {
   position: fixed;
   inset: 0;
@@ -933,15 +634,6 @@ html:has(.sheet[open]) {
   width: min(880px, calc(100% - 32px));
   margin: 64px auto 72px;
   padding: 56px 52px 56px;
-  background: var(--paper);
-  box-shadow: var(--outline), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--paper-3), var(--drop);
-  transform-origin: 50% 0;
-}
-.sheet[open] .sheet-paper {
-  animation: sheet-place 0.55s cubic-bezier(0.2, 0.75, 0.3, 1) both;
-}
-.sheet.is-closing .sheet-paper {
-  animation: sheet-take 0.28s cubic-bezier(0.5, 0, 0.75, 0.3) both;
 }
 .sheet-paper .post-head {
   margin-bottom: 26px;
@@ -961,26 +653,6 @@ html:has(.sheet[open]) {
   margin: 0 0 12px;
   font-size: 22px;
 }
-/* 아래에서 기울어진 채 밀려 올라와, 살짝 넘어갔다가 제자리에 놓인다 */
-@keyframes sheet-place {
-  0% {
-    transform: translateY(calc(100vh + 40px)) rotate(6deg);
-  }
-  62% {
-    transform: translateY(-14px) rotate(-1.4deg);
-  }
-  84% {
-    transform: translateY(4px) rotate(0.5deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes sheet-take {
-  to {
-    transform: translateY(calc(100vh + 100% + 40px)) rotate(-5deg);
-  }
-}
 @keyframes sheet-fade {
   from {
     opacity: 0;
@@ -994,14 +666,9 @@ html:has(.sheet[open]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='on']) .sheet[open] .sheet-paper,
-  :root:not([data-motion='on']) .sheet.is-closing .sheet-paper,
   :root:not([data-motion='on']) .sheet[open]::backdrop,
   :root:not([data-motion='on']) .sheet.is-closing::backdrop {
     animation: none;
-  }
-  :root:not([data-motion='on']) .project {
-    transition: none;
   }
 }
 
@@ -1012,9 +679,6 @@ html:has(.sheet[open]) {
   align-items: center;
   gap: 10px;
   margin: 0 0 26px;
-}
-.search-links .px-btn {
-  font-size: 13px;
 }
 .pin {
   position: absolute;
@@ -1034,8 +698,6 @@ html:has(.sheet[open]) {
 }
 .pick {
   padding: 18px 20px;
-  background: var(--paper);
-  box-shadow: 0 0 0 3px var(--paper-3);
 }
 .pick .meta {
   margin: 12px 0 0;
@@ -1067,6 +729,7 @@ html:has(.sheet[open]) {
 }
 .filters {
   display: flex;
+  align-items: end;
   flex-wrap: wrap;
   gap: 12px;
   margin: 6px 0 12px;
@@ -1074,13 +737,14 @@ html:has(.sheet[open]) {
 .filters input,
 .filters select {
   min-width: 0;
-  padding: 8px 12px;
+  padding: 6px 4px;
   border: 0;
-  background: var(--paper);
+  border-bottom: 3px solid var(--ink); /* 줄 위에 적는다 */
+  border-radius: 0;
+  background: transparent;
   color: var(--ink);
   font: inherit;
   font-size: 15px;
-  box-shadow: 0 0 0 3px var(--ink);
 }
 .filters input {
   flex: 1 1 200px;
@@ -1193,36 +857,8 @@ html:has(.sheet[open]) {
     font-size: 30px;
   }
 }
-.trend-request {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 14px;
-  margin: 26px 3px 0;
-}
-.trend-request button:disabled {
-  opacity: 0.65;
-  cursor: progress;
-}
-.trend-request textarea {
-  flex: 1 1 280px;
-  min-width: 0;
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 15px;
-  line-height: 1.5;
-  resize: vertical;
-  field-sizing: content;
-  box-shadow: 0 0 0 3px var(--ink);
-}
 .insight {
   padding: 16px 20px;
-  background: var(--paper);
-  box-shadow: 0 0 0 3px var(--ink);
 }
 .insight-head {
   margin: 0 0 8px;
@@ -1246,9 +882,6 @@ html:has(.sheet[open]) {
   line-height: 1.75;
 }
 /* 리포트 전체 결론 */
-.insight-verdict {
-  box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 3px var(--paper-3);
-}
 .insight-verdict .insight-head {
   font-size: 20px;
 }
@@ -1551,8 +1184,6 @@ html:has(.sheet[open]) {
 }
 .idea {
   padding: 18px 20px;
-  background: var(--paper);
-  box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 3px var(--paper-3);
 }
 .idea-no {
   margin: 0;
@@ -1588,8 +1219,6 @@ html:has(.sheet[open]) {
 .major {
   min-width: 0;
   padding: 18px 20px;
-  background: var(--paper);
-  box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 3px var(--paper-3);
 }
 .major h4 {
   margin: 0;
@@ -1652,21 +1281,6 @@ html:has(.sheet[open]) {
 }
 
 /* ───────── 기술 트렌드 ───────── */
-.tech-dates {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 8px;
-}
-.tech-dates .chip {
-  border: 0;
-  cursor: pointer;
-  font-size: 14px;
-}
-.tech-dates .chip[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-}
 .tech-grid {
   display: grid;
   gap: 16px;
@@ -1676,18 +1290,8 @@ html:has(.sheet[open]) {
   display: block;
   min-width: 0;
   padding: 16px 18px;
-  background: var(--paper-2);
-  box-shadow: 0 0 0 3px var(--paper-3);
   color: inherit;
   text-decoration: none;
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-.tech-card:hover,
-.tech-card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 3px var(--paper-3);
 }
 .tech-card .meta {
   margin: 0;
@@ -1708,17 +1312,6 @@ html:has(.sheet[open]) {
   color: var(--muted);
   font-size: 17px;
 }
-.tech-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 28px 0 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='on']) .tech-card {
-    transition: none;
-  }
-}
 
 /* ───────── 기술 독서 ───────── */
 .reading-today {
@@ -1731,9 +1324,6 @@ html:has(.sheet[open]) {
 .reading-why {
   margin-top: 26px;
 }
-.reading-links {
-  gap: 18px;
-}
 .reading-review {
   margin-top: 40px;
   padding-top: 8px;
@@ -1741,9 +1331,6 @@ html:has(.sheet[open]) {
 }
 
 /* ───────── 종이 한 장 (일기 본문 · 404) ───────── */
-.back-btn {
-  margin: 10px 0 22px;
-}
 .paper-single {
   padding-top: 64px;
 }
@@ -1764,12 +1351,6 @@ html:has(.sheet[open]) {
   margin: 0 0 14px;
   color: var(--muted);
   font-size: 17px;
-}
-.link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0 26px;
 }
 .highlight {
   margin: 0 0 30px;
@@ -2011,108 +1592,5 @@ html:has(.sheet[open]) {
   .project-doc .point > ul > li > strong:first-child {
     position: static;
     margin-right: 8px;
-  }
-}
-
-/* ───────── 종이 넘기기 — 쓰던 종이를 옆으로 치우고, 다음 종이를 끌어와 내려놓는다 ───────── */
-@keyframes paper-in-right {
-  0% {
-    transform: translateX(calc(100vw + 80px)) rotate(6deg);
-  }
-  62% {
-    transform: translateX(-14px) rotate(-1.2deg);
-  }
-  84% {
-    transform: translateX(4px) rotate(0.4deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes paper-in-left {
-  0% {
-    transform: translateX(calc(-100vw - 80px)) rotate(-6deg);
-  }
-  62% {
-    transform: translateX(14px) rotate(1.2deg);
-  }
-  84% {
-    transform: translateX(-4px) rotate(-0.4deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes paper-out-left {
-  to {
-    transform: translateX(calc(-100vw - 80px)) rotate(-7deg);
-  }
-}
-@keyframes paper-out-right {
-  to {
-    transform: translateX(calc(100vw + 80px)) rotate(7deg);
-  }
-}
-.paper.enter-right,
-.paper.enter-left,
-.paper.leave-left,
-.paper.leave-right {
-  will-change: transform;
-}
-.paper.enter-right {
-  z-index: 2;
-  animation: paper-in-right 0.55s cubic-bezier(0.2, 0.75, 0.3, 1) both;
-}
-.paper.enter-left {
-  z-index: 2;
-  animation: paper-in-left 0.55s cubic-bezier(0.2, 0.75, 0.3, 1) both;
-}
-.paper.leave-left {
-  animation: paper-out-left 0.4s cubic-bezier(0.5, 0, 0.75, 0.3) both;
-  pointer-events: none;
-}
-.paper.leave-right {
-  animation: paper-out-right 0.4s cubic-bezier(0.5, 0, 0.75, 0.3) both;
-  pointer-events: none;
-}
-/* 움직임 줄이기를 켠 컴퓨터는 애니메이션을 끈다. 사이트의 '애니메이션 켜기' 버튼을 누르면 html[data-motion=on] 이 붙어 다시 켜진다 */
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='on']) .paper {
-    animation: none !important;
-  }
-}
-
-/* ───────── print (포트폴리오 PDF 저장: 보이는 종이만) ───────── */
-@media print {
-  body {
-    background: #fff;
-    font-size: 11pt;
-  }
-  body::before,
-  .nameplate,
-  .decor,
-  .tabs,
-  .subtabs,
-  .arrow,
-  .desk-footer,
-  .back-btn,
-  .sheet,
-  .no-print {
-    display: none !important;
-  }
-  .desk-main {
-    padding: 0;
-  }
-  .stage {
-    display: block;
-  }
-  .paper {
-    padding: 0;
-    background: #fff !important;
-    box-shadow: none;
-  }
-  /* PDF 에서는 제목만 링크로 — 카드 전체를 덮으면 결과물 링크와 겹친다 */
-  .project-open::after {
-    content: none;
   }
 }

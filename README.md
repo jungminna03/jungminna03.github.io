@@ -1,17 +1,17 @@
 # KEN's Atelier
 
-나무 책상 위에 종이 네 장(블로그 · 공부 · 취업 · 트렌드 분석)을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
+공방 작업대에서 종이를 뒤지는 픽셀 게임 스타일 개인 페이지. 벽 선반의 물건(블로그 · 공부 · 취업 · 트렌드 분석)을 집으면 그 종이 뭉치가 책상에 떨어지고, 뭉치에서 삐져나온 견출지로 칸을 찾는다. 옆 뭉치는 화면 끝에 삐져나온 종이나 ← → 키, 스와이프로 끌어온다.
 
 | 종이 | 하는 일 | 데이터 |
 | --- | --- | --- |
-| 블로그 (첫 화면, `/diary/`) | 기술 일기 게시판. 태그 버튼을 누르면 그 태그의 글만 쓴 순서대로 1. 2. 3. … | `src/content/diary/*.md` |
+| 블로그 (첫 화면, `/diary/`) | 기술 일기 게시판. 색 견출지(태그)를 고르면 그 태그의 글만 쓴 순서대로 1. 2. 3. … | `src/content/diary/*.md` |
 | 공부 › 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
 | 공부 › 알고리즘 (`/algorithm/`) | 엣코더 성장일기. 쓴 순서대로 번호가 붙는 게시판 | `src/content/diary/*.md` 가운데 `알고리즘` 이나 `엣코더` 태그가 있는 글 |
 | 공부 › 기획/그래픽 독서 (`/design-reading/`) | 기술 독서와 같은 방식으로 게임 기획 · 그래픽 글 | `src/data/reading-design.json`, 감상문은 `src/content/reading/*.md` (`shelf: design`) |
 | 취업 › 포트폴리오 (`/portfolio/`) | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
 | 취업 › 자소서 (`/cover-letter/`) | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
 | 취업 › 채용 추천 (`/jobs/`) | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
-| 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (`새로 분석하기` 버튼을 누를 때) |
+| 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (`새로 분석하기` 돋보기를 누를 때) |
 | 트렌드 분석 › 기술 트렌드 (`/tech/`) | 오늘의 GitHub 트렌딩 저장소와 AI 논문 카드 | `src/data/technews.json` (매일) |
 
 여기에 `npm run export` 로 **포트폴리오·자소서(한국어 / 일본어 ES / 영어 커버레터)** 를 Markdown 으로 뽑는다.
@@ -32,7 +32,7 @@ npm run dev        # http://localhost:4321
 
 - `main` 에 push 하면 [`deploy.yml`](.github/workflows/deploy.yml) 이 GitHub Pages 에 배포한다 (Settings → Pages → Source: GitHub Actions).
 - [`daily.yml`](.github/workflows/daily.yml) 이 매일 07:00 (KST) 에 `npm run jobs` → `npm run technews` 를 돌리고, 바뀐 데이터를 커밋한 뒤 배포한다.
-- 게임 트렌드는 자동으로 돌지 않는다. 리포트의 버튼을 누르면 [`trends.yml`](.github/workflows/trends.yml) 이 돈다.
+- 게임 트렌드는 자동으로 돌지 않는다. 리포트 옆 돋보기를 누르면 [`trends.yml`](.github/workflows/trends.yml) 이 돈다.
 - 한 단계가 실패해도 다른 단계는 계속 돌고, 워크플로는 실패로 표시돼서 GitHub 가 메일로 알려준다.
 
 **Settings → Secrets and variables → Actions** (전부 선택. 없으면 그 기능만 빠지고 나머지는 돈다)
@@ -45,16 +45,16 @@ npm run dev        # http://localhost:4321
 
 로컬에서 AI·유튜브를 쓰려면 `.env.example` 을 `.env` 로 복사해서 키를 넣는다 (`.env` 는 커밋되지 않음).
 
-## 글쓰기 버튼
+## 글쓰기 (잉크병)
 
-블로그와 알고리즘의 **글쓰기** 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 제목과 본문만 쓰고 커밋하면 몇 분 뒤 올라온다. 글은 모두 `src/content/diary/` 에 들어가고, 파일 이름은 쓴 시각(`2026-12-29-1530.md`)으로 채워진다. 이것이 주소가 된다.
+블로그와 알고리즘 옆의 잉크병(**글쓰기**)이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 제목과 본문만 쓰고 커밋하면 몇 분 뒤 올라온다. 글은 모두 `src/content/diary/` 에 들어가고, 파일 이름은 쓴 시각(`2026-12-29-1530.md`)으로 채워진다. 이것이 주소가 된다.
 
 | 누른 곳 | 채워지는 것 |
 | --- | --- |
 | 블로그 | `title` · `date`. 프로젝트 태그를 고른 채면 + `project` (포폴에 반영된다), 다른 태그면 + `tags` |
 | 알고리즘 | + `tags: ["알고리즘","엣코더"]`. 다른 태그를 고른 채면 엣코더 대신 그 태그 |
 
-- 태그 버튼은 저절로 생긴다: `tags` 에 적은 태그는 글이 하나만 있어도, 프로젝트는 글이 둘 이상일 때.
+- 색 견출지는 저절로 생긴다: `tags` 에 적은 태그는 글이 하나만 있어도, 프로젝트는 글이 둘 이상일 때.
 - 규칙: [`src/lib/blog.mjs`](src/lib/blog.mjs)
 
 ## 기술 일기 → 포트폴리오 · 자소서
@@ -81,7 +81,7 @@ period: 2026.09 – 진행 중
 team: 1인 개발                                     # 팀 규모
 role: 프로그래밍 전반                               # 내가 맡은 일
 cover: ./images/shooting/cover.png                 # 카드 이미지
-links:                                             # 결과물 링크 (카드와 상세 종이에 버튼으로)
+links:                                             # 결과물 링크 (카드와 상세 종이에 테이프로)
   Steam: https://store.steampowered.com/app/…
   영상: https://youtu.be/…
 ```
@@ -132,7 +132,7 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 
 설정: [`config/trends.mjs`](config/trends.mjs) — 기간(기본 30일), 분석할 장르 태그, 추정 매출 계수, AI 모델 (`claude-opus-5-6`).
 
-- **새로 분석하기**: 버튼을 누르면 옆 칸에 적은 개선사항을 담은 GitHub 이슈 화면이 열린다. 올리면 [`trends.yml`](.github/workflows/trends.yml) 이 숫자를 새로 모으고 개선사항을 반영해 글을 쓴 뒤 배포하고 이슈를 닫는다 (저장소 주인이 연 이슈만 받는다, 약 15분). 도는 동안 버튼이 `분석 중…` 이 되고, 배포되면 화면이 새 리포트로 바뀐다.
+- **새로 분석하기**: 돋보기를 누르면 메모지에 적은 개선사항을 담은 GitHub 이슈 화면이 열린다. 올리면 [`trends.yml`](.github/workflows/trends.yml) 이 숫자를 새로 모으고 개선사항을 반영해 글을 쓴 뒤 배포하고 이슈를 닫는다 (저장소 주인이 연 이슈만 받는다, 약 15분). 도는 동안 돋보기가 `분석 중…` 이 되고, 배포되면 화면이 새 리포트로 바뀐다.
   개선사항은 리포트에 저장돼서 다음에도 칸에 들어 있다. 이어서 고치거나 지우면 된다. 이슈와 리포트 파일 모두 공개된다. AI 가 쓰는 글에 반영되고, 그래프로 보여 달라고 하면 숫자를 찾아 원형·막대 그래프를 결론 아래에 넣는다 ([`charts.mjs`](scripts/trends/charts.mjs)). 있던 표나 화면 배치는 바뀌지 않는다.
   글은 그대로 두고 그래프만 새로 만들려면 Actions → Trends → Run workflow 에서 `charts_only` 를 켠다.
 - 분석에 실패하면 지난 리포트를 그대로 둔다. Actions → Trends 의 실패한 실행을 Re-run 하면 같은 개선사항으로 다시 분석한다.
@@ -164,10 +164,10 @@ AI 에게는 일기에 없는 경력·수치를 지어내지 말고 근거가 �
 
 둘은 같은 방식으로 돌고 기록만 따로다. 설정: [`config/reading.mjs`](config/reading.mjs) — 책장(`shelves`)마다 출처와 고르는 기준, 모델, 이해 안 된 글을 다시 보여 줄 간격(기본 5편).
 
-- 글 아래 **이해됐어요 · 이해 안 됐어요** 버튼이 내용을 채운 GitHub 이슈 화면을 연다. 올리면 [`reading.yml`](.github/workflows/reading.yml) 이 답을 적고 다음 글을 골라 배포한 뒤 이슈를 닫는다 (저장소 주인이 연 이슈만 받는다). 답하기 전에는 다음 글로 넘어가지 않는다.
+- 글 옆 고무도장 **이해됐어요 · 이해 안 됐어요** 가 내용을 채운 GitHub 이슈 화면을 연다. 올리면 [`reading.yml`](.github/workflows/reading.yml) 이 답을 적고 다음 글을 골라 배포한 뒤 이슈를 닫는다 (저장소 주인이 연 이슈만 받는다). 답하기 전에는 다음 글로 넘어가지 않는다.
 - 이해된 글은 다시 나오지 않는다. 이해 안 된 글은 다른 글을 5편 본 뒤 다시 나온다. 지난 글에서도 답을 바꿀 수 있다.
 - 다음 글을 고를 때 `npm run reading` 이 [QualiArts](https://technote.qualiarts.jp/) · [Bandai Namco Studios 개발 비화](https://www.bandainamcostudios.com/behind-the-game) · [Cygames](https://tech.cygames.co.jp/) (기획/그래픽은 [ゲームメーカーズ](https://gamemakers.jp/) 의 기획 · 그래픽 분야 RSS) 의 새 글을 목록(`articles`)에 더하고, **안 읽었고 추천한 적도 없는 글** 하나를 골라 본문을 읽고 요약한다. 다 떨어지면 이해됐다고 답하지 않은 글을 오래된 것부터 다시 추천한다.
-- **감상문이 있으면 읽은 글이다.** 종이의 `감상문 쓰기` 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 본문만 쓰고 커밋하면 배포되고 `읽음` 도장이 찍힌다.
+- **감상문이 있으면 읽은 글이다.** 글 옆 잉크병(`감상문 쓰기`)이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 본문만 쓰고 커밋하면 배포되고 `읽음` 도장이 찍힌다.
 - 추천받지 않은 글도 같은 형식으로 쓰면 지난 글에 들어가고 추천에서 빠진다.
 
 ```markdown
@@ -189,7 +189,7 @@ shelf: design      # 기획/그래픽 독서일 때만
 기본 모델 `claude-opus-5-5` ($4 / $20 per 1M tokens) 기준 대략적인 예상치:
 
 - 공고 추천·적합도: 후보·프로필·일기가 바뀐 날만 호출 — 한 번에 $0.1~0.3
-- 게임 트렌드: 버튼을 누를 때마다, Opus 5.6 ($4 / $20) — 한 번에 약 $10 (2026-12-28 실행의 토큰 수로 계산: 입력 약 225만 · 출력 약 6만). 검색한 만큼 읽는 양이 달라져서 실행마다 차이가 크다
+- 게임 트렌드: 새로 분석할 때마다, Opus 5.6 ($4 / $20) — 한 번에 약 $10 (2026-12-28 실행의 토큰 수로 계산: 입력 약 225만 · 출력 약 6만). 검색한 만큼 읽는 양이 달라져서 실행마다 차이가 크다
   - 원인 조사(웹 검색 최대 20회 + 검색 결과 읽기)와 분석: 약 $4.9 (입력 약 104만 · 출력 2.8만 토큰)
   - 대작 출시·평가 조사: 약 $5.4 (웹 검색 최대 15회 + 빈칸 채우기, 입력 약 121만 · 출력 2.9만 토큰). 웹 검색은 $10 / 1,000회
   - 개선사항이 원하는 그래프: 약 $1 (웹 검색 최대 6회). 그래프를 원하지 않으면 거의 0
@@ -202,8 +202,8 @@ shelf: design      # 기획/그래픽 독서일 때만
 
 ## 디자인
 
-- 제목·버튼: [Galmuri11](https://github.com/quiple/galmuri) (픽셀 폰트, SIL OFL — `src/assets/fonts/Galmuri-OFL.md`), 본문: 마비노기 클래식체
-- 나무 책상: `src/assets/desk/wood.png` (64×64 픽셀 타일을 4배로)
+- 제목·이름표: [Galmuri11](https://github.com/quiple/galmuri) (픽셀 폰트, SIL OFL — `src/assets/fonts/Galmuri-OFL.md`), 본문: 마비노기 클래식체
+- 나무 책상 · 벽 · 종이 결 · 목장갑 커서: `src/assets/desk/*.png`. 선반의 물건과 도구는 `src/lib/sprites.ts` 의 글자 그림
 - 소품·아이콘: [`src/lib/sprites.ts`](src/lib/sprites.ts) 에 글자 격자로 그린 픽셀 아트 (`Sprite.astro` 가 SVG 로 그림)
 - 종이 넘기기: 6프레임으로 끊어지는 레트로 애니메이션 (OS 의 '동작 줄이기' 설정이면 꺼짐)
 
@@ -216,7 +216,7 @@ shelf: design      # 기획/그래픽 독서일 때만
 | `npm run check` | 타입 검사 |
 | `npm test` | 스크립트 테스트 |
 | `npm run jobs` | 공고 수집 + 적합도 + AI 추천 |
-| `npm run trends` | 게임 트렌드 분석 (평소엔 버튼으로) |
+| `npm run trends` | 게임 트렌드 분석 (평소엔 사이트에서) |
 | `npm run reading` | 답한 뒤 다음에 읽을 기술 글 추천 + 요약 |
 | `npm run projects` | 기술 노트 → 프로젝트 포폴 (AI) |
 | `npm run export` | 포트폴리오 · 자소서 |
@@ -234,11 +234,13 @@ src/
   content/projects/        프로젝트 포폴 (AI 가 만듦, 손으로 쓰지 않음)
   content/reading/         독서 감상문 (.md)
   data/jobs.json           공고 + 적합도 + 추천 (매일 생성)
-  data/trends.json         트렌드 리포트 (버튼을 누를 때마다 생성)
+  data/trends.json         트렌드 리포트 (새로 분석할 때마다 생성)
   data/reading*.json       독서 추천 기록 · 답 + 글 목록 (답할 때마다 생성). -design 이 기획/그래픽
-  components/PaperStack    종이 네 장 + 좌우 넘기기 + 종이 안의 칸
+  components/PaperStack    선반 + 종이 뭉치 네 개 + 견출지로 고르는 칸
+  lib/bench.ts · hand.ts   종이의 움직임(떨어뜨리기 · 넘기기 · 뽑기) · 손(끌기 · 잉크 · 도장)
+  styles/bench.css         선반 · 뭉치 · 서류철 · 도구 (종이에 적힌 내용은 global.css)
   components/papers/       게시판(블로그 · 알고리즘) · 독서 · 포트폴리오 · 자소서 · 채용 추천 · 게임 트렌드 · 기술 트렌드
-  layouts/Desk.astro       나무 책상 (명패 · 소품)
+  layouts/Desk.astro       공방 (벽 · 명패 · 소품)
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천
   trends/                  스팀·SteamSpy·Apple·YouTube 수집 · 분석 · AI 인사이트

@@ -1,11 +1,11 @@
 import type { SpriteName } from './sprites';
 
-/** 책상 위 종이 — 좌우 버튼으로 이 순서대로 넘긴다 (첫 화면은 블로그) */
+/** 책상 위 종이 — 선반에 이 순서대로 놓인다 (첫 화면은 블로그) */
 export const SECTIONS: { key: SectionKey; path: string; label: string; sprite: SpriteName }[] = [
-  { key: 'blog', path: '/diary/', label: '블로그', sprite: 'quill' },
-  { key: 'study', path: '/reading/', label: '공부', sprite: 'book' },
-  { key: 'career', path: '/portfolio/', label: '취업', sprite: 'folder' },
-  { key: 'trends', path: '/trends/', label: '트렌드 분석', sprite: 'chart' },
+  { key: 'blog', path: '/diary/', label: '블로그', sprite: 'bundle' },
+  { key: 'study', path: '/reading/', label: '공부', sprite: 'books' },
+  { key: 'career', path: '/portfolio/', label: '취업', sprite: 'briefcase' },
+  { key: 'trends', path: '/trends/', label: '트렌드 분석', sprite: 'scrolls' },
 ];
 
 export type SectionKey = 'blog' | 'study' | 'career' | 'trends';

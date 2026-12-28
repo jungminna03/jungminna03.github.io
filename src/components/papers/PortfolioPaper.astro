@@ -16,7 +16,7 @@ const projectDocs = await getProjectDocs();
 const portfolio = buildPortfolio(diary.map(toPortfolioEntry), [], projectDocs.docs);
 const byId = new Map(diary.map((e) => [e.id, e]));
 const coverOf = (entries: { id: string }[]) => [...entries].reverse().map((e) => byId.get(e.id)?.data.cover).find(Boolean);
-// 프로젝트 카드를 누르면 올라오는 종이에 넣을 포폴 본문
+// 프로젝트 카드를 누르면 뽑혀 나오는 종이에 넣을 포폴 본문
 const docBodies = new Map(
   await Promise.all([...projectDocs.entries].map(async ([name, e]) => [name, (await render(e)).Content] as const)),
 );
@@ -38,8 +38,15 @@ const skillGroups = groupSkills(profile.skillGroups, portfolio.projectSkills);
   <div>
     <h2>포트폴리오</h2>
   </div>
-  <button class="px-btn no-print" type="button" data-print>PDF로 저장</button>
 </header>
+<div class="tools no-print">
+  <div class="tool-rail">
+    <button class="tool" type="button" data-print>
+      <span class="tool-thing"><Sprite name="letter" scale={5} /></span>
+      <span class="tool-name">PDF로 저장</span>
+    </button>
+  </div>
+</div>
 
 <div class="profile-card">
   <div>
@@ -142,7 +149,7 @@ const skillGroups = groupSkills(profile.skillGroups, portfolio.projectSkills);
           <h3 class="sec-title">프로젝트</h3>
           <div class="project-grid">
             {portfolio.projects.map((project, i) => (
-              <article class="project">
+              <article class="project" data-grab>
                 {(() => {
                   const cover = coverOf(project.entries);
                   return cover ? (
@@ -174,7 +181,7 @@ const skillGroups = groupSkills(profile.skillGroups, portfolio.projectSkills);
                       {label} ↗
                     </a>
                   ))}
-                  <span class="project-more no-print">자세히 보기 ▲</span>
+                  <span class="project-more no-print">자세히 보기</span>
                 </p>
               </article>
             ))}

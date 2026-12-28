@@ -1,8 +1,9 @@
 ---
-// 책상 위 종이 네 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다. 블로그 말고는 종이 안에서 칸을 고른다.
+// 선반의 물건을 집으면 그 종이 뭉치가 책상에 떨어진다. 옆에 삐져나온 뭉치·키보드(←/→)·스와이프로는 옆에서 끌어온다.
+// 블로그 말고는 뭉치 안에서 견출지로 칸을 고른다. 움직임은 lib/bench.ts
 // 주소마다 자기 칸만 HTML 에 담는다 (다 담으면 AI·검색 엔진이 앞부분만 읽고 잘린다).
 // 나머지는 빈 채로 두고, 화면이 뜬 뒤 그 주소에서 가져와 채운다.
-// 자바스크립트가 없어도 탭·화살표가 각 주소로 가는 링크라서 그대로 동작한다.
+// 자바스크립트가 없어도 선반과 견출지가 각 주소로 가는 링크라서 그대로 동작한다.
 import Sprite from './Sprite.astro';
 import BoardPaper from './papers/BoardPaper.astro';
 import JobsPaper from './papers/JobsPaper.astro';
@@ -36,66 +37,73 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
 
 <div class="stack" data-stack data-active={active} data-sections={JSON.stringify(forScript)}>
   <h1 class="sr-only">{profile.siteTitle}</h1>
-  <nav class="tabs" aria-label="종이 고르기">
+  <nav class="shelf" aria-label="선반">
     {
       sections.map((s) => (
-        <a class="tab" href={s.href} data-tab={s.key} aria-current={s.key === active ? 'page' : undefined}>
-          <Sprite name={s.sprite} scale={2} />
-          <span>{s.label}</span>
+        <a class="shelf-item" href={s.href} data-tab={s.key} aria-current={s.key === active ? 'page' : undefined}>
+          <span class="shelf-place">
+            <Sprite name={s.sprite} scale={4} class="shelf-ghost" />
+            <Sprite name={s.sprite} scale={4} class="shelf-thing" />
+          </span>
+          <span class="shelf-tag">{s.label}</span>
         </a>
       ))
     }
   </nav>
 
-  <div class="stage">
-    <a class="arrow arrow-prev" href={prev.href} data-go="-1" aria-label={`이전 종이: ${prev.label}`}>
-      <Sprite name="arrowL" scale={5} />
-    </a>
-
-    <div class="papers" data-papers>
-      {
-        sections.map((s) => (
-          <section class:list={['paper', s.key === 'blog' ? 'paper-diary' : `paper-${s.key}`]} data-paper={s.key} aria-label={s.label} hidden={active !== s.key}>
-            {active === s.key && s.key === 'blog' && <BoardPaper board="blog" />}
-            {active === s.key && s.views.length > 0 && (
-              <>
-                <nav class="subtabs" aria-label={`${s.label} 칸 고르기`}>
-                  {s.views.map((v) => (
-                    <a class="tab" href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === s.shown ? 'page' : undefined}>
-                      {v.label}
-                    </a>
-                  ))}
-                </nav>
-                {s.views.map((v) => (
-                  <div data-view-pane={v.key} data-nosnippet={v.key === 'jobs' ? '' : undefined} hidden={v.key !== s.shown}>
-                    {v.key === s.shown && (
-                      <>
-                        {v.key === 'reading' && <ReadingPaper shelf="tech" />}
-                        {v.key === 'algorithm' && <BoardPaper board="algorithm" />}
-                        {v.key === 'design' && <ReadingPaper shelf="design" />}
-                        {v.key === 'portfolio' && <PortfolioPaper />}
-                        {v.key === 'letter' && <LetterPaper />}
-                        {v.key === 'jobs' && <JobsPaper />}
-                        {v.key === 'game' && <TrendsPaper />}
-                        {v.key === 'tech' && <TechPaper />}
-                      </>
-                    )}
-                  </div>
-                ))}
-              </>
-            )}
-          </section>
-        ))
-      }
-    </div>
-
-    <a class="arrow arrow-next" href={next.href} data-go="1" aria-label={`다음 종이: ${next.label}`}>
-      <Sprite name="arrowR" scale={5} />
-    </a>
+  <a class="peek peek-prev" href={prev.href} data-go="-1" aria-label={`이전 종이: ${prev.label}`}></a>
+  <div class="bench" data-papers>
+    {
+      sections.map((s) => (
+        <section class="pile" data-paper={s.key} data-first={active === s.key ? '' : undefined} aria-label={s.label} hidden={active !== s.key}>
+          {active === s.key && s.views.length > 0 && (
+            <nav class="index" aria-label={`${s.label} 칸 고르기`}>
+              {s.views.map((v) => (
+                <a href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === s.shown ? 'page' : undefined}>
+                  {v.label}
+                </a>
+              ))}
+            </nav>
+          )}
+          {active === s.key && (
+            <div class="leaves">
+              {s.key === 'blog' && (
+                <div class="leaf leaf-folder">
+                  <BoardPaper board="blog" />
+                </div>
+              )}
+              {s.views.map((v) => (
+                <div
+                  class:list={['leaf', v.key === 'algorithm' && 'leaf-folder']}
+                  data-view-pane={v.key}
+                  data-nosnippet={v.key === 'jobs' ? '' : undefined}
+                  hidden={v.key !== s.shown}
+                >
+                  {v.key === s.shown && (
+                    <>
+                      {v.key === 'reading' && <ReadingPaper shelf="tech" />}
+                      {v.key === 'algorithm' && <BoardPaper board="algorithm" />}
+                      {v.key === 'design' && <ReadingPaper shelf="design" />}
+                      {v.key === 'portfolio' && <PortfolioPaper />}
+                      {v.key === 'letter' && <LetterPaper />}
+                      {v.key === 'jobs' && <JobsPaper />}
+                      {v.key === 'game' && <TrendsPaper />}
+                      {v.key === 'tech' && <TechPaper />}
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      ))
+    }
   </div>
+  <a class="peek peek-next" href={next.href} data-go="1" aria-label={`다음 종이: ${next.label}`}></a>
 </div>
 
 <script>
+  import { drop, lift, riffle, slide, thud } from '../lib/bench';
   import { reduceMotion } from '../lib/motion';
 
   type Section = { key: string; href: string; label: string; title: string };
@@ -107,9 +115,10 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
     const tabs = Array.from(stack.querySelectorAll<HTMLAnchorElement>('[data-tab]'));
     const prevLink = stack.querySelector<HTMLAnchorElement>('[data-go="-1"]')!;
     const nextLink = stack.querySelector<HTMLAnchorElement>('[data-go="1"]')!;
-    
+
     let current = stack.dataset.active!;
     let busy = false;
+    let turning = false;
 
     const indexOf = (key: string) => sections.findIndex((s) => s.key === key);
     const at = (offset: number) => sections[(indexOf(current) + offset + sections.length) % sections.length];
@@ -151,7 +160,8 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
     };
     const fillPaper = (key: string) => fill(papers.get(key)!, sections[indexOf(key)].href, `[data-paper="${key}"]`);
 
-    const show = async (key: string, direction: 1 | -1) => {
+    /** how: 선반에서 집었으면 'drop', 옆에서 끌어오면 방향 */
+    const show = async (key: string, how: 'drop' | 1 | -1) => {
       if (busy || key === current) return;
       busy = true;
       try {
@@ -160,7 +170,6 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
         location.href = sections[indexOf(key)].href; // 못 가져오면 그 주소로 바로 간다
         return;
       }
-      busy = false;
       const from = papers.get(current)!;
       const to = papers.get(key)!;
       current = key;
@@ -170,28 +179,34 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
       document.title = section.title;
 
       to.hidden = false;
-      if (stack.getBoundingClientRect().top < 0) stack.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
       if (reduceMotion()) {
         from.hidden = true;
-        return;
+        if (stack.getBoundingClientRect().top < 0) stack.scrollIntoView();
+      } else {
+        if (stack.getBoundingClientRect().top < 0) scrollTo({ top: 0 });
+        if (how === 'drop') {
+          const [away] = await Promise.all([lift(from), drop(to, 170)]);
+          from.hidden = true;
+          away();
+        } else {
+          await slide(from, to, how);
+        }
       }
-      busy = true;
-      // 종이가 길어서 가운데를 축으로 기울이면 보이는 부분이 크게 휘둘린다 → 지금 화면 한가운데를 축으로
-      for (const paper of [from, to]) {
-        paper.style.transformOrigin = `50% ${Math.round(innerHeight / 2 - paper.getBoundingClientRect().top)}px`;
-      }
-      from.classList.add(direction > 0 ? 'leave-left' : 'leave-right');
-      to.classList.add(direction > 0 ? 'enter-right' : 'enter-left');
-      setTimeout(() => {
-        from.hidden = true;
-        from.classList.remove('leave-left', 'leave-right');
-        to.classList.remove('enter-right', 'enter-left');
-        from.style.transformOrigin = to.style.transformOrigin = '';
-        busy = false;
-      }, 560);
+      busy = false;
     };
 
     const go = (offset: 1 | -1) => show(at(offset).key, offset);
+
+    // 처음 열었을 때 (떨어지는 것은 CSS 가 한다)
+    const first = papers.get(current)!;
+    const [falling] = first.getAnimations();
+    if (falling) {
+      const passed = Number(falling.currentTime ?? 0);
+      if (passed < 300) setTimeout(() => thud(first), 300 - passed);
+      falling.finished.catch(() => {}).then(() => first.removeAttribute('data-first'));
+    } else {
+      first.removeAttribute('data-first');
+    }
 
     // 종이 안에서 칸이나 태그를 고르면 그 종이의 주소와 제목이 바뀐다 (태그는 BoardPaper 가 알려 준다)
     stack.addEventListener('paper:address', (event) => {
@@ -219,12 +234,22 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
         location.href = link.href;
         return;
       }
+      const to = panes.find((pane) => pane.dataset.viewPane === key)!;
+      const from = panes.find((pane) => !pane.hidden);
+      if (turning || !from || from === to) return;
       for (const other of paper.querySelectorAll('[data-view]')) {
         if (other === link) other.setAttribute('aria-current', 'page');
         else other.removeAttribute('aria-current');
       }
-      for (const pane of panes) pane.hidden = pane.dataset.viewPane !== key;
       link.dispatchEvent(new CustomEvent('paper:address', { bubbles: true, detail: { href: link.href, title: link.dataset.title } }));
+      if (reduceMotion()) {
+        for (const pane of panes) pane.hidden = pane !== to;
+        return;
+      }
+      turning = true;
+      const steps = panes.indexOf(to) - panes.indexOf(from);
+      await riffle(from, to, Math.abs(steps), steps > 0 ? 1 : -1);
+      turning = false;
     });
 
     // 넘길 때 기다리지 않게 나머지 종이를 미리 채워 둔다
@@ -243,13 +268,12 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
     for (const tab of tabs) {
       tab.addEventListener('click', (event) => {
         event.preventDefault();
-        const key = tab.dataset.tab!;
-        show(key, indexOf(key) > indexOf(current) ? 1 : -1);
+        show(tab.dataset.tab!, 'drop');
       });
     }
     document.addEventListener('keydown', (event) => {
       const target = event.target as HTMLElement;
-      if (event.altKey || event.ctrlKey || event.metaKey || target.closest('input, textarea, select')) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || target.closest('input, textarea, select, dialog')) return;
       if (event.key === 'ArrowLeft') go(-1);
       if (event.key === 'ArrowRight') go(1);
     });

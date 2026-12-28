@@ -1,0 +1,20 @@
+---
+// 잉크병과 깃펜 — 누르면 새 종이가 떨어지고, GitHub 에서 글을 쓰는 화면이 열린다 (움직임은 lib/hand.ts)
+import Sprite from './Sprite.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  [data: `data-${string}`]: unknown;
+}
+
+const { href, label, ...data } = Astro.props;
+---
+
+<a class="tool tool-ink" href={href} target="_blank" rel="noopener" data-act="write" {...data}>
+  <span class="tool-thing">
+    <Sprite name="quill" scale={5} class="tool-quill" />
+    <Sprite name="ink" scale={5} />
+  </span>
+  <span class="tool-name">{label}</span>
+</a>

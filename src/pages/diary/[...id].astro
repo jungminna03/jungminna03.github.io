@@ -24,7 +24,7 @@ const { title, date, project, summary, links, skills, highlight, description, dr
 
 <Desk title={title} description={description ?? highlight}>
   <div class="single">
-    <a class="px-btn back-btn" href={url(BOARDS[boardOf(entry)].path)}><Sprite name="arrowL" scale={2} /> 책상으로</a>
+    <a class="hang-tag back-tag" href={url(BOARDS[boardOf(entry)].path)}>책상으로</a>
     <article class="paper paper-diary paper-single">
       <span class="clip" aria-hidden="true"><Sprite name="clip" scale={4} /></span>
       <header class="post-head">

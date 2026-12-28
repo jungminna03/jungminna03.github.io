@@ -49,16 +49,16 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
         <h3 class="sec-title">
           지난 글 <span class="count">{past.length}</span>
         </h3>
-        <ol class="notebook">
+        <ol class="slips">
           {past.map((e) => (
-            <li>
+            <li class="slip" data-grab>
               <time datetime={e.date}>{formatDate(e.date)}</time>
-              <div>
-                <a class="entry-title" href={(e.pick ?? e.review)!.url} target="_blank" rel="noopener" data-sheet={sheetKey(e)}>
-                  {e.pick?.titleKo ?? e.review?.title}
-                </a>
+              <a class="entry-title" href={(e.pick ?? e.review)!.url} target="_blank" rel="noopener" data-sheet={sheetKey(e)}>
+                {e.pick?.titleKo ?? e.review?.title}
+              </a>
+              <span class="slip-stamps">
                 <ReadingStamps pick={e.pick} review={e.review} />
-              </div>
+              </span>
             </li>
           ))}
         </ol>
@@ -76,7 +76,7 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
 </div>
 
 <script>
-  // 감상문의 date 는 추천한 날이 아니라 쓰는 날로. 올라오는 종이의 버튼도 받으려고 문서 전체에서 듣는다
+  // 감상문의 date 는 추천한 날이 아니라 쓰는 날로. 뽑아 든 종이의 잉크도 받으려고 문서 전체에서 듣는다
   document.addEventListener('click', (event) => {
     const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-new-review]');
     if (!link) return;

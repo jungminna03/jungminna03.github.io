@@ -35,7 +35,7 @@ const PICK_STAMP = { match: 'good', reach: 'bad', interest: 'maybe' } as const;
     <nav class="search-links" aria-label="직접 찾아보기">
       <span class="meta">직접 찾아보기</span>
       {jobsConfig.searchLinks.map((link) => (
-        <a class="px-btn" href={link.url} target="_blank" rel="noopener">
+        <a class="tape" href={link.url} target="_blank" rel="noopener">
           {link.label} ↗
         </a>
       ))}
@@ -106,6 +106,7 @@ const PICK_STAMP = { match: 'good', reach: 'bad', interest: 'maybe' } as const;
     ) : (
       <>
         <div class="filters">
+          <Sprite name="magnifier" scale={2} />
           <input type="search" placeholder="직무 · 회사 · 지역 검색" aria-label="공고 검색" data-search />
           <select aria-label="적합도" data-fit>
             <option value="ok">잘 맞음 + 검토</option>
