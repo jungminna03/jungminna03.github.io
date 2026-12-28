@@ -1,16 +1,16 @@
 # KEN's Atelier
 
-나무 책상 위에 종이 여섯 장을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
+나무 책상 위에 종이 세 장(블로그 · 취업 · 트렌드 분석)을 올려놓은 픽셀 게임 스타일 개인 페이지. 좌우 버튼(또는 ← → 키, 스와이프)으로 종이를 넘긴다.
 
 | 종이 | 하는 일 | 데이터 |
 | --- | --- | --- |
-| 기술 일기 (첫 화면) | 마크다운으로 쓰는 일기 | `src/content/diary/*.md` |
-| 포트폴리오 | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
-| 자소서 | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
-| 채용 추천 | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
+| 블로그 (첫 화면, `/diary/`) | 기술 일기 · 기술 독서 · 엣코더 글을 한 목록에. 태그 버튼을 누르면 그 태그의 글만 쓴 순서대로 1. 2. 3. … | `src/content/diary/*.md`, `src/content/reading/*.md` |
+| 블로그 › 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
+| 취업 › 포트폴리오 (`/portfolio/`) | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
+| 취업 › 자소서 (`/cover-letter/`) | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
+| 취업 › 채용 추천 (`/jobs/`) | 일본·해외 게임사 공고마다 **적합도(잘 맞음·검토·안 맞음)와 이유**, AI 가 적정·상향·관심 3곳 추천 | `src/data/jobs.json` (매일) |
 | 트렌드 분석 › 게임 트렌드 (`/trends/`) | 스팀 신작 장르 분석·추정 매출·유튜브 화제성 + 전체 시장, AI 가 결론과 흐름의 원인(웹 검색 조사)을 쓰고 "만들어 볼 게임" 제안 | `src/data/trends.json` (`새로 분석하기` 버튼을 누를 때) |
 | 트렌드 분석 › 기술 트렌드 (`/tech/`) | 오늘의 GitHub 트렌딩 저장소와 AI 논문 카드 | `src/data/technews.json` (매일) |
-| 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
 
 여기에 `npm run export` 로 **포트폴리오·자소서(한국어 / 일본어 ES / 영어 커버레터)** 를 Markdown 으로 뽑는다.
 
@@ -42,6 +42,20 @@ npm run dev        # http://localhost:4321
 | `CLAUDE_MODEL` | Variable | 모델 변경 (비워두면 `claude-opus-5-5`). 게임 트렌드 · 기술 독서는 각자 설정 파일의 `model` |
 
 로컬에서 AI·유튜브를 쓰려면 `.env.example` 을 `.env` 로 복사해서 키를 넣는다 (`.env` 는 커밋되지 않음).
+
+## 블로그 글쓰기
+
+종이의 **글쓰기** 버튼이 GitHub 의 새 파일 화면을 frontmatter 를 채운 채로 연다. 제목과 본문만 쓰고 커밋하면 몇 분 뒤 올라온다. 파일 이름은 쓴 시각(`2026-12-29-1530.md`)으로 채워지고, 이것이 주소가 된다.
+
+| 고른 태그 | 채워지는 것 | 들어가는 곳 |
+| --- | --- | --- |
+| 전체 · 기술 일기 | `title` · `date` | `src/content/diary/` |
+| 엣코더 | + `tags: ["엣코더"]` | `src/content/diary/` |
+| 프로젝트 (`Project Arimu` …) | + `project` (포폴에 반영된다) | `src/content/diary/` |
+| 기술 독서 | + `url` (읽은 글 주소, 꼭 채워야 빌드된다) | `src/content/reading/` |
+
+- 태그 버튼은 저절로 생긴다: 글 종류 셋은 항상, `tags` 에 적은 태그는 글이 하나만 있어도, 프로젝트는 글이 둘 이상일 때.
+- 규칙: [`src/lib/blog.mjs`](src/lib/blog.mjs)
 
 ## 기술 일기 → 포트폴리오 · 자소서
 
@@ -219,8 +233,8 @@ src/
   data/jobs.json           공고 + 적합도 + 추천 (매일 생성)
   data/trends.json         트렌드 리포트 (버튼을 누를 때마다 생성)
   data/reading.json        기술 독서 추천 기록 · 답 + 글 목록 (답할 때마다 생성)
-  components/PaperStack    종이 여섯 장 + 좌우 넘기기
-  components/papers/       기술 일기 · 포트폴리오 · 채용 추천 · 게임 트렌드
+  components/PaperStack    종이 세 장 + 좌우 넘기기 + 종이 안의 칸
+  components/papers/       블로그 · 포트폴리오 · 자소서 · 채용 추천 · 게임 트렌드 · 기술 트렌드
   layouts/Desk.astro       나무 책상 (명패 · 소품)
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천

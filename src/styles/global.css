@@ -409,27 +409,18 @@ code {
     padding: 34px 20px 40px;
   }
 }
-/* 기술 일기: 줄 공책 (왼쪽 빨간 여백선 + 가로 괘선) */
+/* 블로그: 줄 공책 (왼쪽 빨간 여백선 + 가로 괘선) */
 .paper-diary {
   background-image:
     linear-gradient(90deg, transparent 26px, #e6a99d 26px 30px, transparent 30px),
     repeating-linear-gradient(transparent 0 35px, var(--line) 35px 36px);
   background-position: 0 0, 0 12px;
 }
-.paper-portfolio {
+.paper-career {
   background-color: #fdf8ea;
-}
-.paper-jobs {
-  background-color: #f9f0d6;
 }
 .paper-trends {
   background-color: #f8f1df;
-}
-.paper-letter {
-  background-color: #fdfaf0;
-}
-.paper-reading {
-  background-color: #fbf5e4;
 }
 /* 자소서는 쓴 줄바꿈 그대로 보인다 (자소서 입력칸처럼) */
 .letter-body p {
@@ -683,7 +674,7 @@ code {
 }
 .notebook li {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: 92px minmax(0, 1fr);
   gap: 14px;
   padding: 12px 0;
 }
@@ -692,6 +683,23 @@ code {
   color: var(--accent-text);
   font-family: var(--pixel);
   font-size: 14px;
+}
+.notebook .stamp {
+  margin-left: 8px;
+}
+@media (max-width: 560px) {
+  .notebook li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.entry-no:not(:empty) {
+  margin-right: 8px;
+}
+.entry-no {
+  color: var(--accent-text);
+  font-family: var(--pixel);
+  font-size: 16px;
 }
 .entry-title {
   margin-right: 8px;
@@ -1447,6 +1455,7 @@ html:has(.sheet[open]) {
   font-size: 13px;
 }
 .mini {
+  white-space: nowrap;
   margin-left: 6px;
   padding: 0 4px;
   color: var(--blue);
@@ -2007,6 +2016,7 @@ html:has(.sheet[open]) {
   .nameplate,
   .decor,
   .tabs,
+  .subtabs,
   .arrow,
   .desk-footer,
   .back-btn,

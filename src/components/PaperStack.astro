@@ -1,41 +1,42 @@
 ---
-// 책상 위 종이 여섯 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다.
-// 주소마다 자기 종이만 HTML 에 담는다 (여섯 장을 다 담으면 AI·검색 엔진이 앞부분만 읽고 잘린다).
-// 나머지 종이는 빈 채로 두고, 화면이 뜬 뒤 그 종이의 주소에서 가져와 채운다.
-// 자바스크립트가 없어도 탭·화살표가 각 종이 주소로 가는 링크라서 그대로 동작한다.
+// 책상 위 종이 세 장. 좌우 버튼·탭·키보드(←/→)·스와이프로 넘긴다. 취업·트렌드 분석 종이는 안에서 칸을 고른다.
+// 주소마다 자기 칸만 HTML 에 담는다 (다 담으면 AI·검색 엔진이 앞부분만 읽고 잘린다).
+// 나머지는 빈 채로 두고, 화면이 뜬 뒤 그 주소에서 가져와 채운다.
+// 자바스크립트가 없어도 탭·화살표가 각 주소로 가는 링크라서 그대로 동작한다.
 import Sprite from './Sprite.astro';
-import DiaryPaper from './papers/DiaryPaper.astro';
+import BlogPaper from './papers/BlogPaper.astro';
 import JobsPaper from './papers/JobsPaper.astro';
 import LetterPaper from './papers/LetterPaper.astro';
 import PortfolioPaper from './papers/PortfolioPaper.astro';
-import ReadingPaper from './papers/ReadingPaper.astro';
 import TechPaper from './papers/TechPaper.astro';
 import TrendsPaper from './papers/TrendsPaper.astro';
 import profile from '../../config/profile.mjs';
-import { SECTIONS, TREND_VIEWS, type SectionKey, type TrendView } from '../lib/sections';
+import { SECTIONS, VIEWS, type SectionKey, type ViewKey } from '../lib/sections';
 import { url } from '../lib/site';
 
 interface Props {
   active: SectionKey;
-  /** 트렌드 분석 종이에서 펼쳐 둘 칸 */
-  view?: TrendView;
+  /** 취업·트렌드 분석 종이에서 펼쳐 둘 칸 (없으면 맨 앞 칸) */
+  view?: ViewKey;
+  /** 블로그 종이에서 골라 둘 태그 */
+  tag?: string;
 }
 
-const { active, view = 'game' } = Astro.props;
-const views = TREND_VIEWS.map((v) => ({ ...v, href: url(v.path), title: `${v.label} · ${profile.siteTitle}` }));
-const shownView = views.find((v) => v.key === view)!;
-// 트렌드 분석 종이의 주소·제목은 펼쳐 둔 칸을 따른다
-const sections = SECTIONS.map((s) =>
-  s.key === 'trends'
-    ? { ...s, href: shownView.href, title: shownView.title }
-    : { ...s, href: url(s.path), title: `${s.label} · ${profile.siteTitle}` },
-);
+const { active, view, tag } = Astro.props;
+const PANES = { portfolio: PortfolioPaper, letter: LetterPaper, jobs: JobsPaper, game: TrendsPaper, tech: TechPaper };
+// 칸이 있는 종이의 주소·제목은 펼쳐 둔 칸을 따른다
+const sections = SECTIONS.map((s) => {
+  const views = s.key === 'blog' ? [] : VIEWS[s.key].map((v) => ({ ...v, href: url(v.path), title: `${v.label} · ${profile.siteTitle}` }));
+  const shown = views.find((v) => v.key === view) ?? views[0];
+  return { ...s, href: shown?.href ?? url(s.path), title: shown?.title ?? `${s.label} · ${profile.siteTitle}`, views, shown: shown?.key };
+});
 const at = (offset: number) => sections[(sections.findIndex((s) => s.key === active) + offset + sections.length) % sections.length];
 const prev = at(-1);
 const next = at(1);
+const forScript = sections.map(({ key, href, label, title }) => ({ key, href, label, title }));
 ---
 
-<div class="stack" data-stack data-active={active} data-sections={JSON.stringify(sections)}>
+<div class="stack" data-stack data-active={active} data-sections={JSON.stringify(forScript)}>
   <h1 class="sr-only">{profile.siteTitle}</h1>
   <nav class="tabs" aria-label="종이 고르기">
     {
@@ -54,42 +55,32 @@ const next = at(1);
     </a>
 
     <div class="papers" data-papers>
-      <section class="paper paper-diary" data-paper="diary" aria-label="기술 일기" hidden={active !== 'diary'}>
-        {active === 'diary' && <DiaryPaper />}
-      </section>
-      <section class="paper paper-portfolio" data-paper="portfolio" aria-label="포트폴리오" hidden={active !== 'portfolio'}>
-        {active === 'portfolio' && <PortfolioPaper />}
-      </section>
-      <section class="paper paper-letter" data-paper="letter" aria-label="자소서" hidden={active !== 'letter'}>
-        {active === 'letter' && <LetterPaper />}
-      </section>
-      <section class="paper paper-jobs" data-paper="jobs" aria-label="채용 추천" data-nosnippet hidden={active !== 'jobs'}>
-        {active === 'jobs' && <JobsPaper />}
-      </section>
-      <section class="paper paper-trends" data-paper="trends" aria-label="트렌드 분석" hidden={active !== 'trends'}>
-        {
-          active === 'trends' && (
-            <>
-              <nav class="subtabs" aria-label="트렌드 고르기">
-                {views.map((v) => (
-                  <a class="tab" href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === view ? 'page' : undefined}>
-                    {v.label}
-                  </a>
-                ))}
-              </nav>
-              <div data-view-pane="game" hidden={view !== 'game'}>
-                {view === 'game' && <TrendsPaper />}
-              </div>
-              <div data-view-pane="tech" hidden={view !== 'tech'}>
-                {view === 'tech' && <TechPaper />}
-              </div>
-            </>
-          )
-        }
-      </section>
-      <section class="paper paper-reading" data-paper="reading" aria-label="기술 독서" hidden={active !== 'reading'}>
-        {active === 'reading' && <ReadingPaper />}
-      </section>
+      {
+        sections.map((s) => (
+          <section class:list={['paper', s.key === 'blog' ? 'paper-diary' : `paper-${s.key}`]} data-paper={s.key} aria-label={s.label} hidden={active !== s.key}>
+            {active === s.key && s.key === 'blog' && <BlogPaper tag={tag} />}
+            {active === s.key && s.views.length > 0 && (
+              <>
+                <nav class="subtabs" aria-label={`${s.label} 칸 고르기`}>
+                  {s.views.map((v) => (
+                    <a class="tab" href={v.href} data-view={v.key} data-title={v.title} aria-current={v.key === s.shown ? 'page' : undefined}>
+                      {v.label}
+                    </a>
+                  ))}
+                </nav>
+                {s.views.map((v) => {
+                  const Pane = PANES[v.key];
+                  return (
+                    <div data-view-pane={v.key} data-nosnippet={v.key === 'jobs' ? '' : undefined} hidden={v.key !== s.shown}>
+                      {v.key === s.shown && <Pane />}
+                    </div>
+                  );
+                })}
+              </>
+            )}
+          </section>
+        ))
+      }
     </div>
 
     <a class="arrow arrow-next" href={next.href} data-go="1" aria-label={`다음 종이: ${next.label}`}>
@@ -129,7 +120,7 @@ const next = at(1);
       nextLink.setAttribute('aria-label', `다음 종이: ${next.label}`);
     };
 
-    // 비어 있는 종이(또는 트렌드 칸)를 그 주소의 페이지에서 가져와 채운다
+    // 비어 있는 종이(또는 종이 안의 칸)를 그 주소의 페이지에서 가져와 채운다
     const loading = new Map<HTMLElement, Promise<void>>();
     const fill = (target: HTMLElement, href: string, selector: string) => {
       if (target.childElementCount > 0) return Promise.resolve();
@@ -196,34 +187,38 @@ const next = at(1);
 
     const go = (offset: 1 | -1) => show(at(offset).key, offset);
 
-    // 트렌드 분석 종이 안의 칸 (게임 트렌드 · 기술 트렌드)
-    // 종이가 나중에 채워지므로 종이에서 위임으로 받는다
-    const trends = papers.get('trends')!;
-    trends.addEventListener('click', async (event) => {
+    // 종이 안에서 칸이나 태그를 고르면 그 종이의 주소와 제목이 바뀐다 (블로그 태그는 BlogPaper 가 알려 준다)
+    stack.addEventListener('paper:address', (event) => {
+      const key = (event.target as Element).closest<HTMLElement>('[data-paper]')!.dataset.paper!;
+      const section = sections[indexOf(key)];
+      Object.assign(section, (event as CustomEvent<{ href: string; title: string }>).detail);
+      if (current === key) {
+        history.replaceState(null, '', section.href);
+        document.title = section.title;
+      }
+      sync();
+    });
+
+    // 취업 · 트렌드 분석 종이 안의 칸. 종이가 나중에 채워지므로 위임으로 받는다
+    stack.addEventListener('click', async (event) => {
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('[data-view]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       const key = link.dataset.view!;
-      const panes = Array.from(trends.querySelectorAll<HTMLElement>('[data-view-pane]'));
+      const paper = link.closest<HTMLElement>('[data-paper]')!;
+      const panes = Array.from(paper.querySelectorAll<HTMLElement>('[data-view-pane]'));
       try {
         await fill(panes.find((pane) => pane.dataset.viewPane === key)!, link.href, `[data-view-pane="${key}"]`);
       } catch {
         location.href = link.href;
         return;
       }
-      for (const other of trends.querySelectorAll('[data-view]')) {
+      for (const other of paper.querySelectorAll('[data-view]')) {
         if (other === link) other.setAttribute('aria-current', 'page');
         else other.removeAttribute('aria-current');
       }
       for (const pane of panes) pane.hidden = pane.dataset.viewPane !== key;
-      const section = sections[indexOf('trends')];
-      section.href = link.href;
-      section.title = link.dataset.title!;
-      if (current === 'trends') {
-        history.replaceState(null, '', section.href);
-        document.title = section.title;
-      }
-      sync();
+      link.dispatchEvent(new CustomEvent('paper:address', { bubbles: true, detail: { href: link.href, title: link.dataset.title } }));
     });
 
     // 넘길 때 기다리지 않게 나머지 종이를 미리 채워 둔다

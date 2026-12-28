@@ -2,12 +2,11 @@
 import type { APIRoute } from 'astro';
 import profile from '../../config/profile.mjs';
 import { getDiary, getProjectDocs } from '../lib/content';
-import { SECTIONS, TREND_VIEWS } from '../lib/sections';
+import { PAGES } from '../lib/sections';
 import { formatDate, url } from '../lib/site';
 
 export const GET: APIRoute = async ({ site }) => {
   const abs = (path: string) => String(new URL(url(path), site));
-  const pages = [...SECTIONS.filter((s) => s.key !== 'trends'), ...TREND_VIEWS];
   const diary = await getDiary();
   const projects = [...(await getProjectDocs()).entries.values()];
   const doc = (body = '') =>
@@ -22,7 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
     `# ${profile.siteTitle}`,
     `> ${[profile.name, profile.headline].filter(Boolean).join(' · ')}. ${profile.intro}`,
     '## 페이지',
-    pages.map((p) => `- [${p.label}](${abs(p.path)})`).join('\n'),
+    PAGES.map((p) => `- [${p.label}](${abs(p.path)})`).join('\n'),
     '## 기술 일기',
     diary
       .map((e) => `- [${e.data.title}](${abs(`/diary/${e.id}/`)}): ${[formatDate(e.data.date), e.data.project, e.data.highlight].filter(Boolean).join(' · ')}`)
