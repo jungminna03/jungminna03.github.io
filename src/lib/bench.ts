@@ -312,21 +312,22 @@ export async function tuck(row: HTMLElement, moving: boolean, side: 1 | -1) {
   // 읽느라 내려온 만큼 올라가 꽂을 자리를 보인다. 나뭇결(256px)에 맞춰 옮기면 종이 뒤의 책상이 바뀐 것이 보이지 않는다
   const up = top < 0 ? Math.min(scrollY, Math.ceil((innerHeight * 0.2 - top) / 256) * 256) : 0;
   if (up) scrollBy({ top: -up, behavior: 'instant' });
-  const animations = [];
+  let last: Animation | undefined;
   const reach = up ? '110vw' : undefined;
   if (moving) {
     if (up) row.style.transformOrigin = `50% ${Math.round(innerHeight / 2 - top)}px`;
-    animations.push(await play(row, [{ transform: `translate(0px, ${-up}px)` }, { transform: aside(side, reach, -up) }], ASIDE));
+    last = await play(row, [{ transform: `translate(0px, ${-up}px)` }, { transform: aside(side, reach, -up) }], ASIDE);
     row.style.transformOrigin = '';
   }
   row.classList.remove('is-front');
   if (moving) {
     const [inside, whole] = edges(row);
     rustle(row, side === 1 ? -1 : 1);
-    animations.push(await play(row, [{ transform: aside(side, reach), clipPath: whole }, { clipPath: whole, offset: 0.5 }, { clipPath: inside }], BACK));
+    last?.cancel(); // 붙잡고 있으면 끝나는 자리(비워 둔 transform)가 꽂힐 자리가 아니라 옆이 된다
+    last = await play(row, [{ transform: aside(side, reach), clipPath: whole }, { clipPath: whole, offset: 0.5 }, { clipPath: inside }], BACK);
   }
   row.classList.remove('is-out');
-  animations.forEach((animation) => animation.cancel());
+  last?.cancel();
 }
 
 /** 겹쳐 둔 종이에서 한 장을 뽑아 눈앞에 놓는다. origin 은 뽑기 전의 자리 */
