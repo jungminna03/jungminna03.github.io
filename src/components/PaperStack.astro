@@ -68,6 +68,26 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
           )}
           {active === s.key && (
             <div class="leaves">
+              {/* 종이 밑에 놓인 것: 공부는 펼친 책, 취업은 서류가방, 트렌드 분석은 재단 매트 */}
+              {s.key === 'study' && (
+                <div class="under under-book" aria-hidden="true">
+                  <i class="book-left" />
+                  <i class="book-ribbon" />
+                </div>
+              )}
+              {s.key === 'career' && (
+                <div class="under under-case" aria-hidden="true">
+                  <i class="case-handle" />
+                  <i class="case-latch" />
+                  <i class="case-latch" />
+                </div>
+              )}
+              {s.key === 'trends' && (
+                <div class="under under-mat" aria-hidden="true">
+                  <i class="mat-ruler" />
+                  <Sprite name="cutter" scale={4} class="mat-cutter" />
+                </div>
+              )}
               {s.key === 'blog' && (
                 <div class="leaf leaf-folder">
                   <BoardPaper board="blog" />
@@ -75,7 +95,7 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
               )}
               {s.views.map((v) => (
                 <div
-                  class:list={['leaf', v.key === 'algorithm' && 'leaf-folder']}
+                  class="leaf"
                   data-view-pane={v.key}
                   data-nosnippet={v.key === 'jobs' ? '' : undefined}
                   hidden={v.key !== s.shown}
@@ -105,7 +125,7 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
 </div>
 
 <script>
-  import { drop, lift, riffle, slide, thud } from '../lib/bench';
+  import { drop, leaf, lift, riffle, slide, thud } from '../lib/bench';
   import { reduceMotion } from '../lib/motion';
 
   type Section = { key: string; href: string; label: string; title: string };
@@ -250,7 +270,8 @@ const forScript = sections.map(({ key, href, label, title }) => ({ key, href, la
       }
       turning = true;
       const steps = panes.indexOf(to) - panes.indexOf(from);
-      await riffle(from, to, Math.abs(steps), steps > 0 ? 1 : -1);
+      // 책은 책장을 넘기고, 나머지는 낱장을 옆으로 치운다
+      await (paper.dataset.paper === 'study' ? leaf : riffle)(from, to, Math.abs(steps), steps > 0 ? 1 : -1);
       turning = false;
     });
 

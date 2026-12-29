@@ -67,10 +67,80 @@ function splay(pile: HTMLElement, delay: number) {
   });
 }
 
-/** 뭉치가 위에서 책상으로 턱 떨어진다 */
+/** 떨어진 뒤에 할 일. 떨어지기 전에 불러서 모양을 접어 두고, 돌려준 함수로 편다 */
+const OPENINGS: Record<string, ((pile: HTMLElement) => () => Promise<void>) | undefined> = { study: closed, career: bare, trends: rolled };
+
+/** 뭉치가 위에서 책상으로 턱 떨어진 뒤, 책은 표지가 넘어가고 가방과 매트에는 종이가 얹힌다 */
 export async function drop(pile: HTMLElement, delay = 0) {
+  const opening = OPENINGS[pile.dataset.paper!]?.(pile);
+  await fall(pile, delay, !opening);
+  await opening?.();
+}
+
+const make = (className: string, parent: Element) => {
+  const el = document.createElement('div');
+  el.className = className;
+  el.setAttribute('aria-hidden', 'true');
+  parent.append(el);
+  return el;
+};
+
+/** 덮인 책. 표지가 왼쪽으로 넘어가면 그 안쪽이 왼쪽 책장이 된다 */
+function closed(pile: HTMLElement) {
+  const leaves = pile.querySelector<HTMLElement>('.leaves')!;
+  pile.classList.add('is-closed');
+  const cover = make('book-cover', leaves);
+  cover.append(Object.assign(document.createElement('b'), { textContent: pile.getAttribute('aria-label') }), document.createElement('i'));
+  cover.style.height = `${Math.min(leaves.offsetHeight + 36, Math.round(innerHeight * 1.15))}px`;
+  cover.style.transformOrigin = `0 ${Math.round(innerHeight / 2 - leaves.getBoundingClientRect().top)}px`;
+  return async () => {
+    await play(cover, [{ transform: 'perspective(2600px) rotateY(0deg)' }, { transform: 'perspective(2600px) rotateY(-180deg)' }], { duration: 480, easing: 'cubic-bezier(0.45, 0, 0.4, 1)' });
+    pile.classList.remove('is-closed');
+    cover.remove();
+  };
+}
+
+/** 가방만 먼저. 그 위에 종이가 얹힌다 */
+function bare(pile: HTMLElement) {
+  pile.classList.add('is-bare');
+  return async () => {
+    pile.classList.remove('is-bare');
+    const leaves = pile.querySelector<HTMLElement>('.leaves')!;
+    const papers = [pile.querySelector<HTMLElement>('.index')!, pile.querySelector<HTMLElement>('.leaf:not([hidden])')!];
+    const tidy = papers.map(ready);
+    const from = `translateY(${above(pile)}px) rotate(3deg)`;
+    const under = ['::before', '::after'].map((pseudoElement, i) => leaves.animate([{ transform: from }, { transform: 'none' }], { duration: 230, delay: i * 50, easing: FALL, fill: 'backwards', pseudoElement }).finished);
+    setTimeout(() => thud(pile), 330);
+    const animations = await Promise.all(papers.map((paper) => play(paper, [{ transform: from, easing: FALL }, { transform: 'none', offset: 0.72 }, { transform: 'translateY(-7px)', offset: 0.86 }, { transform: 'none' }], { duration: 340, delay: 90 })));
+    await Promise.all(under);
+    tidy.forEach((done) => done());
+    animations.forEach((animation) => animation.cancel());
+  };
+}
+
+/** 말린 매트를 옆으로 펼치고 종이를 얹는다 */
+function rolled(pile: HTMLElement) {
+  const mat = pile.querySelector<HTMLElement>('.under')!;
+  const lay = bare(pile);
+  pile.classList.add('is-rolled');
+  const roll = make('mat-roll', pile.querySelector('.leaves')!);
+  roll.style.height = `${Math.min(mat.offsetHeight, Math.round(innerHeight * 1.15))}px`;
+  return async () => {
+    pile.classList.remove('is-rolled');
+    const timing = { duration: 330, easing: 'cubic-bezier(0.4, 0, 0.5, 1)' };
+    const [spread] = await Promise.all([
+      play(mat, [{ clipPath: 'inset(-40px 100% -40px -20px)' }, { clipPath: 'inset(-40px -20px -40px -20px)' }], timing),
+      play(roll, [{ translate: '0 0', scale: '1 1' }, { translate: `${mat.offsetWidth - 20}px 0`, scale: '0.3 1' }], timing),
+    ]);
+    roll.remove();
+    spread.cancel();
+    await lay();
+  };
+}
+
+async function fall(pile: HTMLElement, delay: number, loose: boolean) {
   const done = ready(pile);
-  splay(pile, delay + 300);
+  if (loose) splay(pile, delay + 300);
   setTimeout(() => thud(pile), delay + 300);
   const animation = await play(
     pile,
@@ -148,6 +218,54 @@ export async function riffle(from: HTMLElement, to: HTMLElement, between: number
   animations.forEach((animation) => animation.cancel());
   // 찾은 종이를 톡 집어 맞춘다
   to.animate([{ transform: 'none' }, { transform: 'translateY(-10px) rotate(-0.5deg)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' });
+}
+
+/** 책장을 넘긴다. 앞으로 가면 오른쪽 장이 왼쪽으로, 뒤로 가면 왼쪽 장이 오른쪽으로 넘어온다 */
+export async function leaf(from: HTMLElement, to: HTMLElement, between: number, direction: 1 | -1) {
+  const book = from.parentElement!;
+  const blanks = Array.from({ length: between }, () => {
+    const blank = make('leaf leaf-blank', book);
+    blank.style.zIndex = '1';
+    return blank;
+  });
+  // 오른쪽에서 보이는 면들. 넘어가는 순서대로
+  const fronts = direction > 0 ? [from, ...blanks] : [...blanks, to];
+  to.hidden = false;
+  const tidy = fronts.map((front, i) => {
+    const done = ready(front);
+    front.style.transformOrigin = front.style.transformOrigin.replace('50%', '0%');
+    front.style.zIndex = String(direction > 0 ? 9 - i : 3 + i);
+    front.classList.add('is-turning');
+    return () => {
+      done();
+      front.style.zIndex = '';
+      front.classList.remove('is-turning');
+    };
+  });
+  const lying = 'perspective(2600px) rotateY(0deg)';
+  const HALF = 170;
+  const turns = await Promise.all(
+    fronts.map(async (front, i) => {
+      const back = make('book-back', book);
+      back.style.cssText = `height:${Math.round(innerHeight * 1.15)}px;transform-origin:100% ${front.style.transformOrigin.split(' ')[1]}`;
+      const right = [{ transform: lying }, { transform: 'perspective(2600px) rotateY(-90deg)' }];
+      const left = [{ transform: 'perspective(2600px) rotateY(90deg)' }, { transform: lying }];
+      const delay = i * 120;
+      const [first, second] = direction > 0 ? [[front, right], [back, left]] as const : [[back, left.toReversed()], [front, right.toReversed()]] as const;
+      const animations = await Promise.all([
+        play(first[0], first[1], { duration: HALF, delay, easing: 'ease-in' }),
+        play(second[0], second[1], { duration: HALF, delay: delay + HALF, easing: 'ease-out' }),
+      ]);
+      return () => {
+        animations.forEach((animation) => animation.cancel());
+        back.remove();
+      };
+    }),
+  );
+  from.hidden = true;
+  blanks.forEach((blank) => blank.remove());
+  tidy.forEach((done) => done());
+  turns.forEach((done) => done());
 }
 
 /** 겹쳐 둔 종이에서 한 장을 뽑아 눈앞에 놓는다. origin 은 뽑기 전의 자리 */

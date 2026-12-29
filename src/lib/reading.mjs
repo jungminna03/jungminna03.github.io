@@ -18,22 +18,22 @@ export function newReviewUrl(repo, article, date, shelf = 'tech') {
 
 export const ANSWERS = { yes: '이해됐어요', no: '이해 안 됐어요' };
 
-/** 답을 적은 GitHub 이슈 화면. 올리면 reading.yml 이 받아 다음 글을 고른다. label: 책장 이름 */
-export function answerUrl(repo, article, understood, label) {
-  const title = `[${label}] ${understood ? ANSWERS.yes : ANSWERS.no}`;
+/** 답을 적은 GitHub 이슈 화면. 올리면 reading.yml 이 받아 다음 글을 고른다. label: 책장 이름, answers: 도장에 적힌 말 */
+export function answerUrl(repo, article, understood, label, answers = ANSWERS) {
+  const title = `[${label}] ${understood ? answers.yes : answers.no}`;
   return `${repo}/issues/new?${String(new URLSearchParams({ title, body: article.url })).replaceAll('+', '%20')}`;
 }
 
 /**
  * 이슈 제목·본문 → 어느 책장의 어떤 답인지. 버튼으로 연 이슈가 아니면 undefined
- * @param {Record<string, { label: string }>} shelves
+ * @param {Record<string, { label: string, answers?: { yes: string, no: string } }>} shelves
  */
 export function parseAnswer(shelves, title = '', body = '') {
   const url = body.match(/https:\/\/\S+/)?.[0];
   if (!url || !URL.canParse(url)) return undefined;
-  for (const [shelf, { label }] of Object.entries(shelves)) {
-    if (title.trim() === `[${label}] ${ANSWERS.yes}`) return { shelf, url, understood: true };
-    if (title.trim() === `[${label}] ${ANSWERS.no}`) return { shelf, url, understood: false };
+  for (const [shelf, { label, answers = ANSWERS }] of Object.entries(shelves)) {
+    if (title.trim() === `[${label}] ${answers.yes}`) return { shelf, url, understood: true };
+    if (title.trim() === `[${label}] ${answers.no}`) return { shelf, url, understood: false };
   }
   return undefined;
 }

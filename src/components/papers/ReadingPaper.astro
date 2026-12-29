@@ -49,16 +49,14 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
         <h3 class="sec-title">
           지난 글 <span class="count">{past.length}</span>
         </h3>
-        <ol class="slips">
+        <ol class="contents">
           {past.map((e) => (
-            <li class="slip" data-grab>
-              <time datetime={e.date}>{formatDate(e.date)}</time>
+            <li>
               <a class="entry-title" href={(e.pick ?? e.review)!.url} target="_blank" rel="noopener" data-sheet={sheetKey(e)}>
                 {e.pick?.titleKo ?? e.review?.title}
               </a>
-              <span class="slip-stamps">
-                <ReadingStamps pick={e.pick} review={e.review} />
-              </span>
+              <ReadingStamps pick={e.pick} review={e.review} />
+              <time datetime={e.date}>{formatDate(e.date)}</time>
             </li>
           ))}
         </ol>
@@ -76,6 +74,8 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
 </div>
 
 <script>
+  import '../../lib/answers';
+
   // 감상문의 date 는 추천한 날이 아니라 쓰는 날로. 뽑아 든 종이의 잉크도 받으려고 문서 전체에서 듣는다
   document.addEventListener('click', (event) => {
     const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-new-review]');
@@ -84,29 +84,5 @@ const sheetKey = (e: (typeof past)[number]) => `reading-${articleKey((e.pick ?? 
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     url.searchParams.set('value', url.searchParams.get('value')!.replace(/^date: .*$/m, `date: ${today}`));
     link.href = url.href.replaceAll('+', '%20');
-  });
-
-  // 오늘의 글에 답하면 다음 글이 배포될 때까지(보통 2~3분) 지켜보다가 새 내용으로 바꾼다
-  const watching = new Set<string>();
-  document.addEventListener('click', async (event) => {
-    const shelf = (event.target as Element | null)?.closest('.reading-today a[data-answer]')?.closest<HTMLElement>('[data-shelf]');
-    const key = shelf?.dataset.shelf;
-    if (!shelf || !key || watching.has(key)) return;
-    watching.add(key);
-    const todayOf = (root: ParentNode) => root.querySelector<HTMLElement>('[data-today]')?.dataset.today;
-    for (let i = 0; i < 40; i += 1) {
-      await new Promise((resolve) => setTimeout(resolve, 15_000));
-      try {
-        const response = await fetch(`${shelf.dataset.page}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) continue;
-        const next = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector(`[data-shelf="${key}"]`);
-        if (!next || !todayOf(next) || todayOf(next) === todayOf(shelf)) continue;
-        shelf.replaceChildren(...Array.from(next.childNodes, (node) => document.importNode(node, true)));
-        break;
-      } catch {
-        // 잠깐 끊긴 것 — 다음 차례에 다시
-      }
-    }
-    watching.delete(key);
   });
 </script>

@@ -1,13 +1,17 @@
 ---
-// 게시판 — 서류철에 겹쳐 꽂은 종이. 한 장이 글 하나고, 색 견출지(태그)를 고르면 아닌 종이를 빼낸다. 블로그(기술 일기)와 공부 › 알고리즘이 함께 쓴다.
+// 게시판 — 블로그는 판 위에 겹쳐 놓은 종이(위쪽 제목만 보인다), 공부 › 알고리즘은 책의 차례. 색 견출지(태그)를 고르면 아닌 글을 빼낸다.
 // 글: src/content/diary/*.md (tags 에 알고리즘이나 엣코더가 있으면 알고리즘 글)
 import { render } from 'astro:content';
 import InkTool from '../InkTool.astro';
 import LinkRow from '../LinkRow.astro';
+import Problem from '../Problem.astro';
+import Sprite from '../Sprite.astro';
 import profile from '../../../config/profile.mjs';
 import config from '../../../config/reading.mjs';
 import { ALL, BOARDS, buildBoard, newPostUrl } from '../../lib/blog.mjs';
 import { getDiary } from '../../lib/content';
+import { problemName } from '../../lib/algorithm.mjs';
+import { getProblems } from '../../lib/problems';
 import { formatDate, url } from '../../lib/site';
 
 interface Props {
@@ -34,17 +38,40 @@ const colorOf = (name: string) => {
   const at = tags.findIndex((t) => t.name === name);
   return at > 0 ? COLORS[(at - 1) % COLORS.length] : '#e9dcbc';
 };
+const isBook = board === 'algorithm';
+const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) : [];
 ---
 
-<div data-board={board} data-repo={config.repo} data-numbered={numbered ? '' : undefined}>
-  <header class="folder-head">
-    <h2 class="label">{label}</h2>
-  </header>
-  <div class="tools">
-    <div class="tool-rail">
-      <InkTool href={newPostUrl(config.repo, board, tags[0])} label="글쓰기" data-new-post />
-    </div>
-  </div>
+<div data-board={board} data-numbered={numbered ? '' : undefined} data-shelf={isBook ? board : undefined} data-page={url(path)}>
+  {
+    isBook ? (
+      <header class="paper-head">
+        <Sprite name="abacus" scale={3} />
+        <div>
+          <h2>{label}</h2>
+        </div>
+      </header>
+    ) : (
+      <header class="folder-head">
+        <h2 class="label">{label}</h2>
+      </header>
+    )
+  }
+  {
+    today ? (
+      <section class="reading-today" data-today={today.id}>
+        <h3 class="sec-title">오늘의 문제</h3>
+        <Problem pick={today} heading="h4" />
+      </section>
+    ) : (
+      <div class="tools">
+        <div class="tool-rail">
+          <InkTool href={newPostUrl(config.repo, board, tags[0])} label="글쓰기" data-new-post={board} data-repo={config.repo} />
+        </div>
+      </div>
+    )
+  }
+  {isBook && <h3 class="sec-title">성장일기</h3>}
 
   {
     tags.length > 1 && (
@@ -66,28 +93,48 @@ const colorOf = (name: string) => {
     )
   }
 
-  <ol class="slips">
+  <ol class={isBook ? 'contents' : 'sheets'} data-rows>
     {
       rows.map((row) => (
-        <li class="slip" data-grab data-tags={JSON.stringify(row.tags)} data-order={row.order}>
-          <time datetime={row.date}>{formatDate(row.date)}</time>
-          <span>
-            <span class="entry-no" data-no>{row.no}</span>
-            <a class="entry-title" href={row.href} data-sheet={row.sheet}>
-              {row.title}
-            </a>
-            {row.entry.data.draft && <span class="stamp maybe">초안</span>}
-          </span>
-          <span class="slip-flags">
-            {row.tags.map((name) => (
-              <span style={`--flag: ${colorOf(name)}`}>{name}</span>
-            ))}
-          </span>
+        <li data-grab={isBook ? undefined : ''} data-tags={JSON.stringify(row.tags)} data-order={row.order}>
+          <span class="entry-no" data-no>{row.no}</span>
+          <a class="entry-title" href={row.href} data-sheet={row.sheet}>
+            {row.title}
+          </a>
+          {row.entry.data.draft && <span class="stamp maybe">초안</span>}
+          {isBook && <time datetime={row.date}>{formatDate(row.date)}</time>}
         </li>
       ))
     }
-    {rows.length === 0 && <li class="slip slip-empty">아직 글이 없어요</li>}
+    {rows.length === 0 && <li class="is-empty">아직 글이 없어요</li>}
   </ol>
+
+  {
+    past.length > 0 && (
+      <section>
+        <h3 class="sec-title">
+          지난 문제 <span class="count">{past.length}</span>
+        </h3>
+        <ol class="contents">
+          {past.map((pick) => (
+            <li>
+              <a class="entry-title" href={pick.url} target="_blank" rel="noopener" data-sheet={`problem-${pick.id}`}>
+                {problemName(pick)} - {pick.title}
+              </a>
+              {pick.solved === true && <span class="stamp good">풀었음</span>}
+              {pick.solved === false && <span class="stamp maybe">다시 풀기</span>}
+              <time datetime={pick.date}>{formatDate(pick.date)}</time>
+            </li>
+          ))}
+        </ol>
+        {past.map((pick) => (
+          <template data-sheet-body={`problem-${pick.id}`}>
+            <Problem {pick} />
+          </template>
+        ))}
+      </section>
+    )
+  }
 
   {
     rows.map(({ sheet, href, entry, Body }) => {
@@ -130,6 +177,7 @@ const colorOf = (name: string) => {
 
 <script>
   // 이 종이는 나중에 채워질 수 있어서 문서 전체에서 듣는다
+  import '../../lib/answers';
   import { play } from '../../lib/bench';
   import { ALL, BOARDS, newPostUrl } from '../../lib/blog.mjs';
   import { reduceMotion } from '../../lib/motion';
@@ -155,7 +203,7 @@ const colorOf = (name: string) => {
     const thrown = moving
       ? rows
           .filter((row) => before.has(row) && !fits(row))
-          .map((row, i) => play(row, [{ translate: '0 0' }, { translate: `${i % 2 ? '' : '-'}110vw -30px`, rotate: `${i % 2 ? 12 : -12}deg` }], { duration: 260, delay: i * 40, easing: 'ease-in' }))
+          .map((row, i) => play(row, [{ translate: '0 0' }, { translate: `${i % 2 ? '' : '-'}110vw -30px`, rotate: `${i % 2 ? 12 : -12}deg` }], { duration: 260, delay: Math.min(i * 30, 300), easing: 'ease-in' }))
       : [];
     const gone = await Promise.all(thrown);
     gone.forEach((animation) => animation.cancel());
@@ -168,7 +216,7 @@ const colorOf = (name: string) => {
       if (!row.hidden) shown += 1;
       row.querySelector('[data-no]')!.textContent = numbered ? `${shown}.` : '';
     }
-    board.querySelector('.slips')!.append(...rows);
+    board.querySelector('[data-rows]')!.append(...rows);
     if (!moving) return;
     // 남은 종이는 제자리로 옮겨지고, 다시 꺼낸 종이는 옆에서 들어온다
     rows
@@ -192,9 +240,10 @@ const colorOf = (name: string) => {
     // 글쓰기: 고른 태그와 지금 시각으로 채운다
     const write = target?.closest<HTMLAnchorElement>('a[data-new-post]');
     if (write) {
-      const board = write.closest<HTMLElement>('[data-board]')!;
-      const tag = tagLinks(board).find((other) => other.hasAttribute('aria-current'));
-      write.href = newPostUrl(board.dataset.repo!, board.dataset.board as keyof typeof BOARDS, { name: tag?.dataset.tag ?? ALL, project: tag?.hasAttribute('data-project') });
+      const board = write.closest<HTMLElement>('[data-board]'); // 뽑아 든 종이(지난 문제)에는 없다
+      const tag = board && tagLinks(board).find((other) => other.hasAttribute('aria-current'));
+      const problem = write.dataset.problem && JSON.parse(write.dataset.problem);
+      write.href = newPostUrl(write.dataset.repo!, write.dataset.newPost as keyof typeof BOARDS, { name: tag?.dataset.tag ?? ALL, project: tag?.hasAttribute('data-project') }, problem || undefined);
     }
   });
 

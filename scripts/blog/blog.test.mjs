@@ -44,7 +44,7 @@ test('buildBoard: 같은 날 쓴 글은 파일 이름(시각)으로 순서를 �
 test('newPostUrl: 고른 태그가 채워진 GitHub 새 글 화면 (한국 시간)', () => {
   const now = new Date('2026-12-28T18:05:00Z'); // KST 12-29 03:05
   const open = (board, tag) => {
-    const { pathname, searchParams } = new URL(newPostUrl('https://github.com/me/site', board, tag, now));
+    const { pathname, searchParams } = new URL(newPostUrl('https://github.com/me/site', board, tag, undefined, now));
     assert.equal(pathname, '/me/site/new/main/src/content/diary');
     assert.equal(searchParams.get('filename'), '2026-12-29-0305.md');
     return parseYaml(searchParams.get('value').match(/^---\n([\s\S]*?)\n---\n\n$/)[1]);
@@ -56,4 +56,11 @@ test('newPostUrl: 고른 태그가 채워진 GitHub 새 글 화면 (한국 시�
   assert.deepEqual(open('algorithm', { name: ALL }), { ...base, tags: ['알고리즘', '엣코더'] });
   assert.deepEqual(open('algorithm', { name: 'DP' }), { ...base, tags: ['알고리즘', 'DP'] });
   for (const board of Object.keys(BOARDS)) assert.equal(boardOf({ data: { tags: [], ...open(board, { name: ALL }) } }), board);
+});
+
+test('newPostUrl: 문제의 풀이는 제목과 문제 링크가 채워진다', () => {
+  const problem = { name: 'ABC400 C - 2^a b^2', url: 'https://atcoder.jp/contests/abc400/tasks/abc400_c' };
+  const value = new URL(newPostUrl('https://github.com/me/site', 'algorithm', { name: ALL }, problem)).searchParams.get('value');
+  assert.match(value, /^---\ntitle: "ABC400 C - 2\^a b\^2"\n/);
+  assert.ok(value.endsWith(`---\n\n[${problem.name}](${problem.url})\n\n`));
 });

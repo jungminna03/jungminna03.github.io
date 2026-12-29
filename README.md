@@ -1,12 +1,12 @@
 # KEN's Atelier
 
-공방 작업대에서 종이를 뒤지는 픽셀 게임 스타일 개인 페이지. 벽 선반의 물건(블로그 · 공부 · 취업 · 트렌드 분석)을 집으면 그 종이 뭉치가 책상에 떨어지고, 뭉치에서 삐져나온 견출지로 칸을 찾는다. 옆 뭉치는 화면 끝에 삐져나온 종이나 ← → 키, 스와이프로 끌어온다.
+공방 작업대에서 종이를 뒤지는 픽셀 게임 스타일 개인 페이지. 벽 선반의 물건(블로그 · 공부 · 취업 · 트렌드 분석)을 집으면 그것이 책상에 떨어지고, 삐져나온 견출지로 칸을 찾는다. 블로그는 판에 겹쳐 놓은 종이, 공부는 펼친 책, 취업은 서류가방 위에 얹은 종이, 트렌드 분석은 재단 매트 위의 신문이다. 옆 뭉치는 화면 끝에 삐져나온 종이나 ← → 키, 스와이프로 끌어온다.
 
 | 종이 | 하는 일 | 데이터 |
 | --- | --- | --- |
 | 블로그 (첫 화면, `/diary/`) | 기술 일기 게시판. 색 견출지(태그)를 고르면 그 태그의 글만 쓴 순서대로 1. 2. 3. … | `src/content/diary/*.md` |
 | 공부 › 기술 독서 (`/reading/`) | 안 읽은 게임 회사 기술 글을 AI 가 하나 골라 요약, 이해됐는지 답하면 다음 글 + 내 감상문 | 추천은 `src/data/reading.json` (답할 때마다), 감상문은 `src/content/reading/*.md` |
-| 공부 › 알고리즘 (`/algorithm/`) | 엣코더 성장일기. 쓴 순서대로 번호가 붙는 게시판 | `src/content/diary/*.md` 가운데 `알고리즘` 이나 `엣코더` 태그가 있는 글 |
+| 공부 › 알고리즘 (`/algorithm/`) | 엣코더 기출에서 수준에 맞는 문제를 하나씩 + 엣코더 성장일기 (쓴 순서대로 번호) | 문제는 `src/data/algorithm.json` (답할 때마다), 일기는 `src/content/diary/*.md` 가운데 `알고리즘` 이나 `엣코더` 태그가 있는 글 |
 | 공부 › 기획/그래픽 독서 (`/design-reading/`) | 기술 독서와 같은 방식으로 게임 기획 · 그래픽 글 | `src/data/reading-design.json`, 감상문은 `src/content/reading/*.md` (`shelf: design`) |
 | 취업 › 포트폴리오 (`/portfolio/`) | 인적사항(고정) + 프로젝트 기술 태그를 모은 기술 스택 + AI 가 기술 노트로 만든 프로젝트 포폴, PDF 저장 | 노트가 바뀐 push 마다 |
 | 취업 › 자소서 (`/cover-letter/`) | 회사마다 한 편씩 접어 두고, 손으로 쓴 그대로 (줄바꿈도 그대로 보인다). 문항은 `<details>` 로 접고, `<details 미완>` 이면 미완 표시. 그 아래에 특강 같은 메모 | `src/content/letters/*.md` (`title` 은 회사 이름), 메모는 `src/content/letters/notes/*.md` |
@@ -42,7 +42,7 @@ npm run dev        # http://localhost:4321
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | Secret | AI 공고 추천·공고별 적합도 설명, 트렌드 인사이트·게임 아이디어 ([키 발급](https://platform.claude.com/)) |
 | `YOUTUBE_API_KEY` | Secret | 트렌드의 유튜브 화제성 ([Google Cloud 콘솔](https://console.cloud.google.com/)에서 YouTube Data API v3 사용 설정 → API 키, 무료 쿼터로 충분) |
-| `CLAUDE_MODEL` | Variable | 모델 변경 (비워두면 `claude-opus-5-5`). 게임 트렌드 · 기술 독서는 각자 설정 파일의 `model` |
+| `CLAUDE_MODEL` | Variable | 모델 변경 (비워두면 `claude-opus-5-5`). 게임 트렌드 · 기술 독서 · 알고리즘은 각자 설정 파일의 `model` |
 
 로컬에서 AI·유튜브를 쓰려면 `.env.example` 을 `.env` 로 복사해서 키를 넣는다 (`.env` 는 커밋되지 않음).
 
@@ -53,7 +53,7 @@ npm run dev        # http://localhost:4321
 | 누른 곳 | 채워지는 것 |
 | --- | --- |
 | 블로그 | `title` · `date`. 프로젝트 태그를 고른 채면 + `project` (포폴에 반영된다), 다른 태그면 + `tags` |
-| 알고리즘 | + `tags: ["알고리즘","엣코더"]`. 다른 태그를 고른 채면 엣코더 대신 그 태그 |
+| 알고리즘 | + `tags: ["알고리즘","엣코더"]`. 다른 태그를 고른 채면 엣코더 대신 그 태그. 오늘의 문제나 지난 문제 옆이면 제목과 문제 링크까지 |
 
 - 색 견출지는 저절로 생긴다: `tags` 에 적은 태그는 글이 하나만 있어도, 프로젝트는 글이 둘 이상일 때.
 - 규칙: [`src/lib/blog.mjs`](src/lib/blog.mjs)
@@ -196,6 +196,15 @@ shelf: design      # 기획/그래픽 독서일 때만
 - 다음 글을 못 골랐을 때: Actions → Reading 의 실패한 실행을 Re-run.
 - 출처 추가: `scripts/reading/sources.mjs` 에 목록·본문 어댑터를 만들고 `config/reading.mjs` 의 책장 `sources` 에 넣는다.
 
+## 알고리즘 (오늘의 문제)
+
+설정: [`config/algorithm.mjs`](config/algorithm.mjs) — 시작 난이도, 오르내리는 폭, 못 푼 문제를 다시 낼 간격, 모델.
+
+- 문제는 엣코더 ABC 기출(212회부터)에서 [AtCoder Problems](https://kenkoooo.com/atcoder/) 의 난이도를 보고 고른다. 문제 글은 옮기지 않고 링크하며, 무엇을 구하는지 한두 문장만 적는다.
+- 고무도장 **풀었어요 · 못 풀었어요** 가 기술 독서와 같은 방식으로 이슈를 연다 (`reading.yml`). 풀면 다음 문제가 60 어려워지고, 못 풀면 60 쉬워진다. 못 푼 문제는 다른 문제를 5개 본 뒤에 다시 나온다.
+- **실마리** 셋은 AI 가 공식 해설을 읽고 쓴다: 먼저 눈여겨볼 것 → 거기서 떠올릴 생각 → 풀이의 핵심. 접혀 있어서 막힐 때 하나씩 편다.
+- 본문에 문제 주소가 있는 일기는 그 문제의 **내 풀이** 로 이어진다. 잉크병이 링크를 채워 준다.
+
 ## 비용 (Claude API)
 
 기본 모델 `claude-opus-5-5` ($4 / $20 per 1M tokens) 기준 대략적인 예상치:
@@ -206,6 +215,7 @@ shelf: design      # 기획/그래픽 독서일 때만
   - 대작 출시·평가 조사: 약 $5.4 (웹 검색 최대 15회 + 빈칸 채우기, 입력 약 121만 · 출력 2.9만 토큰). 웹 검색은 $10 / 1,000회
   - 개선사항이 원하는 그래프: 약 $1 (웹 검색 최대 6회). 그래프를 원하지 않으면 거의 0
 - 기술 독서 · 기획/그래픽 독서: 답할 때마다(다시 보는 글은 0), Sonnet 5.5 — 글 고르기(제목 약 250개)와 요약 두 번 호출, 한 번에 약 $0.07. 첫 실행(2026-12-24)은 입력 3.2만 · 출력 0.1만 토큰이었다
+- 알고리즘: 답할 때마다(다시 푸는 문제는 0), Opus 5.6 — 실마리 한 번 호출
 - 이력서 채우기: 한 번에 약 $0.2~0.4, Opus 5.6 ($4 / $20) — 입력 약 3만 토큰으로 어림한 값이고 내 API 키로 나간다
 - `npm run export` 1회: 일기 양에 따라 $0.2~1
 
@@ -232,6 +242,7 @@ shelf: design      # 기획/그래픽 독서일 때만
 | `npm run jobs` | 공고 수집 + 적합도 + AI 추천 |
 | `npm run trends` | 게임 트렌드 분석 (평소엔 사이트에서) |
 | `npm run reading` | 답한 뒤 다음에 읽을 기술 글 추천 + 요약 |
+| `npm run algorithm` | 답한 뒤 다음에 풀 엣코더 문제 + 실마리 |
 | `npm run projects` | 기술 노트 → 프로젝트 포폴 (AI) |
 | `npm run export` | 포트폴리오 · 자소서 |
 
@@ -243,6 +254,7 @@ config/                  ← 직접 고치는 설정
   jobs.mjs                 채용 공고 소스 · 필터 · 직접 추가한 공고
   trends.mjs               트렌드 분석 기간 · 장르 · 계수
   reading.mjs              기술 독서 · 기획/그래픽 독서 출처 · 고르는 기준 · 모델
+  algorithm.mjs            알고리즘 시작 난이도 · 오르내리는 폭 · 모델
 src/
   content/diary/           기술 일기 (.md)
   content/projects/        프로젝트 포폴 (AI 가 만듦, 손으로 쓰지 않음)
@@ -253,13 +265,14 @@ src/
   components/PaperStack    선반 + 종이 뭉치 네 개 + 견출지로 고르는 칸
   lib/bench.ts · hand.ts   종이의 움직임(떨어뜨리기 · 넘기기 · 뽑기) · 손(끌기 · 잉크 · 도장)
   lib/resume/              이력서: 워드(docx) · PDF(pdf · layout) 칸 찾기와 채우기, AI 에게 묻기(ask), 내 정보(mine), 화면(desk)
-  styles/bench.css         선반 · 뭉치 · 서류철 · 도구 (종이에 적힌 내용은 global.css)
+  styles/bench.css         선반 · 뭉치와 그 밑에 놓인 것(책 · 가방 · 매트) · 도구 (종이에 적힌 내용은 global.css)
   components/papers/       게시판(블로그 · 알고리즘) · 독서 · 포트폴리오 · 자소서 · 채용 추천 · 이력서 · 게임 트렌드 · 기술 트렌드
   layouts/Desk.astro       공방 (벽 · 명패 · 소품)
 scripts/
   jobs/                    공고 수집 · 적합도(fit) · 병합 · AI 추천
   trends/                  스팀·SteamSpy·Apple·YouTube 수집 · 분석 · AI 인사이트
   reading/                 기술 블로그 글 목록 · 추천 · 요약
+  algorithm/               엣코더 문제 고르기 · 실마리
   projects/                기술 노트 → 프로젝트 포폴 (AI)
   export/                  포트폴리오 · 자소서
   resume/                  이력서 테스트

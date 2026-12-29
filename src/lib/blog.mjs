@@ -44,19 +44,20 @@ export function buildBoard(diary, board) {
  * @param {string} repo
  * @param {keyof typeof BOARDS} board
  * @param {{ name: string, project?: boolean }} tag
+ * @param {{ name: string, url: string }} [problem] 풀이를 쓸 문제. 제목과 문제 링크까지 채운다
  * @param {Date} [now]
  */
-export function newPostUrl(repo, board, tag, now = new Date()) {
+export function newPostUrl(repo, board, tag, problem, now = new Date()) {
   const [date, time] = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' }).format(now).split(' ');
   const { mine } = BOARDS[board];
   const picked = tag.name === ALL ? mine.slice(1) : tag.project ? [] : [tag.name];
   const tags = [...mine.slice(0, 1), ...picked];
-  const lines = ['title: ""', `date: ${date}`];
+  const lines = [`title: ${JSON.stringify(problem?.name ?? '')}`, `date: ${date}`];
   if (tag.project) lines.push(`project: ${JSON.stringify(tag.name)}`);
   if (tags.length) lines.push(`tags: ${JSON.stringify(tags)}`);
   const query = new URLSearchParams({
     filename: `${date}-${time.replace(':', '')}.md`, // 하루에 여러 편을 써도 겹치지 않게
-    value: `---\n${lines.join('\n')}\n---\n\n`,
+    value: `---\n${lines.join('\n')}\n---\n\n${problem ? `[${problem.name}](${problem.url})\n\n` : ''}`,
   });
   return `${repo}/new/main/src/content/diary?${String(query).replaceAll('+', '%20')}`;
 }

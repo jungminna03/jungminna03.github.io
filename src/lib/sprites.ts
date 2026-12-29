@@ -150,6 +150,38 @@ export const SPRITES = {
       '................',
     ],
   },
+  abacus: {
+    palette: { o: INK, w: '#9a6236', r: '#c0392b', y: '#d9a032', b: '#3f5873', p: '#fbf3dc' },
+    rows: [
+      '................',
+      'oooooooooooooooo',
+      'owwwwwwwwwwwwwwo',
+      'owoooooooooooowo',
+      'owprrpppprprrpwo',
+      'owprrpppprprrpwo',
+      'owoooooooooooowo',
+      'owpyypyypppyypwo',
+      'owpyypyypppyypwo',
+      'owppppppppppppwo',
+      'owpbbpbbpbbpppwo',
+      'owpbbpbbpbbpppwo',
+      'owoooooooooooowo',
+      'owwwwwwwwwwwwwwo',
+      'oooooooooooooooo',
+      '................',
+    ],
+  },
+  cutter: {
+    palette: { o: INK, y: '#e0a52c', Y: '#f3cf6b', d: '#a9741c', s: '#cfd8dc', S: '#8fa0a8', k: '#4a4a58' },
+    rows: [
+      '...........oooooooooooooooooo.',
+      '..ooooooooooYYYYYYYYYYYYYYYYYo',
+      '.osssSsssSsoyyykkkkkyyyyyyyyyo',
+      'osssSsssSssoyyykkkkkyyydydydyo',
+      'oooooooooooodddddddddddddddddo',
+      '...........oooooooooooooooooo.',
+    ],
+  },
   bulb: {
     palette: { o: INK, y: '#f5cf5f', w: '#fff6d2', g: '#a9a39a', d: '#7d766c' },
     rows: [

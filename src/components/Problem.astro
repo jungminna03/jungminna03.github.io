@@ -1,0 +1,69 @@
+---
+// 엣코더 문제 하나 — 무엇을 구하는지 · 문제 링크 · 접어 둔 실마리, 옆에 도장과 잉크. '오늘의 문제' 와 뽑아 든 종이가 함께 쓴다.
+import InkTool from './InkTool.astro';
+import Sprite from './Sprite.astro';
+import reading from '../../config/reading.mjs';
+import { colorOf, PROBLEMS, problemName } from '../lib/algorithm.mjs';
+import { ALL, newPostUrl } from '../lib/blog.mjs';
+import type { ProblemPick } from '../lib/problems';
+import { answerUrl } from '../lib/reading.mjs';
+import { url } from '../lib/site';
+
+interface Props {
+  pick: ProblemPick;
+  /** 종이 안에 바로 놓을 때는 소제목 아래 단계로 */
+  heading?: 'h1' | 'h4';
+}
+
+const { pick, heading: Heading = 'h1' } = Astro.props;
+const { repo } = reading;
+const { answers, label } = PROBLEMS;
+const color = colorOf(pick.difficulty);
+const isToday = Heading === 'h4';
+// 풀이를 이미 쓴 문제면 빈 글을 연다
+const problem = pick.post ? undefined : { name: `${problemName(pick)} - ${pick.title}`, url: pick.url };
+---
+
+<header class="post-head">
+  <p class="meta">
+    {problemName(pick)}
+    <span class="grade" style={`--grade: ${color.hex}`}>{color.name} {pick.difficulty}</span>
+    {pick.solved === true && <span class="stamp good">풀었음</span>}
+    {pick.solved === false && <span class="stamp maybe">다시 풀기</span>}
+  </p>
+  <Heading lang="ja">{pick.title}</Heading>
+  {pick.gist && <p class="post-summary">{pick.gist}</p>}
+</header>
+<p class="tapes">
+  <a class="tape" href={pick.url} target="_blank" rel="noopener">문제 보기 ↗</a>
+  {pick.post && <a class="tape" href={url(`/diary/${pick.post.id}/`)}>내 풀이</a>}
+</p>
+{
+  pick.hints.map((hint, i) => (
+    <details class="hint">
+      <summary>실마리 {i + 1}</summary>
+      <p>{hint}</p>
+    </details>
+  ))
+}
+<div class="tools">
+  <div class="tool-rail">
+    {
+      [true, false]
+        .filter((solved) => solved !== pick.solved)
+        .map((solved) => (
+          <a class="tool" href={answerUrl(repo, pick, solved, label, answers)} target="_blank" rel="noopener" data-answer data-act="press" data-tone={solved ? 'good' : 'maybe'}>
+            <span class="tool-thing">
+              <Sprite name={solved ? 'stampYes' : 'stampNo'} scale={4} />
+            </span>
+            <span class="tool-name">{solved ? answers.yes : answers.no}</span>
+          </a>
+        ))
+    }
+    {
+      (isToday || problem) && (
+        <InkTool href={newPostUrl(repo, 'algorithm', { name: ALL }, problem)} label={isToday ? '글쓰기' : '풀이 쓰기'} data-new-post="algorithm" data-repo={repo} data-problem={problem && JSON.stringify(problem)} />
+      )
+    }
+  </div>
+</div>
