@@ -268,6 +268,67 @@ export async function leaf(from: HTMLElement, to: HTMLElement, between: number, 
   turns.forEach((done) => done());
 }
 
+// 겹친 종이(.sheets li)의 상태. is-out: 종이 길이가 다 드러난다. is-front: 맨 앞에 놓여 판도 그만큼 길어진다
+const ASIDE = { duration: 250, easing: 'cubic-bezier(0.5, 0, 0.8, 0.5)' };
+const BACK = { duration: 330, easing: 'cubic-bezier(0.2, 0.75, 0.3, 1)' };
+const aside = (side: 1 | -1, reach = '104%', y = 0) => `translate(calc(${side} * ${reach}), ${y}px) rotate(${side * 3}deg)`;
+
+/** 겹쳐 있는 동안은 종이 더미의 아래 끝까지만 보인다 (긴 종이가 더미 밑으로 삐져나오지 않게) */
+function edges(row: HTMLElement) {
+  const paper = row.firstElementChild as HTMLElement;
+  const bottom = (over: number) => `inset(-20px -20px ${-Math.round(over) - 20}px -20px)`;
+  return [bottom(row.parentElement!.getBoundingClientRect().bottom - row.getBoundingClientRect().bottom), bottom(paper.offsetHeight - row.offsetHeight)];
+}
+
+/** 종이가 빠지고 꽂힐 때 닿아 있던 종이들이 딸려 움직인다 */
+function rustle(row: HTMLElement, side: 1 | -1) {
+  const rows = Array.from(row.parentElement!.children).filter((other) => !(other as HTMLElement).hidden);
+  const at = rows.indexOf(row);
+  for (const [step, by] of [[-1, 7], [1, 12], [2, 6]]) {
+    rows[at + step]?.animate([{ translate: '0 0' }, { translate: `${side * by}px 0`, rotate: `${side * by * 0.03}deg`, offset: 0.4 }, { translate: '0 0' }], { duration: 300, delay: Math.abs(step) * 25 });
+  }
+}
+
+/** 겹친 종이에서 한 장을 옆으로 빼내 맨 앞에 얹는다. 글은 이미 적혀 있다 */
+export async function bring(row: HTMLElement, moving: boolean) {
+  row.classList.add('is-out');
+  const animations = [];
+  if (moving) {
+    const [inside, whole] = edges(row);
+    rustle(row, 1);
+    animations.push(await play(row, [{ clipPath: inside }, { clipPath: whole, offset: 0.4 }, { transform: aside(1), clipPath: whole }], ASIDE));
+  }
+  row.classList.add('is-front');
+  // 아래쪽에서 집은 종이는 읽을 수 있게 올려 본다
+  const { top } = row.getBoundingClientRect();
+  if (top > innerHeight * 0.4 || top < 0) scrollBy({ top: top - innerHeight * 0.2, behavior: moving ? 'smooth' : 'instant' });
+  if (moving) animations.push(await play(row, [{ transform: aside(1) }, { transform: 'translate(-10px, -8px) rotate(-0.5deg)', offset: 0.7 }, { transform: 'none' }], BACK));
+  animations.forEach((animation) => animation.cancel());
+}
+
+/** 맨 앞의 종이를 옆으로 빼내 원래 자리에 꽂는다 */
+export async function tuck(row: HTMLElement, moving: boolean, side: 1 | -1) {
+  const { top } = row.getBoundingClientRect();
+  // 읽느라 내려온 만큼 올라가 꽂을 자리를 보인다. 나뭇결(256px)에 맞춰 옮기면 종이 뒤의 책상이 바뀐 것이 보이지 않는다
+  const up = top < 0 ? Math.min(scrollY, Math.ceil((innerHeight * 0.2 - top) / 256) * 256) : 0;
+  if (up) scrollBy({ top: -up, behavior: 'instant' });
+  const animations = [];
+  const reach = up ? '110vw' : undefined;
+  if (moving) {
+    if (up) row.style.transformOrigin = `50% ${Math.round(innerHeight / 2 - top)}px`;
+    animations.push(await play(row, [{ transform: `translate(0px, ${-up}px)` }, { transform: aside(side, reach, -up) }], ASIDE));
+    row.style.transformOrigin = '';
+  }
+  row.classList.remove('is-front');
+  if (moving) {
+    const [inside, whole] = edges(row);
+    rustle(row, side === 1 ? -1 : 1);
+    animations.push(await play(row, [{ transform: aside(side, reach), clipPath: whole }, { clipPath: whole, offset: 0.5 }, { clipPath: inside }], BACK));
+  }
+  row.classList.remove('is-out');
+  animations.forEach((animation) => animation.cancel());
+}
+
 /** 겹쳐 둔 종이에서 한 장을 뽑아 눈앞에 놓는다. origin 은 뽑기 전의 자리 */
 export function pull(paper: HTMLElement, origin: DOMRect | undefined) {
   const box = paper.getBoundingClientRect();

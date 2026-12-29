@@ -749,56 +749,83 @@ button {
   padding: 13px 14px 14px;
   box-shadow: inset 0 4px 0 var(--ink), 3px 0 0 rgb(59 36 24 / 0.22);
 }
-/* 겹쳐 놓은 종이. 온전한 종이를 조금씩 내려 겹쳐서 위쪽 제목만 보인다 */
+/* 겹쳐 놓은 종이. 글이 다 적힌 온전한 종이를 조금씩 내려 겹쳐서 위쪽 제목만 보인다. 누른 종이는 맨 앞에 놓인다 */
 .sheets {
   --strip: 58px; /* 종이마다 보이는 높이 */
-  --rest: 250px; /* 가려진 높이. 맨 앞 종이만 다 보인다 */
-  position: relative;
+  --rest: 400px; /* 윗장에 가려지는 높이. 맨 아래 종이만 다 보인다 */
+  display: grid;
   margin: 0;
-  padding: 0 0 var(--rest);
+  padding: 0;
   list-style: none;
 }
-.sheets li {
+.sheets > li {
   position: relative;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: var(--strip);
-  padding: 13px 30px 9px;
+  grid-area: 1 / 1;
+  min-width: 0;
+  height: calc(var(--strip) + var(--rest));
+  margin-top: calc(var(--i, 0) * var(--strip));
+  transform-origin: 50% calc(var(--strip) / 2);
   transition:
     translate 0.16s cubic-bezier(0.3, 1.5, 0.5, 1),
     rotate 0.16s ease;
 }
-.sheets li::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 calc(var(--rest) * -1);
-  z-index: -1;
-  background:
-    repeating-linear-gradient(transparent 0 30px, var(--line) 30px 32px) 0 var(--strip) / 100% 100% no-repeat,
-    url('../assets/desk/fiber.png') 0 0 / 192px 192px #fff9e8;
+.slip {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+  background: url('../assets/desk/fiber.png') 0 0 / 192px 192px #fff9e8;
   box-shadow: 0 -3px 0 0 var(--rim), 0 3px 0 0 var(--rim), -3px 0 0 0 var(--rim), 3px 0 0 0 var(--rim), 0 -8px 0 0 rgb(59 36 24 / 0.17), 8px 6px 0 0 rgb(59 36 24 / 0.12);
 }
-.sheets li:nth-child(4n + 1) {
-  transform: translateX(-6px) rotate(-0.5deg);
-}
-.sheets li:nth-child(4n + 2) {
-  transform: translateX(7px) rotate(0.35deg);
-}
-.sheets li:nth-child(4n + 3) {
-  transform: translateX(-2px) rotate(-0.15deg);
-}
-.sheets li:nth-child(4n) {
-  transform: translateX(3px) rotate(0.6deg);
-}
-.sheets li:nth-child(3n)::before {
+.sheets > li:nth-child(3n) .slip {
   background-color: #f8efd6;
 }
+.slip-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: var(--strip);
+  margin: 0;
+  padding: 13px 40px 9px;
+}
+.slip-head .entry-no:empty {
+  display: none;
+}
+.slip-body {
+  padding: 6px 40px 48px;
+}
+.slip-body .post-head {
+  margin-bottom: 26px;
+}
+.sheets > li:nth-child(4n + 1) {
+  transform: translateX(-6px) rotate(-0.5deg);
+}
+.sheets > li:nth-child(4n + 2) {
+  transform: translateX(7px) rotate(0.35deg);
+}
+.sheets > li:nth-child(4n + 3) {
+  transform: translateX(-2px) rotate(-0.15deg);
+}
+.sheets > li:nth-child(4n) {
+  transform: translateX(3px) rotate(0.6deg);
+}
+.sheets > li.is-out .slip {
+  height: auto;
+  min-height: 100%;
+}
+.sheets > li.is-front {
+  z-index: 3;
+  height: auto;
+  min-height: calc(var(--strip) + var(--rest));
+  transform: none;
+}
+.is-front .slip-body {
+  cursor: auto;
+}
 /* 손이 닿은 종이가 쑥 올라온다 */
-.sheets li:not(.is-empty):is(:hover, :has(:focus-visible)) {
+.sheets > li:not(.is-front):is(:hover, :has(:focus-visible)):has([data-slip]) {
   translate: 0 -14px; /* 윗장의 제목은 가리지 않는다 */
 }
-.sheets li.is-held {
+.sheets > li.is-held {
   z-index: 5;
   transition: none;
 }
@@ -811,19 +838,29 @@ button {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.is-front .entry-title {
+  white-space: normal;
+}
 :is(.sheets, .contents) .entry-title:hover {
   text-decoration: none;
 }
 .sheets .entry-title::after {
   content: '';
   position: absolute;
-  inset: 0 0 -14px;
+  inset: 0;
 }
-.sheets li:not(:has(~ li:not([hidden]))) .entry-title::after {
-  bottom: calc(var(--rest) * -1);
+.sheets .is-front .entry-title::after {
+  bottom: auto;
+  height: var(--strip);
 }
 :is(.sheets, .contents) .is-empty {
   color: var(--faint);
+}
+[data-slip-back] {
+  z-index: 6; /* 맨 앞에 놓인 종이보다 위 */
+}
+[data-board]:not(:has(.is-front)) [data-slip-back] {
+  display: none;
 }
 
 /* 책의 차례: 제목 ······ 날짜 */
@@ -1620,8 +1657,11 @@ button {
   .flags {
     padding: 0 8px;
   }
-  .sheets li {
+  .slip-head {
     padding: 13px 18px 9px;
+  }
+  .slip-body {
+    padding: 6px 18px 36px;
   }
   .contents li {
     flex-wrap: wrap;
@@ -1645,7 +1685,7 @@ button {
 /* 움직임 줄이기를 켠 컴퓨터. '애니메이션 켜기' 를 누르면 html[data-motion=on] 이 붙어 다시 켜진다 */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion='on'])
-    :is(.pile, .shelf-thing, .sheets li, .hint, .hint p, .flag, .peek, .tool-thing, .tool-quill, .tape, .hang-tag, .index a, .calendar button, .project, .tech-card, .letter-company, .letter-body) {
+    :is(.pile, .shelf-thing, .sheets > li, .hint, .hint p, .flag, .peek, .tool-thing, .tool-quill, .tape, .hang-tag, .index a, .calendar button, .project, .tech-card, .letter-company, .letter-body) {
     animation: none !important;
     transition: none !important;
   }

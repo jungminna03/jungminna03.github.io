@@ -67,13 +67,14 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
   text-size-adjust: 100%;
   background: var(--wood-dark);
 }
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip; /* 옆으로 나간 종이 때문에 휴대폰 화면이 넓어지지 않게 */
   background: var(--wood) url('../assets/desk/wood.png') 0 0 / 256px 256px repeat;
   image-rendering: pixelated;
   color: var(--text);

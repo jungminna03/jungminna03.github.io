@@ -1,9 +1,9 @@
 ---
-// 게시판 — 블로그는 판 위에 겹쳐 놓은 종이(위쪽 제목만 보인다), 공부 › 알고리즘은 책의 차례. 색 견출지(태그)를 고르면 아닌 글을 빼낸다.
+// 게시판 — 블로그는 판 위에 겹쳐 놓은 종이, 공부 › 알고리즘은 책의 차례. 색 견출지(태그)를 고르면 아닌 글을 빼낸다.
+// 겹친 종이에는 글이 처음부터 적혀 있다. 윗장에 가려 제목만 보이고, 누르면 그 종이가 맨 앞으로 올라온다.
 // 글: src/content/diary/*.md (tags 에 알고리즘이나 엣코더가 있으면 알고리즘 글)
-import { render } from 'astro:content';
 import InkTool from '../InkTool.astro';
-import LinkRow from '../LinkRow.astro';
+import Post from '../Post.astro';
 import Problem from '../Problem.astro';
 import Sprite from '../Sprite.astro';
 import profile from '../../../config/profile.mjs';
@@ -22,16 +22,13 @@ const { board } = Astro.props;
 const { label, path, numbered } = BOARDS[board];
 const { posts, tags } = buildBoard(await getDiary(), board);
 // 번호를 붙이는 게시판은 쓴 순서대로. 아래 스크립트의 select 와 같은 규칙
-const rows = await Promise.all(
-  (numbered ? posts.toReversed() : posts).map(async (post, i) => ({
-    ...post,
-    order: posts.indexOf(post),
-    no: numbered ? `${i + 1}.` : '',
-    href: url(`/diary/${post.entry.id}/`),
-    sheet: `diary-${post.entry.id}`,
-    Body: (await render(post.entry)).Content, // 누르면 뽑혀 나오는 종이에 넣을 본문
-  })),
-);
+const rows = (numbered ? posts.toReversed() : posts).map((post, i) => ({
+  ...post,
+  order: posts.indexOf(post),
+  no: numbered ? `${i + 1}.` : '',
+  href: url(`/diary/${post.entry.id}/`),
+  sheet: `diary-${post.entry.id}`,
+}));
 // 견출지 색: 태그마다 하나. 종이에 붙은 것과 위에서 고르는 것이 같은 색이다
 const COLORS = ['#f0a68e', '#a9cfd8', '#f2d06b', '#b7cf8e', '#cdb3dc', '#e8b873'];
 const colorOf = (name: string) => {
@@ -93,21 +90,55 @@ const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) :
     )
   }
 
-  <ol class={isBook ? 'contents' : 'sheets'} data-rows>
-    {
-      rows.map((row) => (
-        <li data-grab={isBook ? undefined : ''} data-tags={JSON.stringify(row.tags)} data-order={row.order}>
-          <span class="entry-no" data-no>{row.no}</span>
-          <a class="entry-title" href={row.href} data-sheet={row.sheet}>
-            {row.title}
-          </a>
-          {row.entry.data.draft && <span class="stamp maybe">초안</span>}
-          {isBook && <time datetime={row.date}>{formatDate(row.date)}</time>}
-        </li>
-      ))
-    }
-    {rows.length === 0 && <li class="is-empty">아직 글이 없어요</li>}
-  </ol>
+  {
+    isBook ? (
+      <ol class="contents" data-rows>
+        {rows.map((row) => (
+          <li data-tags={JSON.stringify(row.tags)} data-order={row.order}>
+            <span class="entry-no" data-no>{row.no}</span>
+            <a class="entry-title" href={row.href} data-sheet={row.sheet}>
+              {row.title}
+            </a>
+            {row.entry.data.draft && <span class="stamp maybe">초안</span>}
+            <time datetime={row.date}>{formatDate(row.date)}</time>
+          </li>
+        ))}
+        {rows.length === 0 && <li class="is-empty">아직 글이 없어요</li>}
+      </ol>
+    ) : (
+      <>
+        <ol class="sheets" data-rows>
+          {rows.map((row, i) => (
+            <li style={`--i: ${i}`} data-grab data-tags={JSON.stringify(row.tags)} data-order={row.order}>
+              <article class="slip">
+                <header class="slip-head">
+                  <span class="entry-no" data-no>{row.no}</span>
+                  <a class="entry-title" href={row.href} data-slip aria-expanded="false">
+                    {row.title}
+                  </a>
+                  {row.entry.data.draft && <span class="stamp maybe">초안</span>}
+                </header>
+                {/* 가려진 종이의 링크에는 탭이 가지 않는다 */}
+                <div class="slip-body" data-read inert>
+                  <Post entry={row.entry} />
+                </div>
+              </article>
+            </li>
+          ))}
+          {rows.length === 0 && (
+            <li>
+              <div class="slip">
+                <p class="slip-head is-empty">아직 글이 없어요</p>
+              </div>
+            </li>
+          )}
+        </ol>
+        <button class="hang-tag sheet-close" type="button" data-slip-back>
+          내려놓기
+        </button>
+      </>
+    )
+  }
 
   {
     past.length > 0 && (
@@ -137,52 +168,39 @@ const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) :
   }
 
   {
-    rows.map(({ sheet, href, entry, Body }) => {
-      const { title, date, summary, period, team, role, links, highlight, skills } = entry.data;
-      return (
+    isBook &&
+      rows.map(({ sheet, entry }) => (
         <template data-sheet-body={sheet}>
-          <header class="post-head">
-            <p class="meta">{[period ?? formatDate(date), team, role].filter(Boolean).join(' · ')}</p>
-            <h1>{title}</h1>
-            {summary && <p class="post-summary">{summary}</p>}
-            <LinkRow links={links} />
-          </header>
-          {highlight && (
-            <aside class="highlight">
-              <strong>핵심 성과</strong>
-              <p>{highlight}</p>
-            </aside>
-          )}
-          <div class="prose">
-            <Body />
-          </div>
-          {skills.length > 0 && (
-            <footer class="post-skills">
-              <span class="meta">사용 기술</span>
-              <ul class="chips">
-                {skills.map((skill) => (
-                  <li class="chip chip-strong">{skill}</li>
-                ))}
-              </ul>
-            </footer>
-          )}
-          <p class="meta">
-            <a href={href}>글 페이지로 열기 →</a>
-          </p>
+          <Post entry={entry} titled />
         </template>
-      );
-    })
+      ))
   }
 </div>
 
 <script>
   // 이 종이는 나중에 채워질 수 있어서 문서 전체에서 듣는다
   import '../../lib/answers';
-  import { play } from '../../lib/bench';
+  import { bring, play, tuck } from '../../lib/bench';
   import { ALL, BOARDS, newPostUrl } from '../../lib/blog.mjs';
   import { reduceMotion } from '../../lib/motion';
 
   const tagLinks = (board: Element) => Array.from(board.querySelectorAll<HTMLAnchorElement>('[data-tag]'));
+
+  // 겹친 종이: 누른 종이가 맨 앞으로 올라오고, 앞에 있던 종이는 제자리로 돌아간다
+  let sorting: Promise<unknown> | undefined;
+  const frontOf = (board: Element) => board.querySelector<HTMLElement>('.sheets .is-front');
+  const swap = async (board: Element, next?: HTMLElement) => {
+    if (sorting) return;
+    const front = frontOf(board);
+    const moving = !reduceMotion();
+    for (const row of [front, next]) {
+      row?.querySelector('[data-slip]')!.setAttribute('aria-expanded', String(row === next));
+      row?.querySelector('[data-read]')!.toggleAttribute('inert', row !== next);
+    }
+    sorting = Promise.all([front && tuck(front, moving, next ? -1 : 1), next && bring(next, moving)]);
+    await sorting;
+    sorting = undefined;
+  };
 
   let picked = 0; // 빠르게 여러 번 고르면 마지막 것만
   const select = async (link: HTMLAnchorElement, moving = !reduceMotion()) => {
@@ -193,6 +211,9 @@ const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) :
       if (other === link) other.setAttribute('aria-current', 'page');
       else other.removeAttribute('aria-current');
     }
+    await sorting;
+    if (frontOf(board)) await swap(board);
+    if (mine !== picked) return;
     // 전체는 최신순, 태그를 고르면(번호를 붙이는 게시판은 언제나) 쓴 순서대로 번호를 붙인다
     const numbered = tag !== ALL || board.hasAttribute('data-numbered');
     const rows = Array.from(board.querySelectorAll<HTMLElement>('[data-tags]'));
@@ -213,6 +234,7 @@ const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) :
     let shown = 0;
     for (const row of rows) {
       row.hidden = !fits(row);
+      row.style.setProperty('--i', String(shown));
       if (!row.hidden) shown += 1;
       row.querySelector('[data-no]')!.textContent = numbered ? `${shown}.` : '';
     }
@@ -230,8 +252,16 @@ const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) :
 
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null;
+    const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
+    const slip = target?.closest<HTMLElement>('[data-slip], [data-slip-back]');
+    if (slip && plain) {
+      event.preventDefault();
+      const row = slip.closest<HTMLElement>('li'); // 꼬리표(내려놓기)에는 없다
+      swap(slip.closest('[data-board]')!, row && !row.classList.contains('is-front') ? row : undefined);
+    }
+
     const link = target?.closest<HTMLAnchorElement>('[data-board] [data-tag]');
-    if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+    if (link && plain) {
       event.preventDefault();
       select(link);
       link.dispatchEvent(new CustomEvent('paper:address', { bubbles: true, detail: { href: link.href, title: link.dataset.title } }));
@@ -245,6 +275,17 @@ const [today, ...past] = isBook ? getProblems(posts.map((post) => post.entry)) :
       const problem = write.dataset.problem && JSON.parse(write.dataset.problem);
       write.href = newPostUrl(write.dataset.repo!, write.dataset.newPost as keyof typeof BOARDS, { name: tag?.dataset.tag ?? ALL, project: tag?.hasAttribute('data-project') }, problem || undefined);
     }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    const front = document.querySelector('.pile:not([hidden]) .sheets .is-front');
+    if (front) swap(front.closest('[data-board]')!);
+  });
+  // 손이 닿은 종이의 그림은 올라오기 전에 불러 둔다
+  document.addEventListener('pointerover', (event) => {
+    const row = (event.target as Element | null)?.closest('.sheets > li');
+    for (const img of row?.querySelectorAll<HTMLImageElement>('img[loading="lazy"]') ?? []) img.loading = 'eager';
   });
 
   // 주소로 태그를 골라 들어온 경우 (/diary/?tag=취업)

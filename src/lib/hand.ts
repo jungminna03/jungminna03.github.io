@@ -10,8 +10,9 @@ function grabbing() {
   let swallow = false; // 끌다가 놓은 것은 누른 것이 아니다
 
   document.addEventListener('pointerdown', (event) => {
-    const el = (event.target as Element | null)?.closest<HTMLElement>('[data-grab]');
-    if (!el || event.pointerType !== 'mouse' || event.button !== 0) return;
+    // 앞에 놓고 읽는 글([data-read])은 끌리지 않고 글자가 선택된다
+    const el = (event.target as Element | null)?.closest<HTMLElement>('[data-grab], [data-read]');
+    if (!el?.hasAttribute('data-grab') || event.pointerType !== 'mouse' || event.button !== 0) return;
     held = { el, x: event.clientX, y: event.clientY, from: (el.dataset.at?.split(',').map(Number) as [number, number]) ?? [0, 0], moved: false };
   });
   document.addEventListener('dragstart', (event) => {
@@ -37,7 +38,7 @@ function grabbing() {
     if (!moved) return;
     const [dx, dy] = [event.clientX - x, event.clientY - y];
     swallow = true;
-    const link = el.querySelector<HTMLAnchorElement>('a[data-sheet]');
+    const link = el.querySelector<HTMLAnchorElement>('a[data-sheet], a[data-slip]');
     setTimeout(() => {
       swallow = false;
       if (link && event.type === 'pointerup' && Math.hypot(dx, dy) > PULL) link.click(); // 끌고 온 자리에서 뽑힌다

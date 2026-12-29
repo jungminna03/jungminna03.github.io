@@ -1,0 +1,49 @@
+---
+// 글 한 편의 내용. 블로그의 겹친 종이에는 그대로 적혀 있고(제목은 종이 머리에 있다), 공부 › 알고리즘은 뽑혀 나오는 종이에 담긴다
+import { render, type CollectionEntry } from 'astro:content';
+import LinkRow from './LinkRow.astro';
+import { formatDate, url } from '../lib/site';
+
+interface Props {
+  entry: CollectionEntry<'diary'>;
+  /** 제목까지 적는다 */
+  titled?: boolean;
+}
+
+const { entry, titled = false } = Astro.props;
+const { title, date, summary, period, team, role, links, highlight, skills } = entry.data;
+const { Content } = await render(entry);
+---
+
+<header class="post-head">
+  <p class="meta">{[period ?? formatDate(date), team, role].filter(Boolean).join(' · ')}</p>
+  {titled && <h1>{title}</h1>}
+  {summary && <p class="post-summary">{summary}</p>}
+  <LinkRow links={links} />
+</header>
+{
+  highlight && (
+    <aside class="highlight">
+      <strong>핵심 성과</strong>
+      <p>{highlight}</p>
+    </aside>
+  )
+}
+<div class="prose">
+  <Content />
+</div>
+{
+  skills.length > 0 && (
+    <footer class="post-skills">
+      <span class="meta">사용 기술</span>
+      <ul class="chips">
+        {skills.map((skill) => (
+          <li class="chip chip-strong">{skill}</li>
+        ))}
+      </ul>
+    </footer>
+  )
+}
+<p class="meta">
+  <a href={url(`/diary/${entry.id}/`)}>글 페이지로 열기 →</a>
+</p>
